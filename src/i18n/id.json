@@ -1,7 +1,7 @@
 {
   "meta": {
-    "based": "Berbasis di Surabaya",
-    "role": "AI Engineer + Peneliti Deep Learning"
+    "based": "Surabaya",
+    "role": "AI Engineer dan peneliti deep learning"
   },
   "nav": {
     "projects": "Proyek",
@@ -10,94 +10,85 @@
     "experience": "Pengalaman",
     "awards": "Penghargaan",
     "contact": "Kontak",
-    "quick": "Tautan Cepat",
-    "networks": "Jaringan",
     "menu": "Menu",
     "close": "Tutup"
   },
   "hero": {
-    "subtitle": "Saya mahasiswa Teknik Kecerdasan Artifisial di ITS Surabaya. Saya mengerjakan klasifikasi audio, visi komputer, dan model generatif.",
+    "subtitle": "Saya kuliah Teknik Kecerdasan Artifisial di ITS. Saya melatih model untuk membaca citra, mengenali pola suara, dan membuat data sintetis.",
     "cta_projects": "Lihat proyek",
     "cta_cv": "Unduh CV",
     "spotlight": {
-      "label": "Riset pilihan",
+      "label": "Eksperimen",
       "title": "Klasifikasi rontgen dada",
-      "method": "Mengelompokkan rontgen dada ke enam kategori dengan U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.",
-      "code": "Lihat kode riset rontgen dada di GitHub",
-      "test": "Data seimbang dengan augmentasi di ruang fitur."
+      "method": "Saya memakai U-Net Stable Diffusion tanpa melatih ulang bobotnya, lalu menggabungkan fitur dengan Dual Feature Aggregation untuk membedakan enam kategori rontgen dada.",
+      "code": "Buka kode di GitHub",
+      "test": "Hasil pada data seimbang dengan augmentasi fitur."
     }
   },
   "projects": {
-    "eyebrow": "Proyek Pilihan",
-    "tag": "Riset Terapan",
+    "eyebrow": "Portofolio",
+    "tag": "2025–2026",
     "heading": "Proyek",
-    "body": "Metode, hasil uji, dan kode sumber dari proyek audio, visi komputer, dan AI terapan.",
-    "filter_label": "Saring menurut topik",
+    "body": "Dari model yang mengolah rekaman batuk hingga alat bantu belajar coding untuk siswa tunanetra.",
+    "filter_label": "Topik",
     "filter_all": "Semua topik",
     "detail": "Detail",
     "close": "Tutup",
-    "view_github": "GitHub",
+    "view_github": "Kode di GitHub",
     "view_demo": "Demo",
-    "view_paper": "Paper",
-    "no_link": "Tautan tidak tersedia"
+    "view_paper": "Makalah",
+    "no_link": "Belum ada tautan publik"
   },
   "skills": {
-    "eyebrow": "Keahlian Teknis",
-    "tag": "Perangkat Kerja",
+    "eyebrow": "Perangkat kerja",
+    "tag": "Pemrograman dan pemodelan",
     "heading": "Keahlian",
-    "body": "Bahasa pemrograman, library, dan alat yang saya gunakan dalam proyek dan riset AI."
+    "body": "Bahasa, pustaka, dan alat yang saya pakai untuk mengolah data, melatih model, dan membangun API."
   },
   "about": {
-    "eyebrow": "Profil Saya",
-    "tag": "Pendidikan & Fokus Riset",
-    "body": "Saya belajar Teknik Kecerdasan Artifisial di ITS dengan fokus pada deep learning terapan untuk audio dan citra. Saya mengembangkan model bio-akustik untuk kesehatan dan meneliti data sintetis dengan Stable Diffusion. Saya meraih Medali Emas Gemastik XVIII dan Juara 1 BRIN AIDeaNation.",
+    "eyebrow": "Tentang saya",
+    "tag": "Pendidikan",
+    "body": "Dalam proyek Gemastik, saya melatih model untuk membedakan rekaman batuk. Di proyek lain, saya menguji apakah gambar sintetis dari Stable Diffusion bisa membantu model belajar dari kategori dengan sedikit contoh.",
     "education_label": "Pendidikan",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Gelar",
     "degree": "Sarjana Teknik Kecerdasan Artifisial",
     "period_label": "Periode",
-    "period": "Jul 2024 sampai sekarang · IPK 3.4 / 4.0",
+    "period": "Jul 2024 sampai sekarang · IPK 3,4/4,0",
     "location_label": "Lokasi",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
     "phone_label": "Telepon",
-    "cta_works": "Lihat Proyek"
+    "cta_works": "Lihat proyek"
   },
   "experience": {
-    "eyebrow": "Pengalaman Kerja",
-    "tag": "Riset & Engineering",
+    "eyebrow": "Riwayat kerja dan organisasi",
+    "tag": "2025–2026",
     "word": "Pengalaman",
-    "count": "({{n}}) Posisi",
-    "current": "Aktif",
-    "hint": "Pilih peran untuk membaca tanggung jawabnya"
+    "count": "{{n}} peran",
+    "current": "Masih aktif",
+    "hint": "Pilih satu peran untuk melihat pekerjaan saya."
   },
   "awards": {
-    "eyebrow": "Kompetisi & Penghargaan",
-    "tag": "Hasil Kompetisi",
+    "eyebrow": "Kompetisi dan seleksi",
+    "tag": "2023–2026",
     "heading": "Penghargaan",
-    "body": "Penghargaan yang saya terima dalam kompetisi pengembangan perangkat lunak, AI, proyek sosial, dan karya ilmiah.",
-    "view_cert": "Lihat Sertifikat",
+    "body": "Medali Gemastik, hasil lomba data science, dan makalah yang masuk 30 besar CFP Kemenkeu.",
+    "view_cert": "Lihat sertifikat",
     "close": "Tutup",
     "cert_alt": "Sertifikat penghargaan"
   },
   "contact": {
-    "eyebrow": "Hubungi Saya",
-    "tag": "Terbuka untuk Kerja Sama",
-    "lines": [
-      "Diskusi Riset",
-      "& Pekerjaan AI"
-    ],
-    "subtitle": "Hubungi saya untuk kolaborasi riset, posisi AI engineer, atau proyek freelance.",
-    "email_btn": "Kirim Email",
+    "eyebrow": "Kontak",
+    "tag": "Surabaya, Indonesia",
+    "heading": "Hubungi saya",
+    "subtitle": "Kirim email jika kamu ingin membahas riset, lowongan AI engineer, atau proyek lepas.",
+    "email_btn": "Kirim email",
     "linkedin_btn": "LinkedIn",
     "github_btn": "GitHub",
     "wa_btn": "WhatsApp"
   },
   "footer": {
-    "eyebrow": "Ahmad Naufal Farras",
-    "tag": "Surabaya, Indonesia",
-    "statement": "Saya Ahmad Naufal Farras, mahasiswa Teknik Kecerdasan Artifisial di ITS. Portofolio ini memuat proyek, riset, dan pengalaman kerja saya di bidang AI.",
-    "top": "Kembali ke Atas",
-    "built": "Dibangun dengan React, Vite & Framer Motion"
+    "top": "Kembali ke awal"
   }
 }

@@ -24,7 +24,7 @@ export default function Projects() {
           tag={t('projects.tag')}
         />
 
-        <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10">
           <div className="min-w-0 lg:col-span-6">
               <h2 className="t-h1 text-ink">
                 {t('projects.heading')}
@@ -67,10 +67,10 @@ export default function Projects() {
                     onClick={() => setOpen(isOpen ? null : project.id)}
                     aria-expanded={isOpen}
                     aria-controls={isOpen ? `project-${project.id}` : undefined}
-                    className="grid w-full cursor-pointer grid-cols-1 items-baseline gap-3 py-7 text-left lg:grid-cols-12 lg:gap-6 lg:py-9"
+                    className="grid w-full cursor-pointer grid-cols-1 items-baseline gap-2 py-4 text-left lg:grid-cols-12 lg:gap-6 lg:py-5"
                   >
                     <div className="min-w-0 lg:col-span-9">
-                      <p className="t-label mb-3 text-ink-3">
+                      <p className="t-label mb-1.5 text-ink-3">
                         {project.year}
                         <span className="mx-2 opacity-40">/</span>
                         {project.tags[0]}
@@ -81,7 +81,7 @@ export default function Projects() {
                           </>
                         )}
                       </p>
-                      <h3 className="t-h2 row__title break-words text-ink-2">{project.title}</h3>
+                      <h3 className="t-h3 row__title break-words text-ink-2">{project.title}</h3>
                     </div>
 
                     <div className="flex items-baseline justify-between gap-6 lg:col-span-3 lg:justify-end">

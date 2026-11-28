@@ -43,7 +43,7 @@ export default function Awards() {
           tag={t('awards.tag')}
         />
 
-        <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10">
           <div className="min-w-0 lg:col-span-6">
               <h2 className="t-h1 text-ink">
                 {t('awards.heading')}
@@ -59,20 +59,14 @@ export default function Awards() {
         </div>
 
         <ul className="border-b border-line">
-          {awards.map((award, i) => (
+          {awards.map((award) => (
             <li key={`${award.event}-${award.year}`} className="hair row">
-                <div className="grid grid-cols-1 gap-3 py-7 lg:grid-cols-12 lg:items-baseline lg:gap-6 lg:py-9">
-                  <div className="lg:col-span-1">
-                    <span className="t-label text-ink-3">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-
+                <div className="grid grid-cols-1 gap-1.5 py-4 lg:grid-cols-12 lg:items-baseline lg:gap-6 lg:py-5">
                   <div className="min-w-0 lg:col-span-4">
                     <h3 className="t-h3 row__title break-words text-ink">{award.title[lang]}</h3>
                   </div>
 
-                  <div className="min-w-0 lg:col-span-5">
+                  <div className="min-w-0 lg:col-span-6">
                     <p className="t-sm break-words text-ink-2">{award.event}</p>
                     {award.image && (
                       <button

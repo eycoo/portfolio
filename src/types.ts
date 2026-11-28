@@ -7,7 +7,7 @@ export interface ExperienceItem {
   id: string
   company: string
   role: Bilingual
-  period: string
+  period: Bilingual
   location: string
   bullets: Bilingual[]
   current?: boolean

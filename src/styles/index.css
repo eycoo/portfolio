@@ -21,6 +21,7 @@
   --gutter: clamp(18px, 4vw, 56px);
   --action: #065dcc;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 4rem;
   color-scheme: dark;
 }
 
@@ -29,7 +30,7 @@
 }
 
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-block: var(--header-height) 8px;
   background: var(--color-base);
 }
 
@@ -70,8 +71,52 @@ button {
   padding-inline: var(--gutter);
 }
 
+.chapter-stage {
+  padding-block-start: var(--header-height);
+}
+
+.chapter-stage > section {
+  min-block-size: calc(100svh - var(--header-height));
+}
+
+.chapter-stage > section + section {
+  border-top: 1px solid var(--color-line);
+}
+
+.chapter-progress {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  block-size: 3px;
+  background: var(--color-line);
+  pointer-events: none;
+}
+
+.chapter-progress::after {
+  content: "";
+  display: block;
+  block-size: 100%;
+  background: var(--color-accent);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .chapter-stage > section {
+    scroll-snap-align: start;
+  }
+
+  .portfolio-frame > footer {
+    scroll-snap-align: end;
+  }
+}
+
 .section {
-  padding-block: clamp(56px, 7vw, 112px);
+  padding-block: clamp(36px, 5vw, 72px);
 }
 
 .hair {
@@ -155,7 +200,6 @@ button {
 }
 
 .hero__intro {
-  position: relative;
   padding-block: clamp(52px, 7.6vw, 106px) clamp(36px, 5vw, 66px);
   text-align: center;
 }
@@ -173,70 +217,58 @@ button {
   margin-top: 26px;
 }
 
-.hero-cursors {
+.chapter-cursors {
   display: none;
 }
 
 @media (min-width: 70rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-cursors {
+  .chapter-stage {
+    --gutter: clamp(84px, 8vw, 108px);
+  }
+
+  .chapter-cursors {
     display: block;
-    position: absolute;
+    position: fixed;
     inset: 0;
+    z-index: 10;
     pointer-events: none;
   }
 
-  .hero-cursor {
+  .chapter-cursor {
     --cursor-color: var(--color-ink-2);
-    --cursor-start: -30px 34px;
-    --cursor-middle: 54px -12px;
-    --cursor-end: 96px 56px;
     position: absolute;
-    inset-block-start: 64%;
-    inset-inline-start: 3%;
+    inset-block-start: max(9rem, 43%);
+    inset-inline-start: clamp(22px, calc((100vw - 1250px) / 2), 120px);
     display: inline-flex;
     align-items: flex-start;
     color: var(--cursor-color);
-    animation: hero-cursor-pass 3.8s ease-in-out 250ms both;
+    translate: var(--cursor-x, 0px) var(--cursor-y, 0px);
   }
 
-  .hero-cursor:last-child {
+  .chapter-cursor:last-child {
     --cursor-color: var(--color-accent);
-    --cursor-start: 20px -32px;
-    --cursor-middle: -50px -4px;
-    --cursor-end: -75px 75px;
-    inset-block-start: 60%;
-    inset-inline-start: auto;
-    inset-inline-end: 2%;
-    animation-delay: 650ms;
+    inset-block-start: max(9rem, 54%);
+    inset-inline: auto clamp(22px, calc((100vw - 1250px) / 2), 120px);
+    translate: calc(-1 * var(--cursor-x, 0px)) calc(-0.8 * var(--cursor-y, 0px));
   }
 
-  .hero-cursor__label {
-    margin-block-start: 14px;
-    margin-inline-start: -3px;
-    padding: 4px 8px;
-    border-radius: 0 6px 6px 6px;
-    background: var(--cursor-color);
-    color: var(--color-base);
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
+  .chapter-cursor__label {
+    display: none;
   }
 }
 
-@keyframes hero-cursor-pass {
-  0% {
-    opacity: 0;
-    translate: var(--cursor-start);
-  }
-  18%, 78% {
-    opacity: 1;
-  }
-  50% {
-    translate: var(--cursor-middle);
-  }
-  100% {
-    opacity: 0;
-    translate: var(--cursor-end);
+@media (min-width: 80rem) {
+  .chapter-cursor__label {
+    display: inline-block;
+    margin-block-start: 14px;
+    margin-inline-start: -3px;
+    padding: 4px 7px;
+    border-radius: 0 6px 6px 6px;
+    background: var(--cursor-color);
+    color: var(--color-base);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 }
 
@@ -393,8 +425,11 @@ button {
   border-block: 1px solid var(--color-line);
 }
 
-footer {
-  padding-top: clamp(40px, 5vw, 72px);
+nav a[aria-current="location"],
+#mobile-navigation a[aria-current="location"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--color-accent);
 }
 
 .btn {

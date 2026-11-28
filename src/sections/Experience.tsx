@@ -17,11 +17,13 @@ export default function Experience() {
           tag={t('experience.tag')}
         />
 
-        <div className="grid grid-cols-1 gap-10 pt-10 lg:grid-cols-12 lg:gap-8 lg:pt-16">
+        <div className="grid grid-cols-1 gap-7 pt-8 lg:grid-cols-12 lg:gap-8 lg:pt-10">
           <div className="min-w-0 lg:col-span-3">
             <div className="lg:sticky lg:top-28">
-              <h2 className="t-h2 break-words text-ink">{t('experience.word')}</h2>
-              <p className="t-label mt-8 text-ink-3">
+              <h2 className="font-display text-[clamp(1.5rem,2.2vw,2.2rem)] leading-tight font-semibold text-ink">
+                {t('experience.word')}
+              </h2>
+              <p className="t-label mt-3 text-ink-3">
                 {t('experience.count', { n: experiences.length })}
               </p>
             </div>
@@ -37,7 +39,7 @@ export default function Experience() {
                       type="button"
                       onClick={() => setOpen(isOpen ? null : exp.id)}
                       aria-expanded={isOpen}
-                      className="grid w-full cursor-pointer grid-cols-1 items-baseline gap-2 py-6 text-left lg:grid-cols-12 lg:gap-5 lg:py-7"
+                      className="grid w-full cursor-pointer grid-cols-1 items-baseline gap-2 py-4 text-left lg:grid-cols-12 lg:gap-5 lg:py-5"
                     >
                       <div className="min-w-0 lg:col-span-5">
                         <h3 className="t-h3 row__title break-words text-ink">{exp.company}</h3>
@@ -48,7 +50,7 @@ export default function Experience() {
                       </div>
 
                       <div className="min-w-0 lg:col-span-2">
-                        <p className="t-label text-ink-3">{exp.period}</p>
+                        <p className="t-label text-ink-3">{exp.period[lang]}</p>
                       </div>
 
                       <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-4 lg:col-span-2 lg:justify-end">

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "based": "Based in Surabaya",
-    "role": "AI Engineer + Deep Learning Researcher"
+    "based": "Surabaya",
+    "role": "AI engineer and deep learning researcher"
   },
   "nav": {
     "projects": "Projects",
@@ -10,47 +10,45 @@
     "experience": "Experience",
     "awards": "Awards",
     "contact": "Contact",
-    "quick": "Quick Links",
-    "networks": "Networks",
     "menu": "Menu",
     "close": "Close"
   },
   "hero": {
-    "subtitle": "I study Artificial Intelligence Engineering at ITS in Surabaya. My work covers audio classification, computer vision, and generative models.",
+    "subtitle": "I study Artificial Intelligence Engineering at ITS. I train models to read images, recognize patterns in audio, and generate synthetic data.",
     "cta_projects": "View projects",
     "cta_cv": "Download CV",
     "spotlight": {
-      "label": "Featured research",
+      "label": "Experiment",
       "title": "Chest X-ray classification",
-      "method": "Classified chest X-rays into six categories using a frozen Stable Diffusion U-Net and Dual Feature Aggregation.",
-      "code": "View chest X-ray code on GitHub",
-      "test": "Balanced data with feature-space augmentation."
+      "method": "I used a frozen Stable Diffusion U-Net and combined its features with Dual Feature Aggregation to classify chest X-rays into six categories.",
+      "code": "Open the code on GitHub",
+      "test": "Results on balanced data with feature augmentation."
     }
   },
   "projects": {
-    "eyebrow": "Selected Projects",
-    "tag": "Applied Research",
+    "eyebrow": "Portfolio",
+    "tag": "2025–2026",
     "heading": "Projects",
-    "body": "Methods, evaluation results, and source code for projects in audio, computer vision, and applied AI.",
-    "filter_label": "Filter by topic",
+    "body": "From a model that classifies cough recordings to a coding tool for students with visual impairments.",
+    "filter_label": "Topic",
     "filter_all": "All topics",
     "detail": "Details",
     "close": "Close",
-    "view_github": "GitHub",
+    "view_github": "Code on GitHub",
     "view_demo": "Demo",
     "view_paper": "Paper",
-    "no_link": "Links unavailable"
+    "no_link": "No public link"
   },
   "skills": {
-    "eyebrow": "Technical Skills",
-    "tag": "Tools I Use",
+    "eyebrow": "Toolbox",
+    "tag": "Programming and modeling",
     "heading": "Skills",
-    "body": "Programming languages, libraries, and tools I use in AI projects and research."
+    "body": "The languages, libraries, and tools I use to process data, train models, and build APIs."
   },
   "about": {
-    "eyebrow": "About Me",
-    "tag": "Education & Research Focus",
-    "body": "I study Artificial Intelligence Engineering at ITS, focusing on applied deep learning for audio and images. I develop bio-acoustic models for healthcare and research synthetic data with Stable Diffusion. I received a Gold Medal at Gemastik XVIII and 1st Place at BRIN AIDeaNation.",
+    "eyebrow": "About me",
+    "tag": "Education",
+    "body": "For Gemastik, I trained a model to classify cough recordings. In a separate project, I tested whether synthetic images from Stable Diffusion could help models learn classes with few examples.",
     "education_label": "Education",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Degree",
@@ -61,43 +59,36 @@
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
     "phone_label": "Phone",
-    "cta_works": "View Projects"
+    "cta_works": "View projects"
   },
   "experience": {
-    "eyebrow": "Work Experience",
-    "tag": "Research & Engineering",
+    "eyebrow": "Work and student organizations",
+    "tag": "2025–2026",
     "word": "Experience",
-    "count": "({{n}}) Positions",
+    "count": "{{n}} roles",
     "current": "Current",
-    "hint": "Select a role to read its responsibilities"
+    "hint": "Select a role to see what I worked on."
   },
   "awards": {
-    "eyebrow": "Competitions & Awards",
-    "tag": "Competition Results",
+    "eyebrow": "Competitions and selections",
+    "tag": "2023–2026",
     "heading": "Awards",
-    "body": "Awards I received in software development, AI, social project, and scientific work competitions.",
-    "view_cert": "View Certificate",
+    "body": "A Gemastik medal, data science competition results, and a Top 30 paper at the Kemenkeu Call for Papers.",
+    "view_cert": "View certificate",
     "close": "Close",
     "cert_alt": "Award certificate"
   },
   "contact": {
-    "eyebrow": "Contact Me",
-    "tag": "Open to Collaboration",
-    "lines": [
-      "Let's Discuss",
-      "AI Research & Work"
-    ],
-    "subtitle": "Contact me about research collaborations, AI engineering roles, or freelance projects.",
-    "email_btn": "Send Email",
+    "eyebrow": "Contact",
+    "tag": "Surabaya, Indonesia",
+    "heading": "Get in touch",
+    "subtitle": "Email me about research, AI engineering roles, or freelance projects.",
+    "email_btn": "Send email",
     "linkedin_btn": "LinkedIn",
     "github_btn": "GitHub",
     "wa_btn": "WhatsApp"
   },
   "footer": {
-    "eyebrow": "Ahmad Naufal Farras",
-    "tag": "Surabaya, Indonesia",
-    "statement": "I'm Ahmad Naufal Farras, an Artificial Intelligence Engineering student at ITS. This portfolio covers my AI projects, research, and work experience.",
-    "top": "Back to Top",
-    "built": "Built with React, Vite & Framer Motion"
+    "top": "Back to the start"
   }
 }

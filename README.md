@@ -27,10 +27,10 @@ npm run preview    # → http://localhost:4173/portfolio/
 - The Mole UI reference informs the centered opening, charcoal surfaces, and blue action color. The featured research panel uses reported evaluation results rather than a product mockup.
 - Inter Tight keeps long titles compact, and Inter is the body font. Blue distinguishes the primary action and featured results from neutral reading surfaces.
 - The page moves from a centered introduction to a research panel and scannable project and experience lists. At narrower widths, the panel stacks without hiding results.
-- The title and lead enter on load. The research panel enters once when it comes into view, with a brief blue edge to draw attention to the results. These effects respect reduced-motion preferences; navigation stays instant.
-- Two decorative topic cursors cross the sides of the introduction once on mouse-capable desktops. They do not intercept input, and touch layouts and reduced-motion users do not see them.
-- Project filters expose selection state. The certificate dialog supports Escape, trapped keyboard focus, and focus restoration. The mobile menu supports Escape and scrolling on short screens.
-- Section navigation uses native anchor links without animated page scrolling, so mobile menu closure cannot interrupt the jump to its destination.
+- Each section occupies at least one viewport below the fixed navigation. Native proximity snapping settles near section boundaries without blocking scrolling through long sections.
+- The bottom track shows reading progress. Two decorative cursors move in the desktop margins according to scroll position; they never intercept input and stay hidden with touch or reduced motion.
+- The title and research panel enter once. Reduced motion disables those effects and scroll snapping while keeping the same content and links.
+- Project filters, the certificate dialog, the mobile menu, and deep links remain usable with keyboard and touch.
 
 ---
 

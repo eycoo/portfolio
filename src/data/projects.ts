@@ -13,12 +13,8 @@ export const projects: ProjectItem[] = [
         id: 'Meraih Medali Emas divisi Pengembangan Perangkat Lunak di Gemastik XVIII dengan prototipe klasifikasi rekaman batuk TB.',
       },
       {
-        en: 'Extracted features using MFCCs and spectral descriptors to capture patterns in respiratory audio.',
-        id: 'Mengekstrak fitur menggunakan MFCC dan deskriptor spektral untuk menangkap pola dalam audio pernapasan.',
-      },
-      {
-        en: 'Trained an LSTM network on sequential audio data to distinguish TB coughs from healthy subjects.',
-        id: 'Melatih jaringan LSTM pada data audio sekuensial untuk membedakan batuk TB dari subjek sehat.',
+        en: 'Extracted MFCCs and spectral features from cough recordings, then trained an LSTM to distinguish participants with TB from healthy controls.',
+        id: 'Mengambil fitur MFCC dan spektral dari rekaman batuk, lalu melatih LSTM untuk membedakan peserta dengan TB dari peserta kontrol yang sehat.',
       },
     ],
     links: { github: 'https://github.com/eycoo/TB-Cough-Detection-Model' },
@@ -30,12 +26,12 @@ export const projects: ProjectItem[] = [
     tags: ['NLP', 'Computer Vision', 'RAG', 'System Design', 'WhatsApp'],
     bullets: [
       {
-        en: 'Led a 4 person team building a WhatsApp based AI system that converts unstructured UMKM transaction data into SAK EMKM compliant financial reports, credit scores, and RAG based advisory.',
-        id: 'Memimpin tim 4 orang membangun sistem AI berbasis WhatsApp yang mengubah data transaksi UMKM tidak terstruktur menjadi laporan keuangan sesuai SAK EMKM, skor kredit, dan advisory berbasis RAG.',
+        en: 'Led a team of four building a WhatsApp tool that turns small-business transactions into SAK EMKM financial reports, credit scores, and answers based on reference material.',
+        id: 'Memimpin tim empat orang membuat alat di WhatsApp yang mengubah catatan transaksi UMKM menjadi laporan sesuai SAK EMKM, skor kredit, dan jawaban berdasarkan rujukan.',
       },
       {
-        en: 'Designed a microservice architecture using IndoBERT for NER, Whisper for ASR, YOLOv8 Nano and PaddleOCR for receipt parsing, and Phi 3 Mini with pgvector for retrieval augmented generation.',
-        id: 'Merancang arsitektur microservice menggunakan IndoBERT untuk NER, Whisper untuk ASR, YOLOv8 Nano dan PaddleOCR untuk parsing struk, serta Phi 3 Mini dengan pgvector untuk retrieval augmented generation.',
+        en: 'Designed separate services for entity extraction with IndoBERT, transcription with Whisper, receipt reading with YOLOv8 Nano and PaddleOCR, and retrieval with Phi-3 Mini and pgvector.',
+        id: 'Merancang layanan terpisah untuk mengenali entitas dengan IndoBERT, menyalin suara dengan Whisper, membaca struk dengan YOLOv8 Nano dan PaddleOCR, serta mencari rujukan dengan Phi-3 Mini dan pgvector.',
       },
     ],
     links: { github: 'https://github.com/eycoo/C2C' },
@@ -47,12 +43,12 @@ export const projects: ProjectItem[] = [
     tags: ['Computer Vision', 'Stable Diffusion', 'PyTorch', 'Medical AI'],
     bullets: [
       {
-        en: 'Classified chest X ray images into 6 categories using a frozen Stable Diffusion U Net as a feature extractor, combined with a Dual Feature Aggregation module.',
-        id: 'Mengklasifikasikan gambar X Ray dada ke dalam 6 kategori menggunakan U Net Stable Diffusion yang dibekukan sebagai ekstraktor fitur, dikombinasikan dengan modul Dual Feature Aggregation.',
+        en: 'Classified chest X-rays into six categories using a frozen Stable Diffusion U-Net and Dual Feature Aggregation.',
+        id: 'Mengelompokkan rontgen dada ke enam kategori dengan U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.',
       },
       {
-        en: 'Outperformed DINOv2, MaxViT, and ConvNeXtV2 baselines across 4 scenarios. Best results: F1 Macro 45.17% and AUC OVR 77.47% on balanced data with feature space augmentation, and F1 Macro 38.55% on imbalanced data without augmentation.',
-        id: 'Mengungguli baseline DINOv2, MaxViT, dan ConvNeXtV2 di 4 skenario. Hasil terbaik: F1 Macro 45.17% dan AUC OVR 77.47% pada data seimbang dengan augmentasi feature space, dan F1 Macro 38.55% pada data tidak seimbang tanpa augmentasi.',
+        en: 'Beat DINOv2, MaxViT, and ConvNeXt V2 across four test setups. Reached 45.17% macro F1 and 77.47% one-vs-rest AUC on balanced data with feature augmentation. On imbalanced data without augmentation, macro F1 was 38.55%.',
+        id: 'Mengungguli DINOv2, MaxViT, dan ConvNeXt V2 dalam empat skenario uji. Pada data seimbang dengan augmentasi fitur, model mencapai macro F1 45,17% dan AUC one-vs-rest 77,47%. Pada data tidak seimbang tanpa augmentasi, macro F1 mencapai 38,55%.',
       },
     ],
     links: { github: 'https://github.com/eycoo/ChestX-Ray' },
@@ -64,16 +60,16 @@ export const projects: ProjectItem[] = [
     tags: ['HMM', 'Naive Bayes', 'Audio Processing', 'MFCC'],
     bullets: [
       {
-        en: 'Compared sequential (HMM) and frequency based (Multinomial Naive Bayes) approaches for audio classification using MFCC feature extraction and K Means based Vector Quantization.',
-        id: 'Membandingkan pendekatan sekuensial (HMM) dan berbasis frekuensi (Multinomial Naive Bayes) untuk klasifikasi audio menggunakan ekstraksi fitur MFCC dan Vector Quantization berbasis K Means.',
+        en: 'Compared a Hidden Markov Model with Multinomial Naive Bayes using MFCC features and k-means vector quantization.',
+        id: 'Membandingkan Hidden Markov Model dan Multinomial Naive Bayes memakai fitur MFCC dan kuantisasi vektor berbasis k-means.',
       },
       {
-        en: 'Tested both models across 3 scenarios: codebook size, training data size, and audio duration. Naive Bayes reached up to 90% accuracy and 95% precision at full training data.',
-        id: 'Menguji kedua model di 3 skenario: ukuran codebook, ukuran data training, dan durasi audio. Naive Bayes mencapai akurasi 90% dan presisi 95% pada data training penuh.',
+        en: 'Varied codebook size, training set size, and audio duration. With the full training set, Naive Bayes reached up to 90% accuracy and 95% precision.',
+        id: 'Menguji ukuran codebook, jumlah data latih, dan durasi audio. Dengan data latih lengkap, Naive Bayes mencapai akurasi hingga 90% dan presisi 95%.',
       },
       {
-        en: 'Found that Naive Bayes performed better on frequency dominant tasks, while HMM was more competitive at smaller codebook sizes (85% accuracy at 32 clusters).',
-        id: 'Menemukan bahwa Naive Bayes lebih baik pada tugas dominan frekuensi, sementara HMM lebih kompetitif pada ukuran codebook kecil (85% akurasi pada 32 cluster).',
+        en: 'Naive Bayes did better on frequency-dominant tasks. The HMM reached 85% accuracy with a 32-cluster codebook.',
+        id: 'Naive Bayes lebih baik pada tugas yang didominasi frekuensi. HMM mencapai akurasi 85% dengan codebook berisi 32 klaster.',
       },
     ],
     links: { github: 'https://github.com/eycoo/Final-Project-Kecerdasan-Komputasional' },
@@ -85,16 +81,12 @@ export const projects: ProjectItem[] = [
     tags: ['Stable Diffusion XL', 'LoRA', 'Data Augmentation', 'Computer Vision'],
     bullets: [
       {
-        en: 'Built a synthetic data generation pipeline using Stable Diffusion XL to address class imbalance in Indonesian tribal face datasets.',
-        id: 'Membangun pipeline generasi data sintetis menggunakan Stable Diffusion XL untuk mengatasi ketidakseimbangan kelas dalam dataset wajah suku Indonesia.',
+        en: 'Fine-tuned Stable Diffusion XL with LoRA to generate images for Indonesian ethnic groups with few examples in the dataset.',
+        id: 'Menyesuaikan Stable Diffusion XL dengan LoRA untuk membuat gambar sintetis bagi kelompok etnis Indonesia yang punya sedikit contoh dalam data.',
       },
       {
-        en: 'Fine tuned the model with Low Rank Adaptation (LoRA) to generate images that preserve distinct ethnic facial features.',
-        id: 'Melakukan fine tuning model dengan Low Rank Adaptation (LoRA) untuk menghasilkan gambar yang mempertahankan fitur wajah etnis yang khas.',
-      },
-      {
-        en: 'Adding synthetic data to the training set improved the accuracy of external classifiers (XGBoost/ViT).',
-        id: 'Penambahan data sintetis ke training set meningkatkan akurasi classifier eksternal (XGBoost/ViT).',
+        en: 'Measured higher XGBoost and ViT accuracy after adding the synthetic images to their training sets.',
+        id: 'Mengukur akurasi XGBoost dan ViT yang lebih tinggi setelah gambar sintetis ditambahkan ke data latih.',
       },
     ],
     links: {},
@@ -106,16 +98,16 @@ export const projects: ProjectItem[] = [
     tags: ['Computer Vision', 'YOLOv8', 'OpenCV', 'Accessibility'],
     bullets: [
       {
-        en: 'Built a learning tool for visually impaired students that converts physical flowchart blocks into executable code using Computer Vision.',
-        id: 'Membangun alat pembelajaran untuk siswa tunanetra yang mengubah blok flowchart fisik menjadi kode yang dapat dieksekusi menggunakan Computer Vision.',
+        en: 'Built a tool that turns physical flowchart blocks into runnable code for students with visual impairments.',
+        id: 'Membuat alat yang mengubah balok diagram alur menjadi kode yang bisa dijalankan oleh siswa tunanetra.',
       },
       {
-        en: 'Trained a custom YOLO model for real time object detection under varied lighting and block orientations.',
-        id: 'Melatih model YOLO kustom untuk deteksi objek real time dalam kondisi pencahayaan dan orientasi blok yang bervariasi.',
+        en: 'Trained a custom YOLO model to recognize blocks in real time under different lighting and orientations.',
+        id: 'Melatih model YOLO untuk mengenali balok secara langsung meski pencahayaan dan arah balok berubah.',
       },
       {
-        en: 'Provided audio feedback so students can learn programming logic through physical block arrangements without screen dependency.',
-        id: 'Memberikan feedback audio agar siswa dapat belajar logika pemrograman melalui susunan blok fisik tanpa ketergantungan layar.',
+        en: 'Added spoken feedback so students could build and check their programs without a screen.',
+        id: 'Menambahkan umpan balik suara agar siswa bisa menyusun dan memeriksa program tanpa melihat layar.',
       },
     ],
     links: { github: 'https://github.com/eycoo/Object-Detection-for-Visually-Impaired-Education' },
@@ -127,12 +119,8 @@ export const projects: ProjectItem[] = [
     tags: ['Computer Vision', 'Audio Processing', 'Direction of Arrival'],
     bullets: [
       {
-        en: 'Built a system combining Direction of Arrival (DoA) audio tracking with visual pose detection to identify coughing individuals.',
-        id: 'Membangun sistem yang menggabungkan pelacakan audio Direction of Arrival (DoA) dengan deteksi pose visual untuk mengidentifikasi individu yang batuk.',
-      },
-      {
-        en: 'Designed the algorithm to locate and confirm which person in a group is coughing based on both audio and visual signals.',
-        id: 'Merancang algoritma untuk menemukan dan mengonfirmasi orang yang batuk dalam sebuah kelompok berdasarkan sinyal audio dan visual.',
+        en: 'Combined audio direction-of-arrival tracking with pose detection to locate the person coughing in a group.',
+        id: 'Menggabungkan perkiraan arah datang suara dan deteksi pose untuk menemukan orang yang batuk dalam kelompok.',
       },
     ],
     links: {},

@@ -26,7 +26,6 @@ const CHANNELS = [
 
 export default function Contact() {
   const { t } = useTranslation()
-  const lines = t('contact.lines', { returnObjects: true }) as string[]
 
   return (
     <section id="contact" className="section">
@@ -37,11 +36,7 @@ export default function Contact() {
         />
 
         <h2 className="t-h1 max-w-[16ch] pt-10 text-ink lg:pt-16">
-          {lines.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
+          {t('contact.heading')}
         </h2>
 
           <p className="t-lead mt-8 max-w-[470px] text-ink-2">{t('contact.subtitle')}</p>
