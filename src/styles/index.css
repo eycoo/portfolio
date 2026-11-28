@@ -173,11 +173,67 @@ button {
 }
 
 .spotlight {
+  position: relative;
   max-width: 1000px;
   margin-inline: auto;
   border: 1px solid var(--color-line);
   border-radius: 18px;
   background: var(--color-elev);
+}
+
+@keyframes portfolio-enter {
+  from {
+    opacity: 0.55;
+    translate: 0 var(--enter-offset, 14px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes spotlight-edge {
+  0% {
+    opacity: 0;
+    scale: 0.15 1;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__intro > :is(h1, .t-lead) {
+    animation: portfolio-enter 520ms var(--ease) both;
+  }
+
+  .hero__intro > .t-lead {
+    animation-delay: 60ms;
+  }
+
+  .spotlight--entered {
+    --enter-offset: 28px;
+    animation: portfolio-enter 640ms var(--ease) both;
+  }
+
+  .spotlight--entered::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    inset-inline: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    pointer-events: none;
+    animation: spotlight-edge 820ms var(--ease) both;
+  }
+
+  .btn:active:not(:focus-visible) {
+    scale: 0.97;
+  }
 }
 
 .spotlight__header {
@@ -286,7 +342,8 @@ footer {
   line-height: 1.5;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease,
+    scale 150ms var(--ease);
 }
 
 .btn--solid {

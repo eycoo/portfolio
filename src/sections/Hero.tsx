@@ -1,12 +1,28 @@
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import ActionLink from '../components/ui/ActionLink'
 
 export default function Hero() {
   const { t, i18n } = useTranslation()
+  const spotlight = useRef<HTMLElement>(null)
   const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
     style: 'percent',
     minimumFractionDigits: 2,
   })
+
+  useEffect(() => {
+    const panel = spotlight.current
+    if (!panel || typeof IntersectionObserver === 'undefined') return
+
+    const threshold = 0.15
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting || entry.intersectionRatio < threshold) return
+      panel.classList.add('spotlight--entered')
+      observer.disconnect()
+    }, { threshold })
+    observer.observe(panel)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section id="top" className="pt-16" aria-labelledby="portfolio-title">
@@ -27,7 +43,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <article className="spotlight" aria-labelledby="spotlight-title">
+        <article ref={spotlight} className="spotlight" aria-labelledby="spotlight-title">
           <div className="spotlight__header t-label text-ink-3">
             <span>{t('hero.spotlight.label')}</span>
             <span>2026 / Computer Vision</span>
