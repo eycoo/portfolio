@@ -16,22 +16,24 @@
     "close": "Tutup"
   },
   "hero": {
-    "roles": [
-      "Computer Vision",
-      "Pemrosesan Audio",
-      "Model Generatif",
-      "Riset Neuromorphic"
-    ],
-    "subtitle": "Saya mahasiswa Teknik Kecerdasan Artifisial di ITS Surabaya. Saya mengerjakan pemrosesan audio, computer vision, dan model generatif, serta meraih Medali Emas Gemastik XVIII.",
-    "cta_contact": "Hubungi Saya",
-    "cta_cv": "Unduh CV"
+    "subtitle": "Saya mahasiswa Teknik Kecerdasan Artifisial di ITS Surabaya. Saya mengerjakan klasifikasi audio, visi komputer, dan model generatif.",
+    "cta_projects": "Lihat proyek",
+    "cta_cv": "Unduh CV",
+    "spotlight": {
+      "label": "Riset pilihan",
+      "title": "Klasifikasi rontgen dada",
+      "method": "Mengelompokkan rontgen dada ke enam kategori dengan U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.",
+      "code": "Lihat kode riset rontgen dada di GitHub",
+      "test": "Data seimbang dengan augmentasi di ruang fitur."
+    }
   },
   "projects": {
     "eyebrow": "Proyek Pilihan",
     "tag": "Riset Terapan",
     "heading": "Proyek",
-    "body": "Saya mengerjakan deteksi batuk TB, klasifikasi citra medis, data sintetis, dan pemrosesan audio. Berikut metode, hasil eksperimen, dan repositori yang tersedia.",
-    "filter_all": "Semua",
+    "body": "Metode, hasil uji, dan kode sumber dari proyek audio, visi komputer, dan AI terapan.",
+    "filter_label": "Saring menurut topik",
+    "filter_all": "Semua topik",
     "detail": "Detail",
     "close": "Tutup",
     "view_github": "GitHub",

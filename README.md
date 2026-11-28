@@ -24,10 +24,10 @@ npm run preview    # → http://localhost:4173/portfolio/
 ## Interface
 
 - Indonesian is the default; the language control switches to English and updates the document language.
-- Pine-green and petrol gradients distinguish the introduction and contact sections. Dark green reading surfaces keep project details separate from those entry points; mint highlights the name and primary action.
-- Inter Tight keeps long project titles compact. Inter remains the body font. Fluid type and spacing let the name lead without crowding technical details on small screens.
-- Projects, technical skills, profile, experience, and awards retain their source data and section order. Rows support scanning; expandable details keep the initial view short.
-- Navigation and button labels render once. There is no looping marquee, duplicated glyph stack, or scroll-reveal animation. Motion is limited to user-triggered interactions; CSS respects reduced-motion preferences.
+- The Mole UI reference informs the centered opening, charcoal surfaces, and blue action color. The featured research panel uses reported evaluation results rather than a product mockup.
+- Inter Tight keeps long titles compact, and Inter is the body font. Blue distinguishes the primary action and featured results from neutral reading surfaces.
+- The page moves from a centered introduction to a research panel and scannable project and experience lists. At narrower widths, the panel stacks without hiding results.
+- Project details expand on demand; navigation opens without animation. There is no autoplay or scroll reveal.
 - Project filters expose selection state. The certificate dialog supports Escape, trapped keyboard focus, and focus restoration. The mobile menu supports Escape and scrolling on short screens.
 - Section navigation uses native anchor links without animated page scrolling, so mobile menu closure cannot interrupt the jump to its destination.
 
@@ -35,20 +35,8 @@ npm run preview    # → http://localhost:4173/portfolio/
 
 ## Replacing assets
 
-### Project images
-Drop files into `public/images/projects/` matching the `image` field in `src/data/projects.ts`.
-
-| Project | Filename |
-|---------|----------|
-| TB Cough Detection | `tb-cough.jpg` |
-| Chat to Core | `chat-to-core.jpg` |
-| Chest X-Ray | `chest-xray.jpg` |
-| Synthetic Data | `synthetic-data.jpg` |
-| CodeSight | `codesight.jpg` |
-| Cough Pose | `cough-pose.jpg` |
-
 ### CV PDF
-Compile `cv/cv.tex` → save as `public/cv/Ahmad_Naufal_Farras_CV.pdf`.
+Replace `public/cv/CV_Ahmad_Naufal_Farras_5054241038-2.pdf` with the compiled RenderCV PDF. Keep the path so existing links and bookmarks still resolve.
 
 ### Project links
 Edit `src/data/projects.ts`, set `links.github`, `links.demo`, or `links.paper`.
@@ -57,15 +45,4 @@ Edit `src/data/projects.ts`, set `links.github`, `links.demo`, or `links.paper`.
 
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repo named **`portfolio`** under your account `eycoo`.
-2. Push this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial portfolio"
-   git remote add origin https://github.com/eycoo/portfolio.git
-   git push -u origin main
-   ```
-3. On GitHub → repo Settings → Pages → Source: **GitHub Actions**.
-4. The `deploy.yml` workflow runs automatically on every push to `main`.
-5. Site goes live at `https://eycoo.github.io/portfolio/`.
+Push the verified changes to `master`. `.github/workflows/deploy.yml` builds the site and publishes it at https://eycoo.github.io/portfolio/.

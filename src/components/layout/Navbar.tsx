@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AnimatePresence, motion } from 'framer-motion'
 
 const LINKS = ['projects', 'skills', 'about', 'experience', 'awards', 'contact'] as const
 
@@ -102,7 +101,7 @@ export default function Navbar() {
               aria-label={open ? t('nav.close') : t('nav.menu')}
               aria-controls="mobile-navigation"
               aria-expanded={open}
-              className="t-label cursor-pointer text-ink lg:hidden"
+              className="t-label min-w-12 cursor-pointer text-ink lg:hidden"
             >
               {open ? t('nav.close') : t('nav.menu')}
             </button>
@@ -110,35 +109,21 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="hair-b overflow-hidden bg-base lg:hidden"
-          >
-            <ul className="shell max-h-[calc(100dvh-4rem)] overflow-y-auto py-2">
-              {LINKS.map((id, i) => (
-                <li key={id} className={i === 0 ? '' : 'hair'}>
-                  <a
-                    href={`#${id}`}
-                    onClick={() => setOpen(false)}
-                    className="flex w-full cursor-pointer items-baseline justify-between py-4 text-left"
-                  >
-                    <span className="t-h3 text-ink">{t(`nav.${id}`)}</span>
-                    <span className="t-label text-ink-3">
-                      ({String(i + 1).padStart(2, '0')})
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id="mobile-navigation" hidden={!open} className="hair-b bg-base lg:hidden">
+        <ul className="shell max-h-[calc(100dvh-4rem)] overflow-y-auto py-2">
+          {LINKS.map((id) => (
+            <li key={id} className="hair">
+              <a
+                href={`#${id}`}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center py-3"
+              >
+                <span className="t-sm text-ink">{t(`nav.${id}`)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   )
 }

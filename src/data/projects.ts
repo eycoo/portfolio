@@ -9,8 +9,8 @@ export const projects: ProjectItem[] = [
     award: 'Gold Medal Gemastik XVIII',
     bullets: [
       {
-        en: 'Gold Medal, Software Development Division at Gemastik XVIII. Built an audio based diagnosis system to detect Tuberculosis from cough recordings.',
-        id: 'Medali Emas, Divisi Pengembangan Perangkat Lunak di Gemastik XVIII. Membangun sistem diagnosis berbasis audio untuk mendeteksi Tuberkulosis dari rekaman batuk.',
+        en: 'Won Gold in Software Development at Gemastik XVIII with an audio classification prototype for TB cough recordings.',
+        id: 'Meraih Medali Emas divisi Pengembangan Perangkat Lunak di Gemastik XVIII dengan prototipe klasifikasi rekaman batuk TB.',
       },
       {
         en: 'Extracted features using MFCCs and spectral descriptors to capture patterns in respiratory audio.',
@@ -21,7 +21,6 @@ export const projects: ProjectItem[] = [
         id: 'Melatih jaringan LSTM pada data audio sekuensial untuk membedakan batuk TB dari subjek sehat.',
       },
     ],
-    image: '/portfolio/images/projects/tb-cough.jpg',
     links: { github: 'https://github.com/eycoo/TB-Cough-Detection-Model' },
   },
   {
@@ -39,8 +38,7 @@ export const projects: ProjectItem[] = [
         id: 'Merancang arsitektur microservice menggunakan IndoBERT untuk NER, Whisper untuk ASR, YOLOv8 Nano dan PaddleOCR untuk parsing struk, serta Phi 3 Mini dengan pgvector untuk retrieval augmented generation.',
       },
     ],
-    image: '/portfolio/images/projects/finvibe.jpg',
-    links: { github: 'https://github.com/eycoo/FinVibe-prototype' },
+    links: { github: 'https://github.com/eycoo/C2C' },
   },
   {
     id: 'chest-xray',
@@ -57,7 +55,6 @@ export const projects: ProjectItem[] = [
         id: 'Mengungguli baseline DINOv2, MaxViT, dan ConvNeXtV2 di 4 skenario. Hasil terbaik: F1 Macro 45.17% dan AUC OVR 77.47% pada data seimbang dengan augmentasi feature space, dan F1 Macro 38.55% pada data tidak seimbang tanpa augmentasi.',
       },
     ],
-    image: '/portfolio/images/projects/chest-xray.jpg',
     links: { github: 'https://github.com/eycoo/ChestX-Ray' },
   },
   {
@@ -79,7 +76,6 @@ export const projects: ProjectItem[] = [
         id: 'Menemukan bahwa Naive Bayes lebih baik pada tugas dominan frekuensi, sementara HMM lebih kompetitif pada ukuran codebook kecil (85% akurasi pada 32 cluster).',
       },
     ],
-    image: '/portfolio/images/projects/audio-classification.jpg',
     links: { github: 'https://github.com/eycoo/Final-Project-Kecerdasan-Komputasional' },
   },
   {
@@ -101,7 +97,6 @@ export const projects: ProjectItem[] = [
         id: 'Penambahan data sintetis ke training set meningkatkan akurasi classifier eksternal (XGBoost/ViT).',
       },
     ],
-    image: '/portfolio/images/projects/synthetic-data.jpg',
     links: {},
   },
   {
@@ -123,7 +118,6 @@ export const projects: ProjectItem[] = [
         id: 'Memberikan feedback audio agar siswa dapat belajar logika pemrograman melalui susunan blok fisik tanpa ketergantungan layar.',
       },
     ],
-    image: '/portfolio/images/projects/codesight.jpg',
     links: { github: 'https://github.com/eycoo/Object-Detection-for-Visually-Impaired-Education' },
   },
   {
@@ -141,7 +135,6 @@ export const projects: ProjectItem[] = [
         id: 'Merancang algoritma untuk menemukan dan mengonfirmasi orang yang batuk dalam sebuah kelompok berdasarkan sinyal audio dan visual.',
       },
     ],
-    image: '/portfolio/images/projects/cough-pose.jpg',
     links: {},
   },
 ]

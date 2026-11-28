@@ -16,22 +16,24 @@
     "close": "Close"
   },
   "hero": {
-    "roles": [
-      "Computer Vision",
-      "Audio Processing",
-      "Generative Models",
-      "Neuromorphic Research"
-    ],
-    "subtitle": "I'm an Artificial Intelligence Engineering student at ITS Surabaya. I work on audio processing, computer vision, and generative models, and received a Gold Medal at Gemastik XVIII.",
-    "cta_contact": "Contact Me",
-    "cta_cv": "Download CV"
+    "subtitle": "I study Artificial Intelligence Engineering at ITS in Surabaya. My work covers audio classification, computer vision, and generative models.",
+    "cta_projects": "View projects",
+    "cta_cv": "Download CV",
+    "spotlight": {
+      "label": "Featured research",
+      "title": "Chest X-ray classification",
+      "method": "Classified chest X-rays into six categories using a frozen Stable Diffusion U-Net and Dual Feature Aggregation.",
+      "code": "View chest X-ray code on GitHub",
+      "test": "Balanced data with feature-space augmentation."
+    }
   },
   "projects": {
     "eyebrow": "Selected Projects",
     "tag": "Applied Research",
     "heading": "Projects",
-    "body": "I work on TB cough detection, medical image classification, synthetic data, and audio processing. Here are the methods, experimental results, and available repositories.",
-    "filter_all": "All",
+    "body": "Methods, evaluation results, and source code for projects in audio, computer vision, and applied AI.",
+    "filter_label": "Filter by topic",
+    "filter_all": "All topics",
     "detail": "Details",
     "close": "Close",
     "view_github": "GitHub",

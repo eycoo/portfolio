@@ -2,6 +2,24 @@ import type { ExperienceItem } from '../types'
 
 export const experiences: ExperienceItem[] = [
   {
+    id: 'laboratorium-komputasi-cerdas-dan-visi',
+    company: 'Laboratorium Komputasi Cerdas dan Visi',
+    role: { en: 'Laboratory Administrator', id: 'Administrator Laboratorium' },
+    period: 'Jun 2026 to Present',
+    location: 'Surabaya, Indonesia',
+    current: true,
+    bullets: [
+      {
+        en: 'Developed a two-day, hands-on AI workshop for high school students using Teachable Machine and Netlify.',
+        id: 'Menyusun lokakarya AI dua hari untuk siswa SMA dengan praktik langsung memakai Teachable Machine dan Netlify.',
+      },
+      {
+        en: 'Support lab operations and research activities.',
+        id: 'Mendukung kegiatan riset dan operasional laboratorium.',
+      },
+    ],
+  },
+  {
     id: 'mengasihi',
     company: 'MengAsihi RAG Based AI Chatbot',
     role: { en: 'Freelance AI Engineer', id: 'AI Engineer Freelance' },

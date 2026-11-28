@@ -5,6 +5,7 @@ import SectionHeader from '../components/ui/SectionHeader'
 import { projects } from '../data/projects'
 
 const ALL = '__all__'
+const TAGS = Array.from(new Set(projects.flatMap((project) => project.tags))).sort()
 
 export default function Projects() {
   const { t, i18n } = useTranslation()
@@ -12,7 +13,6 @@ export default function Projects() {
   const [activeTag, setActiveTag] = useState(ALL)
   const [open, setOpen] = useState<string | null>(null)
 
-  const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)))
   const filtered =
     activeTag === ALL ? projects : projects.filter((p) => p.tags.includes(activeTag))
 
@@ -39,29 +39,25 @@ export default function Projects() {
           </div>
         </div>
 
-          <div className="flex flex-wrap gap-2 pb-10">
-            {[ALL, ...allTags].map((tag) => {
-              const isActive = activeTag === tag
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => setActiveTag(tag)}
-                  aria-pressed={isActive}
-                  className={
-                    't-label min-h-11 cursor-pointer rounded-brand border px-3.5 py-2 transition-colors duration-500 ' +
-                    (isActive
-                      ? 'border-ink bg-ink text-base'
-                      : 'border-line-2 text-ink-3 hover:border-ink hover:text-ink')
-                  }
-                >
-                  {tag === ALL ? t('projects.filter_all') : tag}
-                </button>
-              )
-            })}
-          </div>
+        <div className="flex flex-wrap items-center gap-3 pb-5">
+          <label htmlFor="project-filter" className="t-label text-ink-2">
+            {t('projects.filter_label')}
+          </label>
+          <select
+            id="project-filter"
+            className="project-filter t-label"
+            value={activeTag}
+            onChange={(event) => {
+              setActiveTag(event.target.value)
+              setOpen(null)
+            }}
+          >
+            <option value={ALL}>{t('projects.filter_all')}</option>
+            {TAGS.map((tag) => <option key={tag}>{tag}</option>)}
+          </select>
+        </div>
 
-        <ul className="border-b border-line">
+        <ul className="project-index">
             {filtered.map((project, i) => {
               const isOpen = open === project.id
               return (
@@ -70,7 +66,7 @@ export default function Projects() {
                     type="button"
                     onClick={() => setOpen(isOpen ? null : project.id)}
                     aria-expanded={isOpen}
-                    aria-controls={`project-${project.id}`}
+                    aria-controls={isOpen ? `project-${project.id}` : undefined}
                     className="grid w-full cursor-pointer grid-cols-1 items-baseline gap-3 py-7 text-left lg:grid-cols-12 lg:gap-6 lg:py-9"
                   >
                     <div className="min-w-0 lg:col-span-9">
@@ -105,7 +101,7 @@ export default function Projects() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
                         <div className="grid grid-cols-1 gap-8 pb-10 lg:grid-cols-12 lg:gap-6">

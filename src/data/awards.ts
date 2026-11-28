@@ -3,6 +3,36 @@ import type { AwardItem } from '../types'
 export const awards: AwardItem[] = [
   {
     medal: 'gold',
+    title: { en: '1st Place', id: 'Juara 1' },
+    event: 'Yogyakarta Economics Symposium',
+    year: 2026,
+  },
+  {
+    medal: 'special',
+    title: { en: 'Honorable Mention', id: 'Juara Harapan' },
+    event: 'Joints X Inspire, Data Science (FMIPA UGM)',
+    year: 2026,
+  },
+  {
+    medal: 'special',
+    title: { en: 'Top 30 Paper', id: 'Top 30 Paper' },
+    event: 'Kemenkeu Call for Papers (CFP)',
+    year: 2026,
+  },
+  {
+    medal: 'special',
+    title: { en: 'Finalist', id: 'Finalis' },
+    event: 'BRIN AIDeaNation',
+    year: 2026,
+  },
+  {
+    medal: 'special',
+    title: { en: 'Finalist', id: 'Finalis' },
+    event: 'IRIFair BRINathon',
+    year: 2026,
+  },
+  {
+    medal: 'gold',
     title: { en: 'Gold Medal', id: 'Medali Emas' },
     event: 'Software Development Division, Gemastik XVIII',
     year: 2025,

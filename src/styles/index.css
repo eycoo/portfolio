@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #102528;
-  --color-elev: #152e2d;
-  --color-surface: #183134;
-  --color-surface-2: #20433f;
-  --color-ink: #f2f5ef;
-  --color-ink-2: #cedbd5;
-  --color-ink-3: #b7c9c5;
-  --color-accent: #c2e8cf;
-  --color-line: #45605b;
-  --color-line-2: #819d94;
+  --color-base: #101113;
+  --color-elev: #15171b;
+  --color-surface: #1a1d23;
+  --color-surface-2: #222730;
+  --color-ink: #f4f5f7;
+  --color-ink-2: #d4d8e0;
+  --color-ink-3: #a7afbe;
+  --color-accent: #8bb9ff;
+  --color-line: #30343b;
+  --color-line-2: #737d8d;
   --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --radius-brand: 6px;
 }
 
 :root {
-  --shell: 1480px;
-  --gutter: clamp(20px, 4.5vw, 72px);
+  --shell: 1200px;
+  --gutter: clamp(18px, 4vw, 56px);
+  --action: #065dcc;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
@@ -94,10 +95,10 @@ button {
 }
 
 .t-display {
-  font-size: clamp(2.75rem, 9.5vw, 9rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
 }
 
 .t-h1 {
@@ -153,16 +154,110 @@ button {
   line-height: 1.25;
 }
 
-.hero {
-  background: linear-gradient(125deg, #173d35 0%, #204e4a 60%, #102528 100%);
-}
-
-.hero__name {
-  padding-block: clamp(48px, 7vw, 104px);
-}
-
 .hero__intro {
-  border-top: 1px solid var(--color-line-2);
+  padding-block: clamp(52px, 7.6vw, 106px) clamp(36px, 5vw, 66px);
+  text-align: center;
+}
+
+.hero__intro h1 {
+  margin-block: 14px 18px;
+  text-wrap: balance;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.spotlight {
+  max-width: 1000px;
+  margin-inline: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--color-elev);
+}
+
+.spotlight__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 14px clamp(16px, 3.5vw, 36px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.spotlight__body {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 4vw, 38px);
+}
+
+.spotlight__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 5px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.spotlight__results {
+  align-self: center;
+}
+
+.spotlight__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+  gap: 10px;
+}
+
+.spotlight__metrics > div {
+  container-type: inline-size;
+  padding: 12px clamp(10px, 2vw, 18px);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.spotlight__metrics dd {
+  margin: 2px 0 0;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 23cqi, 2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .spotlight__body {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.6fr);
+  }
+}
+
+.project-index {
+  padding-inline: clamp(14px, 3.2vw, 34px);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-elev);
+}
+
+.project-index > :first-child {
+  border-top: 0;
+}
+
+.project-filter {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-brand);
+  color: var(--color-ink);
+  background: var(--color-surface);
 }
 
 #skills {
@@ -170,7 +265,8 @@ button {
 }
 
 #contact {
-  background: linear-gradient(135deg, #102528, #204e4a);
+  background: var(--color-elev);
+  border-block: 1px solid var(--color-line);
 }
 
 footer {
@@ -182,7 +278,7 @@ footer {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  border-radius: var(--radius-brand);
+  border-radius: 24px;
   padding: 12px 24px;
   font-family: var(--font-body);
   font-size: 1rem;
@@ -194,16 +290,16 @@ footer {
 }
 
 .btn--solid {
-  background: var(--color-accent);
-  color: var(--color-base);
+  background: var(--action);
+  color: #fff;
 }
 
 .btn--solid:hover {
-  background: var(--color-ink);
+  background: #0756b7;
 }
 
 .btn--ghost {
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-ink);
   border-color: var(--color-line-2);
 }
