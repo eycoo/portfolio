@@ -155,6 +155,7 @@ button {
 }
 
 .hero__intro {
+  position: relative;
   padding-block: clamp(52px, 7.6vw, 106px) clamp(36px, 5vw, 66px);
   text-align: center;
 }
@@ -170,6 +171,73 @@ button {
   justify-content: center;
   gap: 10px;
   margin-top: 26px;
+}
+
+.hero-cursors {
+  display: none;
+}
+
+@media (min-width: 70rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-cursors {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-cursor {
+    --cursor-color: var(--color-ink-2);
+    --cursor-start: -30px 34px;
+    --cursor-middle: 54px -12px;
+    --cursor-end: 96px 56px;
+    position: absolute;
+    inset-block-start: 64%;
+    inset-inline-start: 3%;
+    display: inline-flex;
+    align-items: flex-start;
+    color: var(--cursor-color);
+    animation: hero-cursor-pass 3.8s ease-in-out 250ms both;
+  }
+
+  .hero-cursor:last-child {
+    --cursor-color: var(--color-accent);
+    --cursor-start: 20px -32px;
+    --cursor-middle: -50px -4px;
+    --cursor-end: -75px 75px;
+    inset-block-start: 60%;
+    inset-inline-start: auto;
+    inset-inline-end: 2%;
+    animation-delay: 650ms;
+  }
+
+  .hero-cursor__label {
+    margin-block-start: 14px;
+    margin-inline-start: -3px;
+    padding: 4px 8px;
+    border-radius: 0 6px 6px 6px;
+    background: var(--cursor-color);
+    color: var(--color-base);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+@keyframes hero-cursor-pass {
+  0% {
+    opacity: 0;
+    translate: var(--cursor-start);
+  }
+  18%, 78% {
+    opacity: 1;
+  }
+  50% {
+    translate: var(--cursor-middle);
+  }
+  100% {
+    opacity: 0;
+    translate: var(--cursor-end);
+  }
 }
 
 .spotlight {

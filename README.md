@@ -28,6 +28,7 @@ npm run preview    # → http://localhost:4173/portfolio/
 - Inter Tight keeps long titles compact, and Inter is the body font. Blue distinguishes the primary action and featured results from neutral reading surfaces.
 - The page moves from a centered introduction to a research panel and scannable project and experience lists. At narrower widths, the panel stacks without hiding results.
 - The title and lead enter on load. The research panel enters once when it comes into view, with a brief blue edge to draw attention to the results. These effects respect reduced-motion preferences; navigation stays instant.
+- Two decorative topic cursors cross the sides of the introduction once on mouse-capable desktops. They do not intercept input, and touch layouts and reduced-motion users do not see them.
 - Project filters expose selection state. The certificate dialog supports Escape, trapped keyboard focus, and focus restoration. The mobile menu supports Escape and scrolling on short screens.
 - Section navigation uses native anchor links without animated page scrolling, so mobile menu closure cannot interrupt the jump to its destination.
 

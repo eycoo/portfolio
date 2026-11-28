@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import ActionLink from '../components/ui/ActionLink'
 
+const CURSOR_TOPICS = ['Audio', 'Computer Vision'] as const
+
 export default function Hero() {
   const { t, i18n } = useTranslation()
   const spotlight = useRef<HTMLElement>(null)
@@ -40,6 +42,22 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
             />
+          </div>
+          <div className="hero-cursors" aria-hidden="true">
+            {CURSOR_TOPICS.map((topic) => (
+              <span key={topic} className="hero-cursor">
+                <svg width="21" height="24" viewBox="0 0 21 24" focusable="false">
+                  <path
+                    d="M2 2L19 12.5L11 14.5L7 22Z"
+                    fill="currentColor"
+                    stroke="var(--color-base)"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="hero-cursor__label">{topic}</span>
+              </span>
+            ))}
           </div>
         </div>
 

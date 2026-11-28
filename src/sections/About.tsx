@@ -24,14 +24,14 @@ export default function About() {
 
         <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-16">
           <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-brand">
-                <img
-                  src="/portfolio/images/profile/farras.jpg"
-                  alt="Ahmad Naufal Farras"
-                  loading="lazy"
-                  className="aspect-[4/5] w-full max-w-[470px] object-cover"
-                />
-              </div>
+            <img
+              src="/portfolio/images/profile/farras.png"
+              alt="Ahmad Naufal Farras"
+              width={400}
+              height={400}
+              loading="lazy"
+              className="h-auto w-full max-w-[400px] rounded-brand"
+            />
           </div>
 
           <div className="min-w-0 lg:col-span-7">
