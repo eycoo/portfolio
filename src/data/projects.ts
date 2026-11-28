@@ -2,6 +2,74 @@ import type { ProjectItem } from '../types'
 
 export const projects: ProjectItem[] = [
   {
+    id: 'pass',
+    title: 'PASS: Football Possession Segmentation',
+    year: 2026,
+    tags: ['Sports Analytics', 'Time Series', 'Deep Learning'],
+    bullets: [
+      {
+        en: 'Co-authored a Phase 1 submission for More than a Hack 2027. The team used an ensemble of temporal convolutional networks, a bidirectional GRU, and Viterbi decoding to label possession from noisy football tracking data.',
+        id: 'Ikut menulis makalah untuk babak pertama More than a Hack 2027. Tim memakai gabungan jaringan konvolusi temporal, GRU dua arah, dan dekoder Viterbi untuk membaca penguasaan bola dari data pelacakan pertandingan.',
+      },
+      {
+        en: 'The submission reached 0.772 spell F1 on the five minutes with public labels. The full-match score was not available.',
+        id: 'Model tim mencapai F1 0,772 untuk segmen penguasaan bola pada lima menit data berlabel publik. Skor untuk pertandingan penuh belum tersedia.',
+      },
+    ],
+    links: {},
+  },
+  {
+    id: 'sigap-diy',
+    title: 'SIGAP-DIY: Food Price Early Warning',
+    year: 2026,
+    tags: ['Time Series', 'Food Prices', 'Climate Data'],
+    bullets: [
+      {
+        en: 'Co-authored a study for the Yogyakarta Economic Symposium testing whether rainfall anomalies in nine production areas could warn of food price spikes in Yogyakarta.',
+        id: 'Ikut menulis studi untuk Yogyakarta Economic Symposium. Kami menguji apakah anomali hujan di sembilan sentra produksi bisa memberi peringatan dini lonjakan harga pangan di DIY.',
+      },
+      {
+        en: "For red bird's-eye chili, AUC rose from 0.746 to 0.825 over 70 test weeks when we added ERA5 rainfall anomalies to a price-and-calendar baseline. The study also proposed tiers for issuing alerts.",
+        id: 'Untuk cabai rawit merah, AUC naik dari 0,746 ke 0,825 selama 70 minggu pengujian setelah kami menambahkan anomali hujan ERA5 ke model harga dan kalender. Studi ini juga mengusulkan tingkat peringatan.',
+      },
+    ],
+    links: {},
+  },
+  {
+    id: 'ragam',
+    title: 'RAGAM: Nitik Batik Sketch Review',
+    year: 2026,
+    tags: ['Research Proposal', 'Computer Vision', 'Image Retrieval'],
+    bullets: [
+      {
+        en: 'Led the digital product design for a BUDAYA GO! 2026 proposal. The team designed a web tool to compare sketches with documented Yogyakarta nitik batik motifs, mark differences, and record feedback from experienced artisans.',
+        id: 'Memimpin rancangan produk digital untuk proposal BUDAYA GO! 2026. Tim merancang alat web untuk membandingkan sketsa dengan motif batik nitik Yogyakarta yang terdokumentasi, menandai perbedaan, dan mencatat masukan dari pembatik berpengalaman.',
+      },
+      {
+        en: 'The review features are a proposed extension of BatikGAN. The team has not tested them with artisans.',
+        id: 'Fitur peninjauan masih berupa usulan pengembangan BatikGAN. Tim belum mengujinya bersama pembatik.',
+      },
+    ],
+    links: {},
+  },
+  {
+    id: 'oil-palm-drone-mapping',
+    title: 'Oil Palm Mapping with RGB Drones',
+    year: 2026,
+    tags: ['Research Proposal', 'Computer Vision', 'Geospatial', 'Agriculture'],
+    bullets: [
+      {
+        en: 'Co-developed a BPDP research proposal for using RGB drone imagery to map oil palm trees and empty planting sites, screen for visible Ganoderma symptoms, and plan inspection and harvest routes.',
+        id: 'Ikut menyusun proposal riset BPDP untuk memakai citra drone RGB guna memetakan pohon sawit dan titik tanam kosong, menyaring pohon bergejala Ganoderma, serta merencanakan rute inspeksi dan angkutan panen.',
+      },
+      {
+        en: 'The proposal plans a field census of about 2,000 trees to test whether the priority list finds more symptomatic trees in the first visits than random or sequential inspection.',
+        id: 'Proposal merencanakan sensus sekitar 2.000 pohon untuk menguji apakah daftar prioritas menemukan lebih banyak pohon bergejala pada kunjungan awal dibanding pemeriksaan acak atau berurutan.',
+      },
+    ],
+    links: {},
+  },
+  {
     id: 'tb-cough',
     title: 'TB Cough Detection System',
     year: 2025,
