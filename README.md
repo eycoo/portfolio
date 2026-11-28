@@ -28,7 +28,7 @@ npm run preview    # → http://localhost:4173/portfolio/
 - Inter Tight keeps long titles compact, and Inter is the body font. Blue distinguishes the primary action and featured results from neutral reading surfaces.
 - The page moves from a centered introduction to a research panel and scannable project and experience lists. At narrower widths, the panel stacks without hiding results.
 - Each section occupies at least one viewport below the fixed navigation. Native proximity snapping settles near section boundaries without blocking scrolling through long sections.
-- The bottom track shows reading progress. Two decorative cursors move in the desktop margins according to scroll position; they never intercept input and stay hidden with touch or reduced motion.
+- The bottom track shows reading progress. In the intro, projects, and skills, three decorative cursors run a short sequence with pauses and label changes. Scrolling shifts the scene with the section. The cursors never intercept input and stay hidden with touch or reduced motion.
 - The title and research panel enter once. Reduced motion disables those effects and scroll snapping while keeping the same content and links.
 - Project filters, the certificate dialog, the mobile menu, and deep links remain usable with keyboard and touch.
 

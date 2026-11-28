@@ -10,11 +10,16 @@ import Awards from './sections/Awards'
 import Contact from './sections/Contact'
 
 const CHAPTERS = ['top', 'projects', 'skills', 'about', 'experience', 'awards', 'contact'] as const
-const CURSOR_TOPICS = ['Audio', 'Computer Vision'] as const
+const CURSOR_SCENES: Partial<Record<string, readonly (readonly [string, string])[]>> = {
+  top: [['Audio', 'Signal'], ['Vision', 'Features'], ['Review', 'Metrics']],
+  projects: [['Model', 'Code'], ['Dataset', 'Features'], ['Review', 'Results']],
+  skills: [['Python', 'Libraries'], ['PyTorch', 'Training'], ['Tools', 'Workflow']],
+}
 
 export default function App() {
   const [active, setActive] = useState<string>('top')
   const frame = useRef<HTMLDivElement>(null)
+  const cursorCues = CURSOR_SCENES[active]
 
   useEffect(() => {
     const element = frame.current
@@ -32,9 +37,12 @@ export default function App() {
       const y = window.scrollY
       const limit = root.clientHeight * 0.33
       let chapter = 'top'
+      let chapterTop = 0
       for (const section of chapters) {
-        if (section.getBoundingClientRect().top > limit) break
+        const top = section.getBoundingClientRect().top
+        if (top > limit) break
         chapter = section.id
+        chapterTop = top
       }
       if (chapter !== lastChapter) {
         lastChapter = chapter
@@ -43,9 +51,9 @@ export default function App() {
 
       const progress = y / Math.max(1, root.scrollHeight - root.clientHeight)
       element.style.setProperty('--reading-progress', String(Math.min(1, Math.max(0, progress))))
-      if (cursorMedia.matches) {
-        element.style.setProperty('--cursor-x', Math.sin(y / 240) * 14 + 'px')
-        element.style.setProperty('--cursor-y', Math.sin(y / 360) * 66 + 'px')
+      if (cursorMedia.matches && CURSOR_SCENES[chapter]) {
+        const shift = Math.max(-160, Math.min(100, chapterTop * 0.45))
+        element.style.setProperty('--cursor-scroll-shift', shift + 'px')
       }
     }
 
@@ -86,16 +94,23 @@ export default function App() {
       </main>
       <Footer />
       <div className="chapter-progress" aria-hidden="true" />
-      <div className="chapter-cursors" aria-hidden="true">
-        {CURSOR_TOPICS.map((topic) => (
-          <span key={topic} className="chapter-cursor">
-            <svg width="21" height="24" viewBox="0 0 21 24" focusable="false">
-              <path d="M2 2L19 12.5L11 14.5L7 22Z" fill="currentColor" stroke="var(--color-base)" strokeWidth="1.5" strokeLinejoin="round" />
-            </svg>
-            <span className="chapter-cursor__label">{topic}</span>
-          </span>
-        ))}
-      </div>
+      {cursorCues && (
+        <div className="chapter-cursors" aria-hidden="true">
+          <div className="chapter-cursor-scene" key={active}>
+            {cursorCues.map(([label, next]) => (
+              <span key={label} className="chapter-cursor">
+                <svg width="21" height="24" viewBox="0 0 21 24" focusable="false">
+                  <path d="M2 2L19 12.5L11 14.5L7 22Z" fill="currentColor" stroke="var(--color-base)" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
+                <span className="chapter-cursor__label">
+                  <span>{label}</span>
+                  <span>{next}</span>
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
