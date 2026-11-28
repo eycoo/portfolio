@@ -10,7 +10,7 @@ export default function About() {
     { label: t('about.degree_label'), value: t('about.degree') },
     { label: t('about.period_label'), value: t('about.period') },
     { label: t('about.location_label'), value: t('about.location') },
-    { label: t('about.email_label'), value: 'ahmadnaufalfarras@gmail.com' },
+    { label: t('about.email_label'), value: 'ahmadnaufalfarras5@gmail.com' },
     { label: t('about.phone_label'), value: '+62 813-3138-3599' },
   ]
 

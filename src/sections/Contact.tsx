@@ -4,8 +4,8 @@ import SectionHeader from '../components/ui/SectionHeader'
 const CHANNELS = [
   {
     key: 'email',
-    href: 'mailto:ahmadnaufalfarras@gmail.com',
-    value: 'ahmadnaufalfarras@gmail.com',
+    href: 'mailto:ahmadnaufalfarras5@gmail.com',
+    value: 'ahmadnaufalfarras5@gmail.com',
   },
   {
     key: 'linkedin',
