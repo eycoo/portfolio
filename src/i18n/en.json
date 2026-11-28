@@ -13,6 +13,10 @@
     "menu": "Menu",
     "close": "Close"
   },
+  "cursor": {
+    "edit": "Edit",
+    "revised": "Revised"
+  },
   "hero": {
     "subtitle": "I study Artificial Intelligence Engineering at ITS. I train models to read images, recognize patterns in audio, and generate synthetic data.",
     "cta_projects": "View projects",
@@ -20,6 +24,7 @@
     "spotlight": {
       "label": "Experiment",
       "title": "Chest X-ray classification",
+      "title_draft": "Chest X-ray research",
       "method": "I used a frozen Stable Diffusion U-Net and combined its features with Dual Feature Aggregation to classify chest X-rays into six categories.",
       "code": "Open the code on GitHub",
       "test": "Results on balanced data with feature augmentation."
@@ -28,7 +33,8 @@
   "projects": {
     "eyebrow": "Portfolio",
     "tag": "2025–2026",
-    "heading": "Projects",
+    "heading": "AI projects",
+    "heading_draft": "Projects",
     "body": "From a model that classifies cough recordings to a coding tool for students with visual impairments.",
     "filter_label": "Topic",
     "filter_all": "All topics",
@@ -42,7 +48,8 @@
   "skills": {
     "eyebrow": "Toolbox",
     "tag": "Programming and modeling",
-    "heading": "Skills",
+    "heading": "Technical skills",
+    "heading_draft": "Skills",
     "body": "The languages, libraries, and tools I use to process data, train models, and build APIs."
   },
   "about": {

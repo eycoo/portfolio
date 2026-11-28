@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import SectionHeader from '../components/ui/SectionHeader'
+import CursorEditedText from '../components/ui/CursorEditedText'
 import { skillCategories } from '../data/skills'
 
-export default function Skills() {
+export default function Skills({ editText }: { editText: boolean }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language as 'en' | 'id'
 
@@ -17,7 +18,7 @@ export default function Skills() {
         <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-16">
           <div className="min-w-0 lg:col-span-6">
               <h2 className="t-h1 text-ink">
-                {t('skills.heading')}
+                <CursorEditedText active={editText} draft={t('skills.heading_draft')} text={t('skills.heading')} />
                 <span className="t-label ml-4 align-super text-ink-3">
                   ({String(skillCategories.length).padStart(2, '0')})
                 </span>

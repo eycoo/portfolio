@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'framer-motion'
 import SectionHeader from '../components/ui/SectionHeader'
+import CursorEditedText from '../components/ui/CursorEditedText'
 import { projects } from '../data/projects'
 
 const ALL = '__all__'
 const TAGS = Array.from(new Set(projects.flatMap((project) => project.tags))).sort()
 
-export default function Projects() {
+export default function Projects({ editText }: { editText: boolean }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language as 'en' | 'id'
   const [activeTag, setActiveTag] = useState(ALL)
@@ -27,7 +28,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10">
           <div className="min-w-0 lg:col-span-6">
               <h2 className="t-h1 text-ink">
-                {t('projects.heading')}
+                <CursorEditedText active={editText} draft={t('projects.heading_draft')} text={t('projects.heading')} />
                 <span className="t-label ml-4 align-super text-ink-3">
                   ({String(projects.length).padStart(2, '0')})
                 </span>

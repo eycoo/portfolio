@@ -13,6 +13,10 @@
     "menu": "Menu",
     "close": "Tutup"
   },
+  "cursor": {
+    "edit": "Sunting",
+    "revised": "Dirapikan"
+  },
   "hero": {
     "subtitle": "Saya kuliah Teknik Kecerdasan Artifisial di ITS. Saya melatih model untuk membaca citra, mengenali pola suara, dan membuat data sintetis.",
     "cta_projects": "Lihat proyek",
@@ -20,6 +24,7 @@
     "spotlight": {
       "label": "Eksperimen",
       "title": "Klasifikasi rontgen dada",
+      "title_draft": "Riset rontgen dada",
       "method": "Saya memakai U-Net Stable Diffusion tanpa melatih ulang bobotnya, lalu menggabungkan fitur dengan Dual Feature Aggregation untuk membedakan enam kategori rontgen dada.",
       "code": "Buka kode di GitHub",
       "test": "Hasil pada data seimbang dengan augmentasi fitur."
@@ -28,7 +33,8 @@
   "projects": {
     "eyebrow": "Portofolio",
     "tag": "2025–2026",
-    "heading": "Proyek",
+    "heading": "Proyek AI",
+    "heading_draft": "Proyek",
     "body": "Dari model yang mengolah rekaman batuk hingga alat bantu belajar coding untuk siswa tunanetra.",
     "filter_label": "Topik",
     "filter_all": "Semua topik",
@@ -42,7 +48,8 @@
   "skills": {
     "eyebrow": "Perangkat kerja",
     "tag": "Pemrograman dan pemodelan",
-    "heading": "Keahlian",
+    "heading": "Keahlian teknis",
+    "heading_draft": "Keahlian",
     "body": "Bahasa, pustaka, dan alat yang saya pakai untuk mengolah data, melatih model, dan membangun API."
   },
   "about": {

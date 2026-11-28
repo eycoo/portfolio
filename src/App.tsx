@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
+import CursorGlyph from './components/ui/CursorGlyph'
 import Hero from './sections/Hero'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
@@ -11,9 +12,9 @@ import Contact from './sections/Contact'
 
 const CHAPTERS = ['top', 'projects', 'skills', 'about', 'experience', 'awards', 'contact'] as const
 const CURSOR_SCENES: Partial<Record<string, readonly (readonly [string, string])[]>> = {
-  top: [['Audio', 'Signal'], ['Vision', 'Features'], ['Review', 'Metrics']],
-  projects: [['Model', 'Code'], ['Dataset', 'Features'], ['Review', 'Results']],
-  skills: [['Python', 'Libraries'], ['PyTorch', 'Training'], ['Tools', 'Workflow']],
+  top: [['Audio', 'Signal'], ['Vision', 'Features']],
+  projects: [['Model', 'Code'], ['Dataset', 'Features']],
+  skills: [['Python', 'Libraries'], ['PyTorch', 'Training']],
 }
 
 export default function App() {
@@ -84,9 +85,9 @@ export default function App() {
     <div ref={frame} className="portfolio-frame min-h-screen bg-base">
       <Navbar active={active} links={CHAPTERS.slice(1)} />
       <main id="main-content" className="chapter-stage" tabIndex={-1}>
-        <Hero />
-        <Projects />
-        <Skills />
+        <Hero editText={active === 'top'} />
+        <Projects editText={active === 'projects'} />
+        <Skills editText={active === 'skills'} />
         <About />
         <Experience />
         <Awards />
@@ -99,9 +100,7 @@ export default function App() {
           <div className="chapter-cursor-scene" key={active}>
             {cursorCues.map(([label, next]) => (
               <span key={label} className="chapter-cursor">
-                <svg width="21" height="24" viewBox="0 0 21 24" focusable="false">
-                  <path d="M2 2L19 12.5L11 14.5L7 22Z" fill="currentColor" stroke="var(--color-base)" strokeWidth="1.5" strokeLinejoin="round" />
-                </svg>
+                <CursorGlyph />
                 <span className="chapter-cursor__label">
                   <span>{label}</span>
                   <span>{next}</span>

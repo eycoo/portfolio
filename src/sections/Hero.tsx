@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import ActionLink from '../components/ui/ActionLink'
+import CursorEditedText from '../components/ui/CursorEditedText'
 
-export default function Hero() {
+export default function Hero({ editText }: { editText: boolean }) {
   const { t, i18n } = useTranslation()
   const spotlight = useRef<HTMLElement>(null)
   const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
@@ -50,7 +51,9 @@ export default function Hero() {
           </div>
           <div className="spotlight__body">
             <div>
-              <h2 id="spotlight-title" className="t-h2 text-ink">{t('hero.spotlight.title')}</h2>
+              <h2 id="spotlight-title" className="t-h2 text-ink">
+                <CursorEditedText active={editText} draft={t('hero.spotlight.title_draft')} text={t('hero.spotlight.title')} />
+              </h2>
               <p className="t-sm mt-3 max-w-[55ch] text-ink-2">{t('hero.spotlight.method')}</p>
               <a
                 className="spotlight__link t-label"
