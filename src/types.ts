@@ -28,9 +28,9 @@ export interface ProjectItem {
 }
 
 export interface AwardItem {
-  medal: 'gold' | 'silver' | 'bronze' | 'special'
-  title: Bilingual
+  result: Bilingual
   event: string
+  category?: Bilingual
   year: number
   image?: string
 }

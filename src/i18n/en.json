@@ -80,8 +80,8 @@
     "eyebrow": "Competitions and selections",
     "tag": "2023–2026",
     "heading": "Awards",
-    "body": "A Gemastik medal, data science competition results, and a Top 30 paper at the Kemenkeu Call for Papers.",
-    "view_cert": "View certificate",
+    "body": "Gold at Gemastik XVIII, first place at BRIN AIDeaNation, and research selections.",
+    "view_cert": "View {{event}} certificate",
     "close": "Close",
     "cert_alt": "Award certificate"
   },

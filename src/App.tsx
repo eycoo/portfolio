@@ -10,7 +10,17 @@ import Experience from './sections/Experience'
 import Awards from './sections/Awards'
 import Contact from './sections/Contact'
 
-const CHAPTERS = ['top', 'projects', 'skills', 'about', 'experience', 'awards', 'contact'] as const
+const CHAPTERS = [
+  ['top', Hero],
+  ['about', About],
+  ['experience', Experience],
+  ['projects', Projects],
+  ['awards', Awards],
+  ['skills', Skills],
+  ['contact', Contact],
+] as const
+const NAV_LINKS = CHAPTERS.slice(1).map(([id]) => id)
+
 const CURSOR_SCENES: Partial<Record<string, readonly (readonly [string, string])[]>> = {
   top: [['Audio', 'Signal'], ['Vision', 'Features']],
   projects: [['Model', 'Code'], ['Dataset', 'Features']],
@@ -83,15 +93,9 @@ export default function App() {
 
   return (
     <div ref={frame} className="portfolio-frame min-h-screen bg-base">
-      <Navbar active={active} links={CHAPTERS.slice(1)} />
+      <Navbar active={active} links={NAV_LINKS} />
       <main id="main-content" className="chapter-stage" tabIndex={-1}>
-        <Hero editText={active === 'top'} />
-        <Projects editText={active === 'projects'} />
-        <Skills editText={active === 'skills'} />
-        <About />
-        <Experience />
-        <Awards />
-        <Contact />
+        {CHAPTERS.map(([id, Chapter]) => <Chapter key={id} editText={active === id} />)}
       </main>
       <Footer />
       <div className="chapter-progress" aria-hidden="true" />
