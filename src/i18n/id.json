@@ -18,7 +18,7 @@
     "revised": "Dirapikan"
   },
   "hero": {
-    "subtitle": "Saya kuliah Teknik Kecerdasan Artifisial di ITS. Saya melatih model untuk membaca citra, mengenali pola suara, dan membuat data sintetis.",
+    "subtitle": "Saya kuliah Teknik Kecerdasan Artifisial di ITS dan melatih model deep learning untuk citra medis, audio, dan sinyal EEG. Saya ikut membuat model klasifikasi batuk TB yang meraih medali emas Gemastik XVIII.",
     "cta_projects": "Lihat proyek",
     "cta_cv": "Unduh CV",
     "spotlight": {
@@ -31,11 +31,11 @@
     }
   },
   "projects": {
-    "eyebrow": "Portofolio",
+    "eyebrow": "Karya",
     "tag": "2025–2026",
     "heading": "Proyek AI",
     "heading_draft": "Proyek",
-    "body": "Dari model yang mengolah rekaman batuk hingga alat bantu belajar coding untuk siswa tunanetra.",
+    "body": "Karya lomba, makalah riset, proposal, dan tugas kuliah di bidang citra medis, audio, deret waktu, dan aksesibilitas.",
     "filter_label": "Topik",
     "filter_all": "Semua topik",
     "detail": "Detail",
@@ -55,7 +55,7 @@
   "about": {
     "eyebrow": "Tentang saya",
     "tag": "Pendidikan",
-    "body": "Dalam proyek Gemastik, saya melatih model untuk membedakan rekaman batuk. Di proyek lain, saya menguji apakah gambar sintetis dari Stable Diffusion bisa membantu model belajar dari kategori dengan sedikit contoh.",
+    "body": "Saya mahasiswa tahun ketiga Teknik Kecerdasan Artifisial ITS. Saat ini saya menulis kode pelatihan spiking neural network di Avalon AI dan merancang sistem pencarian rujukan untuk chatbot panduan menyusui. Banyak proyek saya berurusan dengan kelas yang contohnya sedikit: 6 pasien ALS dibanding 150 peserta kontrol dalam studi EEG, kategori rontgen dada yang tidak seimbang, dan kelompok etnis yang gambarnya sedikit dalam dataset.",
     "education_label": "Pendidikan",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Gelar",
@@ -88,8 +88,8 @@
   "contact": {
     "eyebrow": "Kontak",
     "tag": "Surabaya, Indonesia",
-    "heading": "Hubungi saya",
-    "subtitle": "Kirim email jika kamu ingin membahas riset, lowongan AI engineer, atau proyek lepas.",
+    "heading": "Mari bekerja sama",
+    "subtitle": "Saya terbuka untuk posisi asisten peneliti, peran AI engineer, dan proyek lepas. Kirim email berisi gambaran singkat pekerjaannya.",
     "email_btn": "Kirim email",
     "linkedin_btn": "LinkedIn",
     "github_btn": "GitHub",

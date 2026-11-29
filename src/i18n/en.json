@@ -18,7 +18,7 @@
     "revised": "Revised"
   },
   "hero": {
-    "subtitle": "I study Artificial Intelligence Engineering at ITS. I train models to read images, recognize patterns in audio, and generate synthetic data.",
+    "subtitle": "I study Artificial Intelligence Engineering at ITS and train deep learning models on medical images, audio, and EEG signals. I worked on the TB cough classifier that won gold at Gemastik XVIII.",
     "cta_projects": "View projects",
     "cta_cv": "Download CV",
     "spotlight": {
@@ -31,11 +31,11 @@
     }
   },
   "projects": {
-    "eyebrow": "Portfolio",
+    "eyebrow": "Work",
     "tag": "2025–2026",
     "heading": "AI projects",
     "heading_draft": "Projects",
-    "body": "From a model that classifies cough recordings to a coding tool for students with visual impairments.",
+    "body": "Competition entries, research papers, proposals, and course projects in medical imaging, audio, time series, and accessibility.",
     "filter_label": "Topic",
     "filter_all": "All topics",
     "detail": "Details",
@@ -55,7 +55,7 @@
   "about": {
     "eyebrow": "About me",
     "tag": "Education",
-    "body": "For Gemastik, I trained a model to classify cough recordings. In a separate project, I tested whether synthetic images from Stable Diffusion could help models learn classes with few examples.",
+    "body": "I'm a third-year AI Engineering student at ITS. Right now I write spiking neural network training code at Avalon AI and design the retrieval system for a breastfeeding guidance chatbot. Many of my projects deal with classes that have few examples: 6 ALS patients against 150 controls in an EEG study, imbalanced chest X-ray categories, and ethnic groups with few images in a dataset.",
     "education_label": "Education",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Degree",
@@ -88,8 +88,8 @@
   "contact": {
     "eyebrow": "Contact",
     "tag": "Surabaya, Indonesia",
-    "heading": "Get in touch",
-    "subtitle": "Email me about research, AI engineering roles, or freelance projects.",
+    "heading": "Work with me",
+    "subtitle": "I'm open to research assistant positions, AI engineering roles, and freelance projects. Email me with a short description of the work.",
     "email_btn": "Send email",
     "linkedin_btn": "LinkedIn",
     "github_btn": "GitHub",

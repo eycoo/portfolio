@@ -46,12 +46,12 @@ export const experiences: ExperienceItem[] = [
     current: true,
     bullets: [
       {
-        en: 'Researching image classification with spiking neural networks under a confidentiality agreement.',
-        id: 'Meneliti klasifikasi citra dengan spiking neural network dalam perjanjian kerahasiaan.',
+        en: 'Researching image classification with spiking neural networks, using Izhikevich neuron dynamics, under a confidentiality agreement.',
+        id: 'Meneliti klasifikasi citra dengan spiking neural network berbasis dinamika neuron Izhikevich, di bawah perjanjian kerahasiaan.',
       },
       {
-        en: 'Built the spiking neural network training pipeline in PyTorch, including custom layers, surrogate gradients, and temporal encoders.',
-        id: 'Membangun alur pelatihan spiking neural network di PyTorch dengan layer, surrogate gradient, dan encoder waktu buatan sendiri.',
+        en: 'Built the spiking neural network training pipeline in plain PyTorch, without an SNN framework, including custom layers, surrogate gradients, and temporal encoders.',
+        id: 'Membangun alur pelatihan spiking neural network langsung di PyTorch tanpa framework SNN, termasuk layer, surrogate gradient, dan encoder waktu buatan sendiri.',
       },
     ],
   },
@@ -81,12 +81,12 @@ export const experiences: ExperienceItem[] = [
     location: 'Sidoarjo, Indonesia',
     bullets: [
       {
-        en: 'Received funding for a digital village project focused on tilapia farming.',
-        id: 'Mendapat pendanaan untuk proyek desa digital bagi budidaya ikan nila.',
-      },
-      {
         en: 'Built a CNN with a CBAM attention module to classify tilapia health and detect disease.',
         id: 'Membuat model CNN dengan modul perhatian CBAM untuk mengelompokkan kondisi kesehatan ikan nila dan mendeteksi penyakit.',
+      },
+      {
+        en: 'The model was part of a funded digital village project for tilapia farming.',
+        id: 'Model ini bagian dari proyek desa digital untuk budidaya ikan nila yang lolos pendanaan.',
       },
     ],
   },
