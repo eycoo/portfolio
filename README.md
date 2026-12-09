@@ -28,7 +28,10 @@ npm run preview    # → http://localhost:4173/portfolio/
 - Inter Tight keeps long titles compact, and Inter is the body font. Blue distinguishes the primary action and featured results from neutral reading surfaces.
 - The introduction leads into Profile, Experience, Projects, Awards, Skills, and Contact. Navigation follows the same order so each link matches the scroll sequence.
 - Each section occupies at least one viewport below the fixed navigation. Native proximity snapping settles near section boundaries without blocking scrolling through long sections.
-- The bottom track shows reading progress. Two decorative cursors follow the intro, Projects, and Skills scenes. A third cursor selects a visible headline and types its final wording once per visit to the section. The final wording stays available to assistive technology throughout. Touch and reduced-motion users see the finished text without the animation.
+- The bottom track shows reading progress. Up to six labeled "collaborator" cursors (`src/components/fx/CursorSwarm.tsx`) wander the page gutters, click, follow the visitor's mouse for a moment, and scatter on click. Their labels change with each section. A "You/Kamu" tag follows the visitor's own pointer.
+- The hero has an interactive neuron field (`NeuralField.tsx`): dots near the pointer light up and connect to it, and a click sends a pulse. Without a mouse, a slow ghost pointer moves it.
+- Cards use a pointer-following glow with a slight tilt; buttons are magnetic; stats and metrics count up; Experience is a timeline that fills as you scroll; Skills has two hover-to-pause marquees.
+- A cursor still selects a visible headline and types its final wording once per visit to the section. The final wording stays available to assistive technology throughout.
 - The title and research panel enter once. Reduced motion disables those effects and scroll snapping while keeping the same content and links.
 - Project filters, the certificate dialog, the mobile menu, and deep links remain usable with keyboard and touch.
 - Awards lead with the event name and put medals and wins ahead of finalist results. When a certificate is available, its button sits beside the year so it doesn't add a line to the entry.

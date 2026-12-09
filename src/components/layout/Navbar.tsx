@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion } from 'framer-motion'
 
 interface NavbarProps {
   active: string
@@ -42,7 +43,7 @@ export default function Navbar({ active, links }: NavbarProps) {
       <a href="#main-content" className="skip-link">
         {i18n.language === 'id' ? 'Lewati ke konten' : 'Skip to content'}
       </a>
-      <nav className="hair-b bg-base">
+      <nav className="nav-bar hair-b">
         <div className="shell flex h-16 items-center justify-between gap-6">
           <a
             href="#top"
@@ -52,15 +53,16 @@ export default function Navbar({ active, links }: NavbarProps) {
             Farras
           </a>
 
-          <ul className="hidden items-center gap-6 lg:flex">
+          <ul className="nav-links hidden items-center lg:flex">
             {links.map((id) => (
-              <li key={id}>
+              <li key={id} className="relative">
+                {active === id && (
+                  <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} aria-hidden="true" />
+                )}
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'location' : undefined}
-                  className={`split-trigger t-label cursor-pointer transition-colors duration-500 ${
-                    active === id ? 'text-ink' : 'text-ink-3 hover:text-ink'
-                  }`}
+                  className={`nav-link t-label ${active === id ? 'text-ink' : 'text-ink-3 hover:text-ink'}`}
                 >
                   {t(`nav.${id}`)}
                 </a>
@@ -93,7 +95,7 @@ export default function Navbar({ active, links }: NavbarProps) {
         </div>
       </nav>
 
-      <div id="mobile-navigation" hidden={!open} className="hair-b bg-base lg:hidden">
+      <div id="mobile-navigation" hidden={!open} className="nav-bar hair-b lg:hidden">
         <ul className="shell max-h-[calc(100dvh-4rem)] overflow-y-auto py-2">
           {links.map((id) => (
             <li key={id} className="hair">

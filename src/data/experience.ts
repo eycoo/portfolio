@@ -2,6 +2,20 @@ import type { ExperienceItem } from '../types'
 
 export const experiences: ExperienceItem[] = [
   {
+    id: 'its-assistant-lecturer',
+    company: 'Institut Teknologi Sepuluh Nopember',
+    role: { en: 'Assistant Lecturer, Data Mining and Computational Intelligence', id: 'Asisten Dosen, Data Mining dan Kecerdasan Komputasional' },
+    period: { en: 'Sep 2026 to present', id: 'Sep 2026 sampai sekarang' },
+    location: 'Surabaya, Indonesia',
+    current: true,
+    bullets: [
+      {
+        en: 'Assist in teaching the Data Mining and Computational Intelligence courses.',
+        id: 'Membantu pengajaran mata kuliah Data Mining dan Kecerdasan Komputasional.',
+      },
+    ],
+  },
+  {
     id: 'laboratorium-komputasi-cerdas-dan-visi',
     company: 'Laboratorium Komputasi Cerdas dan Visi',
     role: { en: 'Laboratory Administrator', id: 'Administrator Laboratorium' },
@@ -12,10 +26,6 @@ export const experiences: ExperienceItem[] = [
       {
         en: 'Developed a two-day, hands-on AI workshop for high school students using Teachable Machine and Netlify.',
         id: 'Menyusun lokakarya AI dua hari untuk siswa SMA dengan praktik langsung memakai Teachable Machine dan Netlify.',
-      },
-      {
-        en: 'Support lab operations and research activities.',
-        id: 'Mendukung kegiatan riset dan operasional laboratorium.',
       },
     ],
   },
@@ -28,12 +38,12 @@ export const experiences: ExperienceItem[] = [
     current: true,
     bullets: [
       {
-        en: 'Designing how the breastfeeding chatbot retrieves reference material before answering, including the language model, vector database, and retrieval method.',
-        id: 'Merancang cara chatbot panduan menyusui mencari rujukan sebelum menjawab, termasuk pemilihan model bahasa, basis data vektor, dan metode pencarian.',
+        en: 'Architecting the retrieval-augmented generation (RAG) pipeline for a breastfeeding guidance chatbot, selecting the language model, vector database, and retrieval strategy.',
+        id: 'Merancang arsitektur pipeline retrieval-augmented generation (RAG) untuk chatbot panduan menyusui, termasuk pemilihan model bahasa, basis data vektor, dan strategi pencarian rujukan.',
       },
       {
-        en: 'Planning the REST API and native Android app, with safeguards against unsupported answers and attention to response times.',
-        id: 'Merancang REST API dan aplikasi Android. Fokus saya pada waktu respons dan cara mencegah jawaban tanpa rujukan.',
+        en: 'Defining a microservice backend with a REST API and a native Android client, with latency targets and guardrails that block answers without source support.',
+        id: 'Menyusun backend microservice dengan REST API dan aplikasi Android native, lengkap dengan target latensi dan pengaman yang menolak jawaban tanpa rujukan.',
       },
     ],
   },

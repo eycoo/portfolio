@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
-import CursorGlyph from './components/ui/CursorGlyph'
+import CursorSwarm from './components/fx/CursorSwarm'
 import Hero from './sections/Hero'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
@@ -21,22 +21,14 @@ const CHAPTERS = [
 ] as const
 const NAV_LINKS = CHAPTERS.slice(1).map(([id]) => id)
 
-const CURSOR_SCENES: Partial<Record<string, readonly (readonly [string, string])[]>> = {
-  top: [['Audio', 'Signal'], ['Vision', 'Features']],
-  projects: [['Model', 'Code'], ['Dataset', 'Features']],
-  skills: [['Python', 'Libraries'], ['PyTorch', 'Training']],
-}
-
 export default function App() {
   const [active, setActive] = useState<string>('top')
   const frame = useRef<HTMLDivElement>(null)
-  const cursorCues = CURSOR_SCENES[active]
 
   useEffect(() => {
     const element = frame.current
     const main = document.getElementById('main-content')
     const chapters = Array.from(main?.children ?? [])
-    const cursorMedia = window.matchMedia('(min-width: 70rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     if (!element || !main) return
 
     const root = document.documentElement
@@ -48,12 +40,10 @@ export default function App() {
       const y = window.scrollY
       const limit = root.clientHeight * 0.33
       let chapter = 'top'
-      let chapterTop = 0
       for (const section of chapters) {
         const top = section.getBoundingClientRect().top
         if (top > limit) break
         chapter = section.id
-        chapterTop = top
       }
       if (chapter !== lastChapter) {
         lastChapter = chapter
@@ -62,10 +52,6 @@ export default function App() {
 
       const progress = y / Math.max(1, root.scrollHeight - root.clientHeight)
       element.style.setProperty('--reading-progress', String(Math.min(1, Math.max(0, progress))))
-      if (cursorMedia.matches && CURSOR_SCENES[chapter]) {
-        const shift = Math.max(-160, Math.min(100, chapterTop * 0.45))
-        element.style.setProperty('--cursor-scroll-shift', shift + 'px')
-      }
     }
 
     const schedule = () => {
@@ -75,7 +61,6 @@ export default function App() {
     resize.observe(element)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
-    cursorMedia.addEventListener('change', schedule)
 
     const initialAnchor = window.location.hash.slice(1)
     if (initialAnchor && window.scrollY === 0) {
@@ -86,7 +71,6 @@ export default function App() {
       resize.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
-      cursorMedia.removeEventListener('change', schedule)
       if (pendingFrame) window.cancelAnimationFrame(pendingFrame)
     }
   }, [])
@@ -99,21 +83,7 @@ export default function App() {
       </main>
       <Footer />
       <div className="chapter-progress" aria-hidden="true" />
-      {cursorCues && (
-        <div className="chapter-cursors" aria-hidden="true">
-          <div className="chapter-cursor-scene" key={active}>
-            {cursorCues.map(([label, next]) => (
-              <span key={label} className="chapter-cursor">
-                <CursorGlyph />
-                <span className="chapter-cursor__label">
-                  <span>{label}</span>
-                  <span>{next}</span>
-                </span>
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+      <CursorSwarm scene={active} />
     </div>
   )
 }

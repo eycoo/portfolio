@@ -1,8 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight } from 'lucide-react'
+import { Award, Medal, Star, Trophy } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import SectionHeader from '../components/ui/SectionHeader'
+import SpotlightCard from '../components/ui/SpotlightCard'
+import Reveal from '../components/ui/Reveal'
 import { awards } from '../data/awards'
+import type { AwardItem } from '../types'
+
+function tierOf(award: AwardItem) {
+  const result = award.result.en
+  if (/gold|1st/i.test(result)) return 'gold'
+  if (/bronze/i.test(result)) return 'bronze'
+  if (/honorable|top/i.test(result)) return 'silver'
+  return 'plain'
+}
+
+const TIER_ICON = { gold: Trophy, bronze: Medal, silver: Award, plain: Star }
 
 export default function Awards() {
   const { t, i18n } = useTranslation()
@@ -10,6 +24,7 @@ export default function Awards() {
   const [lightbox, setLightbox] = useState<{ image: string; event: string } | null>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const certificateTrigger = useRef<HTMLButtonElement | null>(null)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     if (!lightbox) return
@@ -48,57 +63,60 @@ export default function Awards() {
           <div className="min-w-0 lg:col-span-6">
             <h2 className="t-h1 text-ink">
               {t('awards.heading')}
-              <span className="t-label ml-4 align-super text-ink-3">
-                ({String(awards.length).padStart(2, '0')})
-              </span>
+              <span className="t-label ml-4 align-super text-ink-3">({String(awards.length).padStart(2, '0')})</span>
             </h2>
           </div>
-
           <div className="min-w-0 lg:col-span-6">
-            <p className="t-lead max-w-[470px] text-ink-2">{t('awards.body')}</p>
+            <Reveal>
+              <p className="t-lead max-w-[470px] text-ink-2">{t('awards.body')}</p>
+            </Reveal>
           </div>
         </div>
 
-        <ul className="border-b border-line">
-          {awards.map(({ event, result, category, year, image }, index) => (
-            <li
-              key={`${event}-${year}`}
-              className="hair grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 py-4 sm:items-center sm:gap-x-6"
-            >
-              <div className="min-w-0">
-                <h3 className="t-h3 text-ink [overflow-wrap:anywhere]">{event}</h3>
-                <p className="t-label mt-1 text-ink-2">
-                  <span className={index === 0 ? 'text-accent' : undefined}>{result[lang]}</span>
-                  {category && (
-                    <span className="text-ink-3">
-                      <span aria-hidden="true"> · </span>
-                      <span className="sr-only">, </span>
-                      {category[lang]}
-                    </span>
-                  )}
-                </p>
-              </div>
-
-              <div className="grid min-h-11 grid-cols-[auto_2.75rem] items-center">
-                <time dateTime={String(year)} className="t-label text-ink-3 tabular-nums">{year}</time>
-                {image && (
-                  <button
-                    type="button"
-                    onClick={(click) => {
-                      certificateTrigger.current = click.currentTarget
-                      setLightbox({ image, event })
-                    }}
-                    aria-haspopup="dialog"
-                    aria-label={t('awards.view_cert', { event })}
-                    title={t('awards.view_cert', { event })}
-                    className="grid size-11 cursor-pointer place-items-center rounded-brand text-ink-2 transition-colors hover:bg-surface hover:text-accent active:bg-surface"
-                  >
-                    <ArrowUpRight aria-hidden="true" size={16} />
-                  </button>
-                )}
-              </div>
-            </li>
-          ))}
+        <ul className="award-grid">
+          {awards.map((award, index) => {
+            const { event, result, category, year, image } = award
+            const tier = tierOf(award)
+            const Icon = TIER_ICON[tier]
+            return (
+              <motion.li
+                key={`${event}-${year}-${result.en}`}
+                className={index < 3 ? 'award-grid__lead' : undefined}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <SpotlightCard className={`award-card award-card--${tier}`}>
+                  <span className="award-card__icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="award-card__result t-label">{result[lang]}</p>
+                    <h3 className="font-display mt-1 text-[1.3rem] leading-snug font-medium tracking-tight text-ink [overflow-wrap:anywhere]">{event}</h3>
+                    {category && <p className="t-label mt-1 text-ink-3">{category[lang]}</p>}
+                  </div>
+                  <div className="flex flex-col items-end justify-between gap-2 self-stretch">
+                    <time dateTime={String(year)} className="t-label text-ink-3 tabular-nums">{year}</time>
+                    {image && (
+                      <button
+                        type="button"
+                        onClick={(click) => {
+                          certificateTrigger.current = click.currentTarget
+                          setLightbox({ image, event })
+                        }}
+                        aria-haspopup="dialog"
+                        aria-label={t('awards.view_cert', { event })}
+                        className="cert-btn t-label"
+                      >
+                        {t('awards.cert_short')}
+                      </button>
+                    )}
+                  </div>
+                </SpotlightCard>
+              </motion.li>
+            )
+          })}
         </ul>
       </div>
 
@@ -115,7 +133,10 @@ export default function Awards() {
           <h3 id="award-certificate-title" className="sr-only">
             {t('awards.cert_alt')}: {lightbox.event}
           </h3>
-          <img
+          <motion.img
+            initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             src={lightbox.image}
             alt={`${t('awards.cert_alt')}: ${lightbox.event}`}
             className="max-h-[75dvh] max-w-full rounded-brand object-contain"

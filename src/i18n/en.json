@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "based": "Surabaya",
-    "role": "AI engineer and deep learning researcher"
-  },
   "nav": {
     "projects": "Projects",
     "skills": "Skills",
@@ -15,87 +11,111 @@
   },
   "cursor": {
     "edit": "Edit",
-    "revised": "Revised"
+    "revised": "Revised",
+    "typing": "Typing"
   },
   "hero": {
-    "subtitle": "I study Artificial Intelligence Engineering at ITS and train deep learning models on medical images, audio, and EEG signals. I worked on the TB cough classifier that won gold at Gemastik XVIII.",
-    "cta_projects": "View projects",
-    "cta_cv": "Download CV",
+    "subtitle": "Artificial Intelligence student at ITS, assistant lecturer for Data Mining and Computational Intelligence, and AI research assistant at Avalon AI. I built the audio model for a TB cough detector that won gold at Gemastik XVIII.",
+    "cta_projects": "See my projects",
+    "cta_cv": "Download CV (PDF)",
     "spotlight": {
-      "label": "Experiment",
-      "title": "Chest X-ray classification",
+      "label": "Featured research",
+      "title": "Chest X-ray classification with diffusion features",
       "title_draft": "Chest X-ray research",
-      "method": "I used a frozen Stable Diffusion U-Net and combined its features with Dual Feature Aggregation to classify chest X-rays into six categories.",
-      "code": "Open the code on GitHub",
-      "test": "Results on balanced data with feature augmentation."
+      "method": "I took features from a frozen Stable Diffusion U-Net, combined them with Dual Feature Aggregation, and classified chest X-rays into six categories. The model beat DINOv2, MaxViT, and ConvNeXt V2 in all four test setups.",
+      "code": "Read the code on GitHub",
+      "test": "Best setup: balanced data with feature augmentation."
+    },
+    "available": "Open to AI engineering, software, and research internships",
+    "builds": "I build",
+    "focus": [
+      "computer vision models",
+      "audio classifiers",
+      "RAG pipelines",
+      "EEG pipelines",
+      "spiking neural networks"
+    ],
+    "stats": {
+      "projects": "Projects",
+      "awards": "Awards",
+      "roles": "Roles",
+      "gold_value": "Gold"
     }
   },
   "projects": {
-    "eyebrow": "Work",
-    "tag": "2025–2026",
-    "heading": "AI projects",
+    "eyebrow": "Selected work",
+    "tag": "2025 to 2026",
+    "heading": "Selected projects",
     "heading_draft": "Projects",
-    "body": "Competition entries, research papers, proposals, and course projects in medical imaging, audio, time series, and accessibility.",
-    "filter_label": "Topic",
-    "filter_all": "All topics",
-    "detail": "Details",
-    "close": "Close",
-    "view_github": "Code on GitHub",
+    "body": "Competition entries, research papers, course work, and two research proposals. Open a card to see the method and the result.",
+    "filter_label": "Filter by topic",
+    "filter_all": "All",
+    "detail": "Show details",
+    "close": "Hide details",
+    "view_github": "View code on GitHub",
     "view_demo": "Demo",
     "view_paper": "Paper",
-    "no_link": "No public link"
+    "no_link": "Code not public"
   },
   "skills": {
     "eyebrow": "Toolbox",
-    "tag": "Programming and modeling",
+    "tag": "Languages, frameworks, tools",
     "heading": "Technical skills",
     "heading_draft": "Skills",
-    "body": "The languages, libraries, and tools I use to process data, train models, and build APIs."
+    "body": "What I use to clean data, train and evaluate models, and serve them through APIs."
   },
   "about": {
-    "eyebrow": "About me",
-    "tag": "Education",
-    "body": "I'm a third-year AI Engineering student at ITS. Right now I write spiking neural network training code at Avalon AI and design the retrieval system for a breastfeeding guidance chatbot. Many of my projects deal with classes that have few examples: 6 ALS patients against 150 controls in an EEG study, imbalanced chest X-ray categories, and ethnic groups with few images in a dataset.",
+    "eyebrow": "About",
+    "tag": "Education and focus",
+    "body": "I'm a third-year Artificial Intelligence student at ITS. I'm an assistant lecturer for Data Mining and Computational Intelligence, I write spiking neural network training code at Avalon AI, and I design the RAG pipeline for MengAsihi, a breastfeeding guidance chatbot. Many of my projects deal with classes that have few examples: 6 ALS patients against 150 controls in an EEG study, imbalanced chest X-ray categories, and ethnic groups with few images in a dataset.",
     "education_label": "Education",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Degree",
-    "degree": "Bachelor of Science in Artificial Intelligence Engineering",
+    "degree": "Bachelor of Computer Science, Artificial Intelligence",
     "period_label": "Period",
-    "period": "Jul 2024 to present · GPA 3.4 / 4.0",
+    "period": "Aug 2024 to Sep 2028 (expected) · GPA 3.40 / 4.00",
     "location_label": "Location",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
     "phone_label": "Phone",
-    "cta_works": "View projects"
+    "cta_works": "See my projects",
+    "photo_tags": [
+      "AI Engineer",
+      "ITS Surabaya",
+      "Assistant Lecturer"
+    ]
   },
   "experience": {
-    "eyebrow": "Work and student organizations",
-    "tag": "2025–2026",
+    "eyebrow": "Work, research, and organizations",
+    "tag": "2025 to 2026",
     "word": "Experience",
     "count": "{{n}} roles",
     "current": "Current",
-    "hint": "Select a role to see what I worked on."
+    "hint": "Click a role to see what I did there."
   },
   "awards": {
-    "eyebrow": "Competitions and selections",
-    "tag": "2023–2026",
+    "eyebrow": "Competitions",
+    "tag": "2023 to 2026",
     "heading": "Awards",
-    "body": "Gold at Gemastik XVIII, first place at BRIN AIDeaNation, and research selections.",
+    "body": "Gold at Gemastik XVIII, first place at BRIN AIDeaNation 2025 and the Yogyakarta Economics Symposium, and bronze at WISPO.",
     "view_cert": "View {{event}} certificate",
     "close": "Close",
-    "cert_alt": "Award certificate"
+    "cert_alt": "Award certificate",
+    "cert_short": "Certificate"
   },
   "contact": {
     "eyebrow": "Contact",
     "tag": "Surabaya, Indonesia",
-    "heading": "Work with me",
-    "subtitle": "I'm open to research assistant positions, AI engineering roles, and freelance projects. Email me with a short description of the work.",
-    "email_btn": "Send email",
+    "heading": "Hiring an AI intern?",
+    "subtitle": "I'm looking for AI engineering, software development, and research internships, and I take freelance AI projects. Email me the role or the problem you want solved.",
+    "email_btn": "Email me",
     "linkedin_btn": "LinkedIn",
     "github_btn": "GitHub",
-    "wa_btn": "WhatsApp"
+    "wa_btn": "WhatsApp",
+    "copy": "Copy email address",
+    "copied": "Email copied"
   },
   "footer": {
-    "top": "Back to the start"
+    "top": "Back to top"
   }
 }

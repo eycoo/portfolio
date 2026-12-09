@@ -21,7 +21,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'tb-cough',
-    title: 'TB Cough Detection System',
+    title: 'TB Cough Detection from Audio',
     year: 2025,
     tags: ['Deep Learning', 'LSTM', 'Audio Processing', 'Python'],
     award: 'Gold Medal Gemastik XVIII',
@@ -43,7 +43,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'finvibe',
-    title: 'FinVibe',
+    title: 'FinVibe: WhatsApp Financial Assistant for Small Businesses',
     year: 2026,
     tags: ['NLP', 'Computer Vision', 'RAG', 'System Design', 'WhatsApp'],
     bullets: [
@@ -65,8 +65,8 @@ export const projects: ProjectItem[] = [
     tags: ['Time Series', 'Food Prices', 'Climate Data'],
     bullets: [
       {
-        en: 'Co-authored a study for the Yogyakarta Economic Symposium testing whether rainfall anomalies in nine production areas could warn of food price spikes in Yogyakarta.',
-        id: 'Ikut menulis studi untuk Yogyakarta Economic Symposium. Kami menguji apakah anomali hujan di sembilan sentra produksi bisa memberi peringatan dini lonjakan harga pangan di DIY.',
+        en: 'Co-authored a study for the Yogyakarta Economics Symposium testing whether rainfall anomalies in nine production areas could warn of food price spikes in Yogyakarta.',
+        id: 'Ikut menulis studi untuk Yogyakarta Economics Symposium. Kami menguji apakah anomali hujan di sembilan sentra produksi bisa memberi peringatan dini lonjakan harga pangan di DIY.',
       },
       {
         en: "For red bird's-eye chili, AUC rose from 0.746 to 0.825 over 70 test weeks when we added ERA5 rainfall anomalies to a price-and-calendar baseline. The study also proposed tiers for issuing alerts.",
@@ -94,7 +94,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'codesight',
-    title: 'CodeSight',
+    title: 'CodeSight: Tactile Coding for Visually Impaired Students',
     year: 2025,
     tags: ['Computer Vision', 'YOLOv8', 'OpenCV', 'Accessibility'],
     bullets: [
