@@ -36,10 +36,15 @@
       "spiking neural network"
     ],
     "stats": {
+      "nav_label": "Ringkasan capaian utama",
       "projects": "Proyek",
+      "projects_meta": "{{count}} repo GitHub",
       "awards": "Penghargaan",
+      "awards_meta": "{{count}} juara utama",
       "roles": "Pengalaman",
-      "gold_value": "Emas"
+      "roles_meta": "{{count}} peran aktif",
+      "gold_value": "Emas",
+      "gold_meta": "Divisi PPL · 2025"
     }
   },
   "projects": {

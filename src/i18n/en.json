@@ -36,10 +36,15 @@
       "spiking neural networks"
     ],
     "stats": {
+      "nav_label": "Key portfolio metrics",
       "projects": "Projects",
+      "projects_meta": "{{count}} GitHub repos",
       "awards": "Awards",
+      "awards_meta": "{{count}} top finishes",
       "roles": "Positions",
-      "gold_value": "Gold"
+      "roles_meta": "{{count}} active roles",
+      "gold_value": "Gold",
+      "gold_meta": "Software Dev · 2025"
     }
   },
   "projects": {
