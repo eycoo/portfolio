@@ -72,18 +72,54 @@
   "about": {
     "eyebrow": "Profile",
     "tag": "Education & Focus",
-    "body": "Third-year Artificial Intelligence undergraduate at ITS serving as an Assistant Lecturer in Data Mining and Computational Intelligence. At Avalon AI, spiking neural network training pipelines are developed in plain PyTorch, while for MengAsihi a RAG architecture is designed for a breastfeeding guidance chatbot. Most research is directed toward imbalanced and low-resource datasets: 6 ALS patients versus 150 controls in an EEG study, imbalanced chest X-ray classes, and underrepresented Indonesian ethnic groups.",
+    "heading": "Profile",
+    "body": "Third-year Artificial Intelligence undergraduate at Institut Teknologi Sepuluh Nopember (ITS) focused on AI systems engineering and machine learning research under scarce and imbalanced data regimes.",
     "education_label": "Institution",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Degree",
     "degree": "Bachelor of Computer Science, Artificial Intelligence",
+    "gpa_label": "Cumulative GPA",
+    "gpa_value": "3.40 / 4.00",
     "period_label": "Period",
-    "period": "Aug 2024 – Sep 2028 (Expected) · GPA 3.40 / 4.00",
+    "period": "Aug 2024 – Sep 2028 (Expected)",
     "location_label": "Location",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
     "phone_label": "Phone",
+    "copy_email": "Copy",
+    "copied": "Copied",
     "cta_works": "View Selected Projects",
+    "pillars_title": "Active Roles & Engineering",
+    "pillars": [
+      {
+        "org": "Avalon AI",
+        "title": "Spiking Neural Networks",
+        "desc": "Izhikevich-neuron SNN training pipeline implemented in plain PyTorch with custom layers, surrogate gradients, and temporal encoders."
+      },
+      {
+        "org": "MengAsihi",
+        "title": "RAG Architecture & API",
+        "desc": "Retrieval-augmented generation pipeline, vector indexing, REST API microservice backend, and grounding guardrails designed for a breastfeeding guidance chatbot."
+      },
+      {
+        "org": "ITS · KCV Lab",
+        "title": "Teaching & Laboratory",
+        "desc": "Assistant Lecturer in Data Mining and Computational Intelligence, and Laboratory Administrator at the Intelligent Computing and Vision Lab."
+      }
+    ],
+    "research_title": "Research Focus: Imbalanced & Low-Resource Data",
+    "research_subtitle": "Three low-resource regimes addressed through generative representations, feature-space augmentation, and calibrated selection.",
+    "research_items": {
+      "eeg_name": "ALS EEG Study",
+      "eeg_metric": "6 ALS : 150 Controls",
+      "eeg_note": "1,809 recordings · 9 task protocols · 5 frequency bands",
+      "cxr_name": "Chest X-Ray Classification",
+      "cxr_metric": "1 : 10 Imbalanced",
+      "cxr_note": "MedSD 38.55% vs MaxViT 24.94% Macro F1 on protocol S3",
+      "eth_name": "Indonesian Ethnic Groups",
+      "eth_metric": "SDXL + LoRA",
+      "eth_flow": "Scarce minority classes -> Synthetic augmentation -> XGBoost & ViT"
+    },
     "photo_tags": [
       "AI Engineer",
       "ITS Surabaya",

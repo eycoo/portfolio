@@ -72,18 +72,54 @@
   "about": {
     "eyebrow": "Profil",
     "tag": "Pendidikan & Fokus Riset",
-    "body": "Mahasiswa tahun ketiga program Kecerdasan Artifisial di ITS yang bertugas sebagai Asisten Dosen Data Mining dan Kecerdasan Komputasional. Di Avalon AI, pipeline pelatihan spiking neural network dikembangkan langsung di PyTorch, sedangkan untuk MengAsihi dirancang arsitektur RAG bagi chatbot panduan menyusui. Sebagian besar riset diarahkan pada dataset tidak seimbang dan berjumlah terbatas: 6 pasien ALS berbanding 150 peserta kontrol dalam studi EEG, kategori rontgen dada yang tidak seimbang, serta kelompok etnis Indonesia dengan representasi data terbatas.",
+    "heading": "Profil",
+    "body": "Mahasiswa tahun ketiga program Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS) yang berfokus pada rekayasa sistem AI dan riset pembelajaran mesin pada data terbatas serta tidak seimbang.",
     "education_label": "Institusi",
     "education": "Institut Teknologi Sepuluh Nopember",
     "degree_label": "Program Studi",
     "degree": "Sarjana Ilmu Komputer, Kecerdasan Artifisial",
+    "gpa_label": "IPK Kumulatif",
+    "gpa_value": "3,40 / 4,00",
     "period_label": "Periode",
-    "period": "Agu 2024 – Sep 2028 (Perkiraan) · IPK 3,40 / 4,00",
+    "period": "Agu 2024 – Sep 2028 (Perkiraan)",
     "location_label": "Lokasi",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
     "phone_label": "Telepon",
+    "copy_email": "Salin",
+    "copied": "Tersalin",
     "cta_works": "Lihat Proyek Pilihan",
+    "pillars_title": "Peran & Rekayasa Aktif",
+    "pillars": [
+      {
+        "org": "Avalon AI",
+        "title": "Spiking Neural Network",
+        "desc": "Pipeline pelatihan SNN berbasis dinamika neuron Izhikevich diimplementasikan langsung di PyTorch dengan layer khusus, surrogate gradient, dan encoder temporal."
+      },
+      {
+        "org": "MengAsihi",
+        "title": "Arsitektur RAG & API",
+        "desc": "Sistem retrieval-augmented generation, pencarian vektor, backend microservice REST API, dan pengaman rujukan dirancang untuk chatbot panduan menyusui."
+      },
+      {
+        "org": "ITS · Lab KCV",
+        "title": "Pengajaran & Laboratorium",
+        "desc": "Asisten Dosen Data Mining dan Kecerdasan Komputasional serta Administrator Laboratorium Komputasi Cerdas dan Visi."
+      }
+    ],
+    "research_title": "Fokus Riset: Data Tidak Seimbang & Terbatas",
+    "research_subtitle": "Tiga domain data langka yang ditangani melalui representasi generatif, augmentasi fitur, dan seleksi model terkalibrasi.",
+    "research_items": {
+      "eeg_name": "Studi EEG ALS",
+      "eeg_metric": "6 ALS : 150 Kontrol",
+      "eeg_note": "1.809 rekaman · 9 skenario tugas · 5 pita frekuensi",
+      "cxr_name": "Klasifikasi Rontgen Dada",
+      "cxr_metric": "1 : 10 Tidak Seimbang",
+      "cxr_note": "MedSD 38,55% vs MaxViT 24,94% pada protokol S3",
+      "eth_name": "Klasifikasi Etnis Indonesia",
+      "eth_metric": "SDXL + LoRA",
+      "eth_flow": "Kelas minoritas -> Augmentasi sintetis -> XGBoost & ViT"
+    },
     "photo_tags": [
       "AI Engineer",
       "ITS Surabaya",
