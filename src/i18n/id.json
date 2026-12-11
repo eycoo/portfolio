@@ -107,6 +107,9 @@
         "desc": "Asisten Dosen Data Mining dan Kecerdasan Komputasional serta Administrator Laboratorium Komputasi Cerdas dan Visi."
       }
     ],
+    "research_label": "Fokus Riset",
+    "research_short": "Data Tidak Seimbang",
+    "research_summary": "Pengembangan model untuk data terbatas dan timpang: studi EEG ALS (6 pasien berbanding 150 kontrol dalam 1.809 rekaman), klasifikasi rontgen dada dengan rasio 1:10, serta augmentasi sintetis SDXL + LoRA untuk kelas etnis Indonesia.",
     "research_title": "Fokus Riset: Data Tidak Seimbang & Terbatas",
     "research_subtitle": "Tiga domain data langka yang ditangani melalui representasi generatif, augmentasi fitur, dan seleksi model terkalibrasi.",
     "research_items": {

@@ -1,6 +1,6 @@
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, Award, Briefcase, Layers, Trophy } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import ActionLink from '../components/ui/ActionLink'
 import CursorEditedText from '../components/ui/CursorEditedText'
 import NeuralField from '../components/fx/NeuralField'
@@ -52,9 +52,6 @@ export default function Hero({ editText }: { editText: boolean }) {
       value: projects.length,
       label: t('hero.stats.projects'),
       meta: t('hero.stats.projects_meta', { count: publicRepos }),
-      ratio: publicRepos / projects.length,
-      tone: 'accent' as const,
-      Icon: Layers,
     },
     {
       id: 'awards',
@@ -62,9 +59,6 @@ export default function Hero({ editText }: { editText: boolean }) {
       value: awards.length,
       label: t('hero.stats.awards'),
       meta: t('hero.stats.awards_meta', { count: topFinishes }),
-      ratio: topFinishes / awards.length,
-      tone: 'violet' as const,
-      Icon: Award,
     },
     {
       id: 'experience',
@@ -72,18 +66,8 @@ export default function Hero({ editText }: { editText: boolean }) {
       value: experiences.length,
       label: t('hero.stats.roles'),
       meta: t('hero.stats.roles_meta', { count: activeRoles }),
-      ratio: activeRoles / experiences.length,
-      tone: 'green' as const,
-      live: true,
-      Icon: Briefcase,
     },
   ]
-
-  const onStatPointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
-  }
 
   return (
     <section id="top" className="hero" aria-labelledby="portfolio-title">
@@ -120,56 +104,28 @@ export default function Hero({ editText }: { editText: boolean }) {
           </div>
 
           <ul className="hero-stats" aria-label={t('hero.stats.nav_label')}>
-            {stats.map((stat, idx) => {
-              const Icon = stat.Icon
-              return (
-                <li key={stat.id} style={{ ['--stat-i' as string]: idx } as CSSProperties}>
-                  <a
-                    href={stat.href}
-                    className={`hero-stat hero-stat--${stat.tone}`}
-                    onPointerMove={onStatPointerMove}
-                  >
-                    <div className="hero-stat__top">
-                      <span className="hero-stat__icon" aria-hidden="true">
-                        <Icon size={16} />
-                      </span>
-                      <ArrowUpRight className="hero-stat__arrow" size={15} aria-hidden="true" />
-                    </div>
-                    <p className="hero-stat__value tabular-nums">
+            {stats.map((stat) => (
+              <li key={stat.id}>
+                <a href={stat.href} className="hero-stat">
+                  <div className="hero-stat__head">
+                    <span className="hero-stat__value tabular-nums">
                       <CountUp value={stat.value} />
-                    </p>
-                    <p className="hero-stat__label">{stat.label}</p>
-                    <div className="hero-stat__meter" aria-hidden="true">
-                      <span className="hero-stat__meter-fill" style={{ width: `${Math.round(stat.ratio * 100)}%` }} />
-                    </div>
-                    <p className="hero-stat__meta">
-                      {stat.live && <span className="hero-stat__dot" aria-hidden="true" />}
-                      <span>{stat.meta}</span>
-                    </p>
-                  </a>
-                </li>
-              )
-            })}
-            <li style={{ ['--stat-i' as string]: 3 } as CSSProperties}>
-              <a
-                href="#awards"
-                className="hero-stat hero-stat--gold"
-                onPointerMove={onStatPointerMove}
-              >
-                <div className="hero-stat__top">
-                  <span className="hero-stat__icon" aria-hidden="true">
-                    <Trophy size={16} />
-                  </span>
-                  <ArrowUpRight className="hero-stat__arrow" size={15} aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight className="hero-stat__arrow" size={14} aria-hidden="true" />
+                  </div>
+                  <span className="hero-stat__label">{stat.label}</span>
+                  <span className="hero-stat__meta">{stat.meta}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="#awards" className="hero-stat hero-stat--gold">
+                <div className="hero-stat__head">
+                  <span className="hero-stat__value">{t('hero.stats.gold_value')}</span>
+                  <ArrowUpRight className="hero-stat__arrow" size={14} aria-hidden="true" />
                 </div>
-                <p className="hero-stat__value">{t('hero.stats.gold_value')}</p>
-                <p className="hero-stat__label">Gemastik XVIII</p>
-                <div className="hero-stat__meter" aria-hidden="true">
-                  <span className="hero-stat__meter-fill" style={{ width: '100%' }} />
-                </div>
-                <p className="hero-stat__meta">
-                  <span>{t('hero.stats.gold_meta')}</span>
-                </p>
+                <span className="hero-stat__label">Gemastik XVIII</span>
+                <span className="hero-stat__meta">{t('hero.stats.gold_meta')}</span>
               </a>
             </li>
           </ul>

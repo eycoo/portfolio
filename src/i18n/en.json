@@ -107,6 +107,9 @@
         "desc": "Assistant Lecturer in Data Mining and Computational Intelligence, and Laboratory Administrator at the Intelligent Computing and Vision Lab."
       }
     ],
+    "research_label": "Research Focus",
+    "research_short": "Imbalanced Data",
+    "research_summary": "Model development under scarce and skewed regimes: an ALS EEG study (6 patients versus 150 controls across 1,809 recordings), 1:10 imbalanced chest X-ray classification, and SDXL + LoRA synthetic augmentation for Indonesian ethnic classes.",
     "research_title": "Research Focus: Imbalanced & Low-Resource Data",
     "research_subtitle": "Three low-resource regimes addressed through generative representations, feature-space augmentation, and calibrated selection.",
     "research_items": {
