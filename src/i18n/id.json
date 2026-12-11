@@ -73,15 +73,20 @@
     "eyebrow": "Profil",
     "tag": "Pendidikan & Fokus Riset",
     "heading": "Profil",
-    "body": "Mahasiswa tahun ketiga program Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS) yang berfokus pada rekayasa sistem AI dan riset pembelajaran mesin pada data terbatas serta tidak seimbang.",
-    "education_label": "Institusi",
-    "education": "Institut Teknologi Sepuluh Nopember",
+    "role_title": "AI Engineer & Peneliti",
+    "overview_label": "Ringkasan",
+    "headline": "Rekayasa sistem AI dan riset pembelajaran mesin untuk data terbatas serta tidak seimbang.",
+    "body": "Mahasiswa tahun ketiga Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS) dengan fokus pada implementasi model deep learning, arsitektur RAG, dan evaluasi sistem berbasis data klinis maupun industri.",
+    "education_label": "Pendidikan",
+    "education": "Institut Teknologi Sepuluh Nopember (ITS)",
     "degree_label": "Program Studi",
-    "degree": "Sarjana Ilmu Komputer, Kecerdasan Artifisial",
-    "gpa_label": "IPK Kumulatif",
+    "degree": "S1 Kecerdasan Artifisial",
+    "gpa_label": "IPK",
+    "gpa_num": "3,40",
+    "gpa_scale": "/ 4,00",
     "gpa_value": "3,40 / 4,00",
     "period_label": "Periode",
-    "period": "Agu 2024 – Sep 2028 (Perkiraan)",
+    "period": "2024–2028",
     "location_label": "Lokasi",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
@@ -89,7 +94,25 @@
     "copy_email": "Salin",
     "copied": "Tersalin",
     "cta_works": "Lihat Proyek Pilihan",
-    "pillars_title": "Peran & Rekayasa Aktif",
+    "research_label": "Fokus Riset Utama",
+    "research_metrics": [
+      {
+        "value": "6 : 150",
+        "title": "Studi EEG ALS",
+        "detail": "1.809 rekaman · 9 tugas"
+      },
+      {
+        "value": "1 : 10",
+        "title": "Rontgen Dada",
+        "detail": "MedSD 38,55% Macro F1"
+      },
+      {
+        "value": "SDXL + LoRA",
+        "title": "Etnis Indonesia",
+        "detail": "Augmentasi kelas minoritas"
+      }
+    ],
+    "pillars_title": "Peran Aktif",
     "pillars": [
       {
         "org": "Avalon AI",
@@ -107,22 +130,6 @@
         "desc": "Asisten Dosen Data Mining dan Kecerdasan Komputasional serta Administrator Laboratorium Komputasi Cerdas dan Visi."
       }
     ],
-    "research_label": "Fokus Riset",
-    "research_short": "Data Tidak Seimbang",
-    "research_summary": "Pengembangan model untuk data terbatas dan timpang: studi EEG ALS (6 pasien berbanding 150 kontrol dalam 1.809 rekaman), klasifikasi rontgen dada dengan rasio 1:10, serta augmentasi sintetis SDXL + LoRA untuk kelas etnis Indonesia.",
-    "research_title": "Fokus Riset: Data Tidak Seimbang & Terbatas",
-    "research_subtitle": "Tiga domain data langka yang ditangani melalui representasi generatif, augmentasi fitur, dan seleksi model terkalibrasi.",
-    "research_items": {
-      "eeg_name": "Studi EEG ALS",
-      "eeg_metric": "6 ALS : 150 Kontrol",
-      "eeg_note": "1.809 rekaman · 9 skenario tugas · 5 pita frekuensi",
-      "cxr_name": "Klasifikasi Rontgen Dada",
-      "cxr_metric": "1 : 10 Tidak Seimbang",
-      "cxr_note": "MedSD 38,55% vs MaxViT 24,94% pada protokol S3",
-      "eth_name": "Klasifikasi Etnis Indonesia",
-      "eth_metric": "SDXL + LoRA",
-      "eth_flow": "Kelas minoritas -> Augmentasi sintetis -> XGBoost & ViT"
-    },
     "photo_tags": [
       "AI Engineer",
       "ITS Surabaya",

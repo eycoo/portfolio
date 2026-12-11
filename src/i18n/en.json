@@ -73,15 +73,20 @@
     "eyebrow": "Profile",
     "tag": "Education & Focus",
     "heading": "Profile",
-    "body": "Third-year Artificial Intelligence undergraduate at Institut Teknologi Sepuluh Nopember (ITS) focused on AI systems engineering and machine learning research under scarce and imbalanced data regimes.",
-    "education_label": "Institution",
-    "education": "Institut Teknologi Sepuluh Nopember",
+    "role_title": "AI Engineer & Researcher",
+    "overview_label": "Overview",
+    "headline": "AI systems engineering and machine learning research for scarce and imbalanced data.",
+    "body": "Third-year Artificial Intelligence undergraduate at Institut Teknologi Sepuluh Nopember (ITS) focused on deep learning implementation, RAG architectures, and evaluation across clinical and industrial datasets.",
+    "education_label": "Education",
+    "education": "Institut Teknologi Sepuluh Nopember (ITS)",
     "degree_label": "Degree",
-    "degree": "Bachelor of Computer Science, Artificial Intelligence",
-    "gpa_label": "Cumulative GPA",
+    "degree": "B.CS. Artificial Intelligence",
+    "gpa_label": "GPA",
+    "gpa_num": "3.40",
+    "gpa_scale": "/ 4.00",
     "gpa_value": "3.40 / 4.00",
     "period_label": "Period",
-    "period": "Aug 2024 – Sep 2028 (Expected)",
+    "period": "2024–2028",
     "location_label": "Location",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
@@ -89,7 +94,25 @@
     "copy_email": "Copy",
     "copied": "Copied",
     "cta_works": "View Selected Projects",
-    "pillars_title": "Active Roles & Engineering",
+    "research_label": "Primary Research Focus",
+    "research_metrics": [
+      {
+        "value": "6 : 150",
+        "title": "ALS EEG Study",
+        "detail": "1,809 recordings · 9 tasks"
+      },
+      {
+        "value": "1 : 10",
+        "title": "Chest X-Ray",
+        "detail": "MedSD 38.55% Macro F1"
+      },
+      {
+        "value": "SDXL + LoRA",
+        "title": "Indonesian Ethnicity",
+        "detail": "Minority class augmentation"
+      }
+    ],
+    "pillars_title": "Current Roles",
     "pillars": [
       {
         "org": "Avalon AI",
@@ -107,22 +130,6 @@
         "desc": "Assistant Lecturer in Data Mining and Computational Intelligence, and Laboratory Administrator at the Intelligent Computing and Vision Lab."
       }
     ],
-    "research_label": "Research Focus",
-    "research_short": "Imbalanced Data",
-    "research_summary": "Model development under scarce and skewed regimes: an ALS EEG study (6 patients versus 150 controls across 1,809 recordings), 1:10 imbalanced chest X-ray classification, and SDXL + LoRA synthetic augmentation for Indonesian ethnic classes.",
-    "research_title": "Research Focus: Imbalanced & Low-Resource Data",
-    "research_subtitle": "Three low-resource regimes addressed through generative representations, feature-space augmentation, and calibrated selection.",
-    "research_items": {
-      "eeg_name": "ALS EEG Study",
-      "eeg_metric": "6 ALS : 150 Controls",
-      "eeg_note": "1,809 recordings · 9 task protocols · 5 frequency bands",
-      "cxr_name": "Chest X-Ray Classification",
-      "cxr_metric": "1 : 10 Imbalanced",
-      "cxr_note": "MedSD 38.55% vs MaxViT 24.94% Macro F1 on protocol S3",
-      "eth_name": "Indonesian Ethnic Groups",
-      "eth_metric": "SDXL + LoRA",
-      "eth_flow": "Scarce minority classes -> Synthetic augmentation -> XGBoost & ViT"
-    },
     "photo_tags": [
       "AI Engineer",
       "ITS Surabaya",
