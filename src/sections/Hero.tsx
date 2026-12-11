@@ -75,10 +75,6 @@ export default function Hero({ editText }: { editText: boolean }) {
       <div className="hero__glow" aria-hidden="true" />
       <div className="shell relative">
         <div className="hero__intro">
-          <p className="status-pill t-label">
-            <span className="status-pill__dot" aria-hidden="true" />
-            {t('hero.available')}
-          </p>
           <h1 id="portfolio-title" className="t-display hero-name text-ink" aria-label={NAME}>
             {NAME.split(' ').map((word, wi) => (
               <span key={wi} className="hero-name__word" aria-hidden="true">
