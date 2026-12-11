@@ -68,7 +68,7 @@ export default function Hero({ editText }: { editText: boolean }) {
           <p className="hero__focus t-h3 text-ink-2">
             {t('hero.builds')} <TypeCycle words={focus} label={t('cursor.typing')} />
           </p>
-          <p className="t-lead mx-auto max-w-[58ch] text-ink-2">{t('hero.subtitle')}</p>
+          <p className="t-lead max-w-[58ch] text-ink-2">{t('hero.subtitle')}</p>
           <div className="hero__actions">
             <Magnetic>
               <ActionLink label={t('hero.cta_projects')} href="#projects" />

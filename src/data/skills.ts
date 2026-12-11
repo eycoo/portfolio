@@ -17,7 +17,7 @@ export const skillCategories: SkillCategory[] = [
     color: '#b48cff',
   },
   {
-    name: { en: 'Tools', id: 'Alat' },
+    name: { en: 'Tools', id: 'Perangkat' },
     skills: ['Git', 'REST APIs'],
     color: '#ffbf52',
   },

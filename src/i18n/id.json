@@ -15,24 +15,24 @@
     "typing": "Mengetik"
   },
   "hero": {
-    "subtitle": "Mahasiswa Kecerdasan Artifisial ITS, asisten dosen Data Mining dan Kecerdasan Komputasional, serta asisten peneliti AI di Avalon AI. Saya membuat model audio untuk pendeteksi batuk TB yang meraih medali emas Gemastik XVIII.",
-    "cta_projects": "Lihat proyek saya",
+    "subtitle": "Mahasiswa Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS), Asisten Dosen Data Mining dan Kecerdasan Komputasional, serta Asisten Peneliti AI di Avalon AI. Salah satu karya utama adalah model klasifikasi audio yang dikembangkan untuk sistem deteksi batuk tuberkulosis peraih Medali Emas Gemastik XVIII.",
+    "cta_projects": "Lihat Proyek Pilihan",
     "cta_cv": "Unduh CV (PDF)",
     "spotlight": {
-      "label": "Riset unggulan",
-      "title": "Klasifikasi rontgen dada dengan fitur difusi",
-      "title_draft": "Riset rontgen dada",
-      "method": "Saya mengambil fitur dari U-Net Stable Diffusion yang bobotnya dibekukan, menggabungkannya dengan Dual Feature Aggregation, lalu mengklasifikasikan rontgen dada ke enam kategori. Model ini mengungguli DINOv2, MaxViT, dan ConvNeXt V2 di keempat skenario uji.",
-      "code": "Baca kodenya di GitHub",
-      "test": "Skenario terbaik: data seimbang dengan augmentasi fitur."
+      "label": "Riset Unggulan",
+      "title": "Klasifikasi Rontgen Dada dengan Fitur Difusi",
+      "title_draft": "Riset Rontgen Dada",
+      "method": "Representasi visual diekstraksi dari U-Net Stable Diffusion berbobot tetap dan digabungkan melalui Dual Feature Aggregation untuk klasifikasi enam kategori rontgen dada. Model pembanding DINOv2, MaxViT, dan ConvNeXt V2 berhasil diungguli pada keempat skenario evaluasi.",
+      "code": "Lihat Kode Sumber di GitHub",
+      "test": "Konfigurasi terbaik: data seimbang dengan augmentasi fitur."
     },
-    "available": "Terbuka untuk magang AI engineering, software, dan riset",
-    "builds": "Saya membangun",
+    "available": "Terbuka untuk magang AI engineering, rekayasa perangkat lunak, dan riset",
+    "builds": "Fokus pada",
     "focus": [
       "model computer vision",
-      "klasifikasi audio",
+      "sistem klasifikasi audio",
       "pipeline RAG",
-      "pipeline EEG",
+      "analisis sinyal EEG",
       "spiking neural network"
     ],
     "stats": {
@@ -43,42 +43,42 @@
     }
   },
   "projects": {
-    "eyebrow": "Karya pilihan",
-    "tag": "2025 sampai 2026",
-    "heading": "Proyek pilihan",
+    "eyebrow": "Karya Pilihan",
+    "tag": "2025–2026",
+    "heading": "Proyek Pilihan",
     "heading_draft": "Proyek",
-    "body": "Karya lomba, makalah riset, tugas kuliah, dan dua proposal riset. Buka kartunya untuk melihat metode dan hasilnya.",
+    "body": "Kumpulan naskah riset, sistem kompetisi, proyek akademik, dan proposal teknis. Setiap proyek dapat dibuka untuk meninjau metodologi dan hasil evaluasinya.",
     "filter_label": "Saring berdasarkan topik",
     "filter_all": "Semua",
     "detail": "Lihat detail",
-    "close": "Sembunyikan",
-    "view_github": "Lihat kode di GitHub",
+    "close": "Tutup detail",
+    "view_github": "Lihat kode sumber di GitHub",
     "view_demo": "Demo",
     "view_paper": "Makalah",
-    "no_link": "Kode tidak publik"
+    "no_link": "Belum tersedia publik"
   },
   "skills": {
-    "eyebrow": "Perangkat kerja",
-    "tag": "Bahasa, framework, dan alat",
-    "heading": "Keahlian teknis",
+    "eyebrow": "Kompetensi Teknis",
+    "tag": "Bahasa, framework, dan perangkat",
+    "heading": "Keahlian Teknis",
     "heading_draft": "Keahlian",
-    "body": "Yang saya pakai untuk membersihkan data, melatih dan menguji model, lalu menyajikannya lewat API."
+    "body": "Bahasa pemrograman, pustaka, dan perangkat yang digunakan untuk prapemrosesan data, pelatihan serta evaluasi model, dan implementasi API."
   },
   "about": {
-    "eyebrow": "Tentang saya",
-    "tag": "Pendidikan dan fokus",
-    "body": "Saya mahasiswa tahun ketiga Kecerdasan Artifisial di ITS. Saat ini saya menjadi asisten dosen Data Mining dan Kecerdasan Komputasional, menulis kode pelatihan spiking neural network di Avalon AI, dan merancang pipeline RAG untuk MengAsihi, chatbot panduan menyusui. Banyak proyek saya berurusan dengan kelas yang contohnya sedikit: 6 pasien ALS dibanding 150 peserta kontrol dalam studi EEG, kategori rontgen dada yang tidak seimbang, dan kelompok etnis yang gambarnya sedikit dalam dataset.",
-    "education_label": "Pendidikan",
+    "eyebrow": "Profil",
+    "tag": "Pendidikan & Fokus Riset",
+    "body": "Mahasiswa tahun ketiga program Kecerdasan Artifisial di ITS yang bertugas sebagai Asisten Dosen Data Mining dan Kecerdasan Komputasional. Di Avalon AI, pipeline pelatihan spiking neural network dikembangkan langsung di PyTorch, sedangkan untuk MengAsihi dirancang arsitektur RAG bagi chatbot panduan menyusui. Sebagian besar riset diarahkan pada dataset tidak seimbang dan berjumlah terbatas: 6 pasien ALS berbanding 150 peserta kontrol dalam studi EEG, kategori rontgen dada yang tidak seimbang, serta kelompok etnis Indonesia dengan representasi data terbatas.",
+    "education_label": "Institusi",
     "education": "Institut Teknologi Sepuluh Nopember",
-    "degree_label": "Gelar",
+    "degree_label": "Program Studi",
     "degree": "Sarjana Ilmu Komputer, Kecerdasan Artifisial",
     "period_label": "Periode",
-    "period": "Agu 2024 sampai Sep 2028 (perkiraan) · IPK 3,40/4,00",
+    "period": "Agu 2024 – Sep 2028 (Perkiraan) · IPK 3,40 / 4,00",
     "location_label": "Lokasi",
     "location": "Surabaya, Indonesia",
     "email_label": "Email",
     "phone_label": "Telepon",
-    "cta_works": "Lihat proyek saya",
+    "cta_works": "Lihat Proyek Pilihan",
     "photo_tags": [
       "AI Engineer",
       "ITS Surabaya",
@@ -86,18 +86,18 @@
     ]
   },
   "experience": {
-    "eyebrow": "Kerja, riset, dan organisasi",
-    "tag": "2025 sampai 2026",
+    "eyebrow": "Pengalaman Kerja & Organisasi",
+    "tag": "2025–2026",
     "word": "Pengalaman",
     "count": "{{n}} peran",
-    "current": "Masih aktif",
-    "hint": "Klik satu peran untuk melihat apa yang saya kerjakan."
+    "current": "Saat ini",
+    "hint": "Setiap posisi dapat dipilih untuk meninjau tanggung jawab dan capaian utama."
   },
   "awards": {
-    "eyebrow": "Kompetisi",
-    "tag": "2023 sampai 2026",
+    "eyebrow": "Prestasi & Penghargaan",
+    "tag": "2023–2026",
     "heading": "Penghargaan",
-    "body": "Medali emas Gemastik XVIII, juara 1 BRIN AIDeaNation 2025 dan Yogyakarta Economics Symposium, serta medali perunggu WISPO.",
+    "body": "Capaian kompetisi nasional dan internasional, termasuk Medali Emas Gemastik XVIII, Juara 1 BRIN AIDeaNation 2025 dan Yogyakarta Economics Symposium, serta Medali Perunggu WISPO.",
     "view_cert": "Lihat sertifikat {{event}}",
     "close": "Tutup",
     "cert_alt": "Sertifikat penghargaan",
@@ -106,9 +106,9 @@
   "contact": {
     "eyebrow": "Kontak",
     "tag": "Surabaya, Indonesia",
-    "heading": "Mencari magang AI?",
-    "subtitle": "Saya mencari magang AI engineering, software development, dan riset, serta menerima proyek AI lepas. Kirim email berisi posisi atau masalah yang ingin diselesaikan.",
-    "email_btn": "Kirim email",
+    "heading": "Kontak & Kolaborasi",
+    "subtitle": "Kesempatan magang AI engineering, pengembangan perangkat lunak, riset, serta proyek AI lepas terbuka untuk didiskusikan. Informasi posisi atau ruang lingkup proyek dapat disampaikan melalui email.",
+    "email_btn": "Email",
     "linkedin_btn": "LinkedIn",
     "github_btn": "GitHub",
     "wa_btn": "WhatsApp",
