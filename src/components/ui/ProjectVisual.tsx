@@ -1,6 +1,7 @@
-import { useState } from 'react'
-
-type Lang = 'en' | 'id'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Maximize2, X } from 'lucide-react'
+import { AcademicPipeline, type Lang } from './AcademicPipelines'
 
 interface BarDatum {
   label: string
@@ -10,11 +11,114 @@ interface BarDatum {
   meta?: string
 }
 
-interface PipelineStep {
-  code: string
-  title: string
-  detail: string
-  accent?: boolean
+interface CxrScenario {
+  id: string
+  label: { en: string; id: string }
+  short: string
+  auc: string
+  rows: BarDatum[]
+}
+
+const CXR_SCENARIOS: CxrScenario[] = [
+  {
+    id: 'S1',
+    label: { en: 'S1 Balanced', id: 'S1 Seimbang' },
+    short: 'S1',
+    auc: '76.95%',
+    rows: [
+      { label: 'MedSD (FE+FA)', value: 43.90, display: '43.90%', highlight: 'accent', meta: 'AUC 76.95%' },
+      { label: 'DINOv2', value: 32.61, display: '32.61%' },
+      { label: 'ConvNeXtV2', value: 29.37, display: '29.37%' },
+      { label: 'MaxViT', value: 24.54, display: '24.54%' },
+    ],
+  },
+  {
+    id: 'S2',
+    label: { en: 'S2 Balanced + FSA', id: 'S2 Seimbang + FSA' },
+    short: 'S2',
+    auc: '77.47%',
+    rows: [
+      { label: 'MedSD (FE+FA)', value: 45.17, display: '45.17%', highlight: 'accent', meta: 'AUC 77.47%' },
+      { label: 'ConvNeXtV2', value: 32.98, display: '32.98%' },
+      { label: 'DINOv2', value: 31.91, display: '31.91%' },
+      { label: 'MaxViT', value: 23.10, display: '23.10%' },
+    ],
+  },
+  {
+    id: 'S3',
+    label: { en: 'S3 Imbalanced (10:1)', id: 'S3 Tidak Seimbang (10:1)' },
+    short: 'S3',
+    auc: '76.02%',
+    rows: [
+      { label: 'MedSD (FE+FA)', value: 38.55, display: '38.55%', highlight: 'accent', meta: 'AUC 76.02%' },
+      { label: 'MaxViT', value: 24.94, display: '24.94%' },
+      { label: 'ConvNeXtV2', value: 24.81, display: '24.81%' },
+      { label: 'DINOv2', value: 23.78, display: '23.78%' },
+    ],
+  },
+  {
+    id: 'S4',
+    label: { en: 'S4 Imbalanced + FSA', id: 'S4 Tidak Seimbang + FSA' },
+    short: 'S4',
+    auc: '78.78%',
+    rows: [
+      { label: 'MedSD (FE+FA)', value: 30.43, display: '30.43%', highlight: 'accent', meta: 'AUC 78.78%' },
+      { label: 'MaxViT', value: 25.72, display: '25.72%' },
+      { label: 'DINOv2', value: 24.78, display: '24.78%' },
+      { label: 'ConvNeXtV2', value: 18.61, display: '18.61%' },
+    ],
+  },
+]
+
+const FIGURE_CAPTIONS: Record<string, { en: string; id: string }> = {
+  'chest-xray': {
+    en: 'Figure: Frozen Stable Diffusion U-Net feature extraction and Dual Feature Aggregation pipeline.',
+    id: 'Gambar: Pipeline ekstraksi fitur Stable Diffusion U-Net berbobot tetap dan Dual Feature Aggregation.',
+  },
+  'cd-ter': {
+    en: 'Figure: Four-stage CD-TER / AG-CDTER cryptic-pocket conformer selection framework on frozen BioEmu v1.1.',
+    id: 'Gambar: Kerangka kerja empat tahap CD-TER / AG-CDTER untuk seleksi konformer kantong kriptik pada BioEmu v1.1.',
+  },
+  'tb-cough': {
+    en: 'Figure: End-to-end 16 kHz cough audio segmentation, 39-dim MFCC extraction, and stacked LSTM architecture.',
+    id: 'Gambar: Arsitektur menyeluruh segmentasi audio batuk 16 kHz, ekstraksi MFCC 39 dimensi, dan LSTM bertingkat.',
+  },
+  finvibe: {
+    en: 'Figure: Multimodal WhatsApp ingestion, extraction engines, PostgreSQL + pgvector RAG core, and MSME outputs.',
+    id: 'Gambar: Arsitektur multimodal WhatsApp, mesin ekstraksi, inti RAG PostgreSQL + pgvector, dan luaran UMKM.',
+  },
+  'sigap-diy': {
+    en: 'Figure: SIGAP-D price-and-climate pipeline comparing distributed rainfall lags against a no-weather baseline.',
+    id: 'Gambar: Pipeline harga dan iklim SIGAP-D dengan anomali curah hujan berkelambanan dibanding pembanding tanpa cuaca.',
+  },
+  pass: {
+    en: 'Figure: Four-stage PASS possession segmentation ensemble (PP-TCN + BiGRU) and rate-calibrated Viterbi decoder.',
+    id: 'Gambar: Ansambel segmentasi penguasaan bola PASS empat tahap (PP-TCN + BiGRU) dan dekoder Viterbi terkalibrasi.',
+  },
+  codesight: {
+    en: 'Figure: Real-time tactile flowchart block detection via ONNX INT8 YOLOv8, spatial AST parsing, and audio feedback.',
+    id: 'Gambar: Deteksi balok diagram alur real-time berbasis YOLOv8 ONNX INT8, pengurai AST spasial, dan umpan balik suara.',
+  },
+  'synthetic-data': {
+    en: 'Figure: SDXL + LoRA fine-tuning pipeline augmenting scarce Indonesian ethnic classes for XGBoost and ViT.',
+    id: 'Gambar: Pipeline fine-tuning SDXL + LoRA untuk augmentasi kelas etnis minoritas bagi XGBoost dan ViT.',
+  },
+  'audio-classification': {
+    en: 'Figure: MFCC + K-Means vector quantization comparing sequential HMM against frequency-based Multinomial Naive Bayes.',
+    id: 'Gambar: Kuantisasi vektor MFCC + K-Means yang membandingkan HMM sekuensial dan Multinomial Naive Bayes.',
+  },
+  'cough-pose': {
+    en: 'Figure: Dual-stream acoustic Direction-of-Arrival and visual pose fusion for active cougher localization.',
+    id: 'Gambar: Fusi dua aliran Direction-of-Arrival akustik dan deteksi pose visual untuk lokalisasi sumber batuk.',
+  },
+  'oil-palm-drone-mapping': {
+    en: 'Figure: Proposed BPDP RGB-drone photogrammetry, tree inventory, Ganoderma screening, and priority routing pipeline.',
+    id: 'Gambar: Usulan pipeline fotogrametri drone RGB BPDP, inventarisasi pokok, skrining Ganoderma, dan rute prioritas.',
+  },
+  ragam: {
+    en: 'Figure: Proposed BUDAYA GO! 2026 workflow pairing nitik batik motif retrieval with artisan-guided anomaly review.',
+    id: 'Gambar: Usulan alur kerja BUDAYA GO! 2026 yang memadukan pencarian referensi motif nitik dan ulasan perajin.',
+  },
 }
 
 function HorizontalBarChart({
@@ -71,105 +175,6 @@ function HorizontalBarChart({
   )
 }
 
-function LinearPipeline({
-  title,
-  steps,
-  badge,
-  footnote,
-  ariaLabel,
-}: {
-  title: string
-  steps: PipelineStep[]
-  badge?: string
-  footnote?: string
-  ariaLabel: string
-}) {
-  return (
-    <div className="viz-panel" role="figure" aria-label={ariaLabel}>
-      <div className="viz-head-row">
-        <p className="viz-title">{title}</p>
-        {badge && <span className="viz-status">{badge}</span>}
-      </div>
-      <ol className="viz-pipe" aria-label={title}>
-        {steps.map((step, idx) => (
-          <li key={step.code} className="viz-pipe__item">
-            <div className={`viz-node ${step.accent ? 'viz-node--accent' : ''}`}>
-              <div className="viz-node__top">
-                <span className="viz-node__code">{step.code}</span>
-                {idx < steps.length - 1 && (
-                  <span className="viz-node__step-arrow" aria-hidden="true">→</span>
-                )}
-              </div>
-              <span className="viz-node__title">{step.title}</span>
-              <span className="viz-node__detail">{step.detail}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-      {footnote && <p className="viz-foot">{footnote}</p>}
-    </div>
-  )
-}
-
-interface CxrScenario {
-  id: string
-  label: { en: string; id: string }
-  short: string
-  auc: string
-  rows: BarDatum[]
-}
-
-const CXR_SCENARIOS: CxrScenario[] = [
-  {
-    id: 'S1',
-    label: { en: 'S1 Balanced', id: 'S1 Seimbang' },
-    short: 'S1',
-    auc: '76.95%',
-    rows: [
-      { label: 'MedSD (FE+FA)', value: 43.90, display: '43.90%', highlight: 'accent' as const, meta: 'AUC 76.95%' },
-      { label: 'DINOv2', value: 32.61, display: '32.61%' },
-      { label: 'ConvNeXtV2', value: 29.37, display: '29.37%' },
-      { label: 'MaxViT', value: 24.54, display: '24.54%' },
-    ],
-  },
-  {
-    id: 'S2',
-    label: { en: 'S2 Balanced + FSA', id: 'S2 Seimbang + FSA' },
-    short: 'S2',
-    auc: '77.47%',
-    rows: [
-      { label: 'MedSD (FE+FA)', value: 45.17, display: '45.17%', highlight: 'accent' as const, meta: 'AUC 77.47%' },
-      { label: 'ConvNeXtV2', value: 32.98, display: '32.98%' },
-      { label: 'DINOv2', value: 31.91, display: '31.91%' },
-      { label: 'MaxViT', value: 23.10, display: '23.10%' },
-    ],
-  },
-  {
-    id: 'S3',
-    label: { en: 'S3 Imbalanced (10:1)', id: 'S3 Tidak Seimbang (10:1)' },
-    short: 'S3',
-    auc: '76.02%',
-    rows: [
-      { label: 'MedSD (FE+FA)', value: 38.55, display: '38.55%', highlight: 'accent' as const, meta: 'AUC 76.02%' },
-      { label: 'MaxViT', value: 24.94, display: '24.94%' },
-      { label: 'ConvNeXtV2', value: 24.81, display: '24.81%' },
-      { label: 'DINOv2', value: 23.78, display: '23.78%' },
-    ],
-  },
-  {
-    id: 'S4',
-    label: { en: 'S4 Imbalanced + FSA', id: 'S4 Tidak Seimbang + FSA' },
-    short: 'S4',
-    auc: '78.78%',
-    rows: [
-      { label: 'MedSD (FE+FA)', value: 30.43, display: '30.43%', highlight: 'accent' as const, meta: 'AUC 78.78%' },
-      { label: 'MaxViT', value: 25.72, display: '25.72%' },
-      { label: 'DINOv2', value: 24.78, display: '24.78%' },
-      { label: 'ConvNeXtV2', value: 18.61, display: '18.61%' },
-    ],
-  },
-]
-
 export function HeroSpotlightChart({ lang }: { lang: Lang }) {
   const s2 = CXR_SCENARIOS[1]
   return (
@@ -203,29 +208,9 @@ export function HeroSpotlightChart({ lang }: { lang: Lang }) {
   )
 }
 
-function ChestXRayVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' }) {
+function ChestXRayResults({ lang }: { lang: Lang }) {
   const [scenarioIndex, setScenarioIndex] = useState(1)
   const scenario = CXR_SCENARIOS[scenarioIndex]
-
-  if (mode === 'pipeline') {
-    return (
-      <LinearPipeline
-        title={lang === 'id' ? 'Alur ekstraksi fitur difusi (6 kelas paru)' : 'Diffusion feature pipeline (6 thoracic classes)'}
-        ariaLabel={lang === 'id' ? 'Diagram pipeline klasifikasi rontgen dada' : 'Chest X-ray classification pipeline diagram'}
-        steps={[
-          { code: '01', title: 'Frozen VAE', detail: '512×512 → z (t=10)' },
-          { code: '02', title: 'SD v1.4 U-Net', detail: 'LoRA + Attn Hooks' },
-          { code: '03', title: 'Dual FA Module', detail: 'DFATB + FAFN → 128d', accent: true },
-          { code: '04', title: 'MLP Head', detail: '128 → 512 → 6 cls' },
-        ]}
-        footnote={
-          lang === 'id'
-            ? 'Augmentasi ruang fitur (FSA): FS-SMOTE → Gaussian Noise → Mixup'
-            : 'Feature space augmentation (FSA): FS-SMOTE → Gaussian Noise → Mixup'
-        }
-      />
-    )
-  }
 
   return (
     <div
@@ -281,61 +266,25 @@ function ChestXRayVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeli
   )
 }
 
-function TBCoughVisual({ lang }: { lang: Lang }) {
+function TBCoughResults({ lang }: { lang: Lang }) {
   const metrics: BarDatum[] = [
     { label: 'Recall', value: 84.79, display: '84.79%', highlight: 'gold' },
     { label: lang === 'id' ? 'Akurasi' : 'Accuracy', value: 83.91, display: '83.91%', highlight: 'accent' },
     { label: 'F1 Score', value: 83.00, display: '83.00%', highlight: 'accent' },
     { label: lang === 'id' ? 'Presisi' : 'Precision', value: 81.27, display: '81.27%', highlight: 'accent' },
   ]
-  const steps: PipelineStep[] = [
-    { code: '01', title: 'Audio 16 kHz', detail: lang === 'id' ? 'Segmentasi batuk' : 'Cough segmentation' },
-    { code: '02', title: 'MFCC 39-dim', detail: '13 + Δ + ΔΔ · 63 fr' },
-    { code: '03', title: '2× LSTM (512)', detail: 'BatchNorm + Drop 0.1', accent: true },
-    { code: '04', title: 'TB / Non-TB', detail: lang === 'id' ? 'Klasifikasi biner' : 'Binary output' },
-  ]
-
   return (
-    <div className="viz-split">
-      <HorizontalBarChart
-        title={lang === 'id' ? 'Evaluasi data uji (10% dari 2.244 sampel)' : 'Held-out test set (10% of 2,244 samples)'}
-        ariaLabel={lang === 'id' ? 'Metrik evaluasi deteksi batuk TB' : 'TB cough detection evaluation metrics'}
-        items={metrics}
-        max={100}
-        footnote="1,039 TB · 1,205 Non-TB · 80/10/10 split"
-      />
-      <LinearPipeline
-        title={lang === 'id' ? 'Pipeline audio ke LSTM bertingkat' : 'Stacked LSTM audio pipeline'}
-        ariaLabel={lang === 'id' ? 'Diagram pipeline audio batuk TB' : 'TB cough audio pipeline diagram'}
-        steps={steps}
-        footnote="CIDRZ + Forced Coughs · FFT 512 · 60–6000 Hz"
-      />
-    </div>
+    <HorizontalBarChart
+      title={lang === 'id' ? 'Evaluasi data uji (10% dari 2.244 sampel)' : 'Held-out test set (10% of 2,244 samples)'}
+      ariaLabel={lang === 'id' ? 'Metrik evaluasi deteksi batuk TB' : 'TB cough detection evaluation metrics'}
+      items={metrics}
+      max={100}
+      footnote="1,039 TB · 1,205 Non-TB · 80/10/10 split · CIDRZ + Forced Coughs"
+    />
   )
 }
 
-function CDTERVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' }) {
-  if (mode === 'pipeline') {
-    return (
-      <LinearPipeline
-        title={lang === 'id' ? 'Pipeline 5 pilar CD-TER / AG-CDTER' : 'Five-pillar CD-TER / AG-CDTER pipeline'}
-        ariaLabel={lang === 'id' ? 'Diagram pipeline 5 pilar CD-TER' : 'Five-pillar CD-TER pipeline diagram'}
-        steps={[
-          { code: '01', title: 'BioEmu v1.1', detail: '200 apo backbones' },
-          { code: '02', title: 'Pack + OpenMM', detail: '40 frames · 98.5% QC' },
-          { code: '03', title: 'Decoy Docking', detail: 'Vina / Vinardo + 6 RDKit' },
-          { code: '04', title: 'CD-TER + KDE', detail: 'ESS γ=0.50 · AG gate', accent: true },
-          { code: '05', title: 'GNINA 1.3', detail: '3D CNN pose rank' },
-        ]}
-        footnote={
-          lang === 'id'
-            ? '15 target utama (600 frame) · 2 OOD · 4 prospektif · 3.840 struktur ablasi'
-            : '15 main targets (600 frames) · 2 OOD · 4 prospective · 3,840 ablation structures'
-        }
-      />
-    )
-  }
-
+function CDTERResults({ lang }: { lang: Lang }) {
   const rows = [
     { label: 'Vina (15 targets)', raw: 0.380, debiased: -0.065 },
     { label: 'Vinardo (15 targets)', raw: 0.286, debiased: -0.095 },
@@ -410,82 +359,7 @@ function CDTERVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' 
   )
 }
 
-function FinVibeVisual({ lang }: { lang: Lang }) {
-  return (
-    <div
-      className="viz-panel"
-      role="figure"
-      aria-label={lang === 'id' ? 'Diagram arsitektur multimodal FinVibe' : 'FinVibe multimodal architecture diagram'}
-    >
-      <p className="viz-title">
-        {lang === 'id' ? 'Arsitektur multimodal WhatsApp ke laporan SAK EMKM' : 'Multimodal WhatsApp-to-SAK EMKM architecture'}
-      </p>
-      <div className="viz-fan">
-        <div className="viz-fan__col">
-          <div className="viz-node">
-            <span className="viz-node__code">TXT</span>
-            <span className="viz-node__title">IndoBERT NER</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Pesan transaksi ID' : 'Informal ID text'}</span>
-          </div>
-          <div className="viz-node">
-            <span className="viz-node__code">AUD</span>
-            <span className="viz-node__title">Whisper ASR</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Transkripsi voice note' : 'Voice note to text'}</span>
-          </div>
-          <div className="viz-node">
-            <span className="viz-node__code">IMG</span>
-            <span className="viz-node__title">YOLOv8n + PaddleOCR</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Pembacaan struk transfer' : 'Receipt & slip OCR'}</span>
-          </div>
-        </div>
-
-        <span className="viz-arrow viz-arrow--center" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h9m0 0-3-3m3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-
-        <div className="viz-fan__col viz-fan__col--core">
-          <div className="viz-node viz-node--accent">
-            <span className="viz-node__code">RAG</span>
-            <span className="viz-node__title">Phi-3 Mini + pgvector</span>
-            <span className="viz-node__detail">PostgreSQL · FastAPI · Keyword Gate</span>
-          </div>
-          <div className="viz-out-chips">
-            <span>SAK EMKM PDF</span>
-            <span>{lang === 'id' ? 'Skor Kredit' : 'Credit Score'}</span>
-            <span>{lang === 'id' ? 'Saran Rujukan' : 'Sourced Advice'}</span>
-          </div>
-        </div>
-      </div>
-      <p className="viz-foot">
-        {lang === 'id' ? '3 modalitas input WhatsApp · 25 uji otomatis pytest' : '3 WhatsApp input modalities · 25 automated pytest checks'}
-      </p>
-    </div>
-  )
-}
-
-function SigapVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' }) {
-  if (mode === 'pipeline') {
-    return (
-      <LinearPipeline
-        title={lang === 'id' ? 'Pipeline peringatan dini berbasis iklim' : 'Climate-informed early warning pipeline'}
-        ariaLabel={lang === 'id' ? 'Diagram pipeline SIGAP-DIY' : 'SIGAP-DIY pipeline diagram'}
-        steps={[
-          { code: '01', title: 'TPID + ERA5', detail: lang === 'id' ? 'Harga + hujan 9 sentra' : 'Prices + 9-region rain' },
-          { code: '02', title: lang === 'id' ? 'Anomali Lag' : 'Distributed Lags', detail: '1–4, 5–8, 9–16 wk' },
-          { code: '03', title: 'Ridge Logistic', detail: 'Rolling-origin (4w purge)', accent: true },
-          { code: '04', title: lang === 'id' ? 'Protokol 4 Level' : '4-Tier Protocol', detail: lang === 'id' ? 'Hijau→Merah TPID' : 'Green→Red alerts' },
-        ]}
-        footnote={
-          lang === 'id'
-            ? 'Validasi plasebo waktu 32 tahun (p = 0,030) · 19 kota PIHPS'
-            : '32-year seasonal placebo check (p = 0.030) · 19 PIHPS cities'
-        }
-      />
-    )
-  }
-
+function SigapResults({ lang }: { lang: Lang }) {
   const items: BarDatum[] = [
     { label: lang === 'id' ? 'SIGAP-D + posisi harga' : 'SIGAP-D + price pos.', value: 0.851, display: '0.851', highlight: 'green', meta: 'p=0.030' },
     { label: lang === 'id' ? 'SIGAP-D (utama)' : 'SIGAP-D (main)', value: 0.825, display: '0.825', highlight: 'accent', meta: 'Sens 63.6%' },
@@ -511,27 +385,7 @@ function SigapVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' 
   )
 }
 
-function PassVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' }) {
-  if (mode === 'pipeline') {
-    return (
-      <LinearPipeline
-        title={lang === 'id' ? 'Pipeline segmentasi 4 tahap (96 konfigurasi)' : '4-stage segmentation pipeline (96 configs)'}
-        ariaLabel={lang === 'id' ? 'Diagram pipeline PASS' : 'PASS pipeline diagram'}
-        steps={[
-          { code: '01', title: 'Tracking 5 fps', detail: '2 mirrored views' },
-          { code: '02', title: 'Shape + Set', detail: '23 ch + 48×10 players' },
-          { code: '03', title: 'TCN + BiGRU', detail: '75% PP-TCN · 25% GRU', accent: true },
-          { code: '04', title: 'Rate Viterbi', detail: 'Dead mask + 1s merge' },
-        ]}
-        footnote={
-          lang === 'id'
-            ? '199.319 frame (41% bola hilang) · 19 pertandingan latih eksternal'
-            : '199,319 frames (41% ball missing) · 19 external training matches'
-        }
-      />
-    )
-  }
-
+function PassResults({ lang }: { lang: Lang }) {
   const rows = [
     { label: 'PASS (Submitted)', spell: 0.772, macro: 0.901, strong: true },
     { label: 'smooth125', spell: 0.424, macro: 0.581 },
@@ -591,88 +445,7 @@ function PassVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' }
   )
 }
 
-function CodeSightVisual({ lang }: { lang: Lang }) {
-  return (
-    <div
-      className="viz-panel"
-      role="figure"
-      aria-label={lang === 'id' ? 'Diagram sistem CodeSight dari balok fisik ke suara' : 'CodeSight tactile flowchart to code diagram'}
-    >
-      <p className="viz-title">
-        {lang === 'id' ? 'Pengenalan balok diagram alur secara real-time' : 'Real-time tactile flowchart pipeline'}
-      </p>
-      <div className="viz-shapes" aria-hidden="true">
-        <span className="viz-shape viz-shape--pill">Start / End</span>
-        <span className="viz-shape viz-shape--rect">Process</span>
-        <span className="viz-shape viz-shape--diamond"><span>Decision</span></span>
-        <span className="viz-shape viz-shape--io"><span>I / O</span></span>
-      </div>
-      <ol className="viz-pipe viz-pipe--3" aria-label={lang === 'id' ? 'Tahapan CodeSight' : 'CodeSight stages'}>
-        <li className="viz-pipe__item">
-          <div className="viz-node viz-node--accent">
-            <div className="viz-node__top">
-              <span className="viz-node__code">01</span>
-              <span className="viz-node__step-arrow" aria-hidden="true">→</span>
-            </div>
-            <span className="viz-node__title">YOLOv8 INT8</span>
-            <span className="viz-node__detail">ONNX · up to 3× CPU FPS</span>
-          </div>
-        </li>
-        <li className="viz-pipe__item">
-          <div className="viz-node">
-            <div className="viz-node__top">
-              <span className="viz-node__code">02</span>
-              <span className="viz-node__step-arrow" aria-hidden="true">→</span>
-            </div>
-            <span className="viz-node__title">{lang === 'id' ? 'Graf Logika' : 'Flow Graph'}</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Urutan balok → kode' : 'Block order → code'}</span>
-          </div>
-        </li>
-        <li className="viz-pipe__item">
-          <div className="viz-node">
-            <div className="viz-node__top">
-              <span className="viz-node__code">03</span>
-            </div>
-            <span className="viz-node__title">{lang === 'id' ? 'Umpan Suara' : 'Audio Feedback'}</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Tanpa layar visual' : 'Screen-free verification'}</span>
-          </div>
-        </li>
-      </ol>
-    </div>
-  )
-}
-
-function SyntheticDataVisual({ lang }: { lang: Lang }) {
-  return (
-    <LinearPipeline
-      title={lang === 'id' ? 'Alur augmentasi generatif SDXL + LoRA' : 'SDXL + LoRA generative augmentation pipeline'}
-      ariaLabel={lang === 'id' ? 'Diagram pipeline data sintetis etnis Indonesia' : 'Synthetic Indonesian ethnicity data pipeline'}
-      steps={[
-        { code: '01', title: lang === 'id' ? 'Kelas Minoritas' : 'Scarce Classes', detail: lang === 'id' ? 'Etnis minim contoh' : 'Underrepresented groups' },
-        { code: '02', title: 'SDXL + LoRA', detail: lang === 'id' ? 'Pelatihan ulang adaptif' : 'Fine-tuned generator', accent: true },
-        { code: '03', title: lang === 'id' ? 'Data Sintetis' : 'Synthetic Set', detail: lang === 'id' ? 'Gabung ke data latih' : 'Merged into train split' },
-        { code: '04', title: 'XGBoost & ViT', detail: lang === 'id' ? 'Akurasi meningkat ↑' : 'Higher accuracy ↑' },
-      ]}
-    />
-  )
-}
-
-function AudioClassVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipeline' }) {
-  if (mode === 'pipeline') {
-    return (
-      <LinearPipeline
-        title={lang === 'id' ? 'Pipeline klasifikasi audio berbasis MFCC + VQ' : 'MFCC + vector quantization audio pipeline'}
-        ariaLabel={lang === 'id' ? 'Diagram pipeline perbandingan HMM dan Naive Bayes' : 'HMM vs Naive Bayes pipeline diagram'}
-        steps={[
-          { code: '01', title: 'Audio Clip', detail: lang === 'id' ? 'Variasi durasi' : 'Short vs long clips' },
-          { code: '02', title: 'MFCC', detail: lang === 'id' ? 'Selubung spektral' : 'Spectral envelope' },
-          { code: '03', title: 'K-Means VQ', detail: 'Codebook K=32..512' },
-          { code: '04', title: 'HMM vs NB', detail: lang === 'id' ? 'Urutan vs frekuensi' : 'Sequence vs frequency', accent: true },
-        ]}
-      />
-    )
-  }
-
+function AudioClassResults({ lang }: { lang: Lang }) {
   return (
     <HorizontalBarChart
       title={lang === 'id' ? 'Hasil terbaik pada data latih penuh (K = 32–512)' : 'Best reported scores on full training split (K = 32–512)'}
@@ -692,121 +465,181 @@ function AudioClassVisual({ lang, mode }: { lang: Lang; mode: 'results' | 'pipel
   )
 }
 
-function CoughPoseVisual({ lang }: { lang: Lang }) {
+function AcademicFigureFrame({
+  projectId,
+  lang,
+}: {
+  projectId: string
+  lang: Lang
+}) {
+  const [zoomed, setZoomed] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const caption = FIGURE_CAPTIONS[projectId]?.[lang] ?? ''
+
+  useEffect(() => {
+    if (!zoomed) return
+    const trigger = triggerRef.current
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setZoomed(false)
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        closeRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+      trigger?.focus()
+    }
+  }, [zoomed])
+
   return (
-    <div
-      className="viz-panel"
-      role="figure"
-      aria-label={lang === 'id' ? 'Diagram fusi arah suara dan deteksi pose' : 'Sound direction and pose fusion diagram'}
-    >
-      <p className="viz-title">
-        {lang === 'id' ? 'Fusi dua aliran: arah suara + pose visual' : 'Dual-stream fusion: acoustic DoA + visual pose'}
-      </p>
-      <div className="viz-fan">
-        <div className="viz-fan__col">
-          <div className="viz-node">
-            <span className="viz-node__code">AUD</span>
-            <span className="viz-node__title">Direction of Arrival</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Estimasi sudut sumber batuk' : 'Cough azimuth estimation'}</span>
-          </div>
-          <div className="viz-node">
-            <span className="viz-node__code">VIS</span>
-            <span className="viz-node__title">{lang === 'id' ? 'Deteksi Pose' : 'Pose Detection'}</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Posisi tiap orang di frame' : 'Per-person spatial coords'}</span>
-          </div>
-        </div>
-
-        <span className="viz-arrow viz-arrow--center" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h9m0 0-3-3m3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-
-        <div className="viz-fan__col viz-fan__col--core">
-          <div className="viz-node viz-node--accent">
-            <span className="viz-node__code">OUT</span>
-            <span className="viz-node__title">{lang === 'id' ? 'Lokalisasi Individu' : 'Active Cougher ID'}</span>
-            <span className="viz-node__detail">{lang === 'id' ? 'Pencocokan sudut & posisi kelompok' : 'Angular-spatial group matching'}</span>
-          </div>
-        </div>
+    <figure className="acad-figure">
+      <div className="acad-stage">
+        <AcademicPipeline projectId={projectId} lang={lang} />
+        <button
+          ref={triggerRef}
+          type="button"
+          className="acad-zoom-btn"
+          aria-haspopup="dialog"
+          aria-label={lang === 'id' ? 'Perbesar diagram pipeline' : 'Expand pipeline diagram'}
+          onClick={() => setZoomed(true)}
+        >
+          <Maximize2 aria-hidden="true" size={14} />
+          <span>{lang === 'id' ? 'Perbesar' : 'Expand'}</span>
+        </button>
       </div>
-    </div>
+      {caption && <figcaption className="acad-caption">{caption}</figcaption>}
+
+      {zoomed &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={caption || (lang === 'id' ? 'Diagram pipeline diperbesar' : 'Expanded pipeline diagram')}
+            className="acad-modal"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setZoomed(false)
+            }}
+          >
+            <div className="acad-modal__box">
+              <div className="acad-modal__head">
+                <p className="acad-modal__caption">{caption}</p>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  className="acad-modal__close"
+                  onClick={() => setZoomed(false)}
+                >
+                  <X aria-hidden="true" size={16} />
+                  <span>{lang === 'id' ? 'Tutup' : 'Close'}</span>
+                </button>
+              </div>
+              <div className="acad-modal__canvas">
+                <AcademicPipeline projectId={projectId} lang={lang} />
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </figure>
   )
 }
 
-function OilPalmVisual({ lang }: { lang: Lang }) {
+function PassVideoPreview({ lang }: { lang: Lang }) {
   return (
-    <LinearPipeline
-      title={lang === 'id' ? 'Alur pemetaan sawit & rute inspeksi' : 'Oil palm mapping & inspection pipeline'}
-      badge={lang === 'id' ? 'Proposal BPDP' : 'BPDP Proposal'}
-      ariaLabel={lang === 'id' ? 'Diagram pipeline proposal pemetaan sawit drone RGB' : 'RGB drone oil palm mapping proposal diagram'}
-      steps={[
-        { code: '01', title: 'RGB Drone', detail: 'OpenDroneMap + DSM' },
-        { code: '02', title: lang === 'id' ? 'Inventarisasi' : 'Tree Census', detail: lang === 'id' ? 'ID pokok + titik kosong' : 'Tree IDs + vacant spots' },
-        { code: '03', title: 'Ganoderma', detail: lang === 'id' ? 'Skrining gejala tajuk' : 'Crown symptom screen', accent: true },
-        { code: '04', title: lang === 'id' ? 'Rute Prioritas' : 'Priority Route', detail: lang === 'id' ? 'Target ~2.000 pohon' : 'Planned ~2,000 trees' },
-      ]}
-    />
+    <figure className="acad-figure">
+      <div className="acad-stage acad-stage--media">
+        <video
+          className="viz-video"
+          src="/portfolio/videos/pass_demo.webm#t=0.5"
+          width={1280}
+          height={720}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={
+            lang === 'id'
+              ? 'Video demo aplikasi peninjauan penguasaan bola PASS'
+              : 'PASS match possession review web application demo video'
+          }
+        />
+      </div>
+      <figcaption className="acad-caption">
+        {lang === 'id'
+          ? 'Video: Demo aplikasi web peninjauan penguasaan bola PASS (klip 5 menit publik, 27,5 dtk).'
+          : 'Video: Walkthrough of the PASS match possession review web application (public 5-min clip, 27.5 s).'}
+      </figcaption>
+    </figure>
   )
 }
 
-function RagamVisual({ lang }: { lang: Lang }) {
-  return (
-    <LinearPipeline
-      title={lang === 'id' ? 'Alur peninjauan sketsa motif batik nitik' : 'Nitik batik motif review workflow'}
-      badge={lang === 'id' ? 'Proposal BUDAYA GO!' : 'BUDAYA GO! Proposal'}
-      ariaLabel={lang === 'id' ? 'Diagram alur proposal RAGAM batik nitik' : 'RAGAM nitik batik workflow proposal diagram'}
-      steps={[
-        { code: '01', title: lang === 'id' ? 'Sketsa Motif' : 'Motif Sketch', detail: lang === 'id' ? 'Unggah rancangan baru' : 'Upload draft motif' },
-        { code: '02', title: 'Nitik Retrieval', detail: 'Batik Nitik 960 (60 motif)' },
-        { code: '03', title: lang === 'id' ? 'Peta Perbedaan' : 'Diff Overlay', detail: lang === 'id' ? 'Usulan ekstensi BatikGAN' : 'Proposed BatikGAN ext.', accent: true },
-        { code: '04', title: lang === 'id' ? 'Ulasan Perajin' : 'Artisan Review', detail: lang === 'id' ? 'Catatan revisi berizin' : 'Consented revision log' },
-      ]}
-    />
-  )
-}
-
-const DUAL_VIEW_IDS = new Set(['chest-xray', 'cd-ter', 'sigap-diy', 'pass', 'audio-classification'])
+const RESULTS_IDS = new Set(['chest-xray', 'tb-cough', 'cd-ter', 'sigap-diy', 'pass', 'audio-classification'])
+const VIDEO_IDS = new Set(['pass'])
 
 export default function ProjectVisual({ projectId, lang }: { projectId: string; lang: Lang }) {
-  const [mode, setMode] = useState<'results' | 'pipeline'>('results')
-  const hasTabs = DUAL_VIEW_IDS.has(projectId)
+  const hasVideo = VIDEO_IDS.has(projectId)
+  const hasResults = RESULTS_IDS.has(projectId)
+  const [mode, setMode] = useState<'video' | 'pipeline' | 'results'>(hasVideo ? 'video' : 'pipeline')
 
   return (
     <div className="viz-wrap">
-      {hasTabs && (
+      {(hasResults || hasVideo) && (
         <div className="viz-tabs" role="group" aria-label={lang === 'id' ? 'Mode visualisasi' : 'Visualization view'}>
-          <button
-            type="button"
-            aria-pressed={mode === 'results'}
-            className={`viz-tab ${mode === 'results' ? 'viz-tab--on' : ''}`}
-            onClick={() => setMode('results')}
-          >
-            {lang === 'id' ? 'Hasil & Analisis' : 'Results & Analysis'}
-          </button>
+          {hasVideo && (
+            <button
+              type="button"
+              aria-pressed={mode === 'video'}
+              className={`viz-tab ${mode === 'video' ? 'viz-tab--on' : ''}`}
+              onClick={() => setMode('video')}
+            >
+              {lang === 'id' ? 'Preview Video' : 'Video Preview'}
+            </button>
+          )}
           <button
             type="button"
             aria-pressed={mode === 'pipeline'}
             className={`viz-tab ${mode === 'pipeline' ? 'viz-tab--on' : ''}`}
             onClick={() => setMode('pipeline')}
           >
-            Pipeline
+            {lang === 'id' ? 'Diagram Pipeline' : 'Pipeline Diagram'}
           </button>
+          {hasResults && (
+            <button
+              type="button"
+              aria-pressed={mode === 'results'}
+              className={`viz-tab ${mode === 'results' ? 'viz-tab--on' : ''}`}
+              onClick={() => setMode('results')}
+            >
+              {lang === 'id' ? 'Hasil & Analisis' : 'Results & Analysis'}
+            </button>
+          )}
         </div>
       )}
 
-      {projectId === 'chest-xray' && <ChestXRayVisual lang={lang} mode={mode} />}
-      {projectId === 'tb-cough' && <TBCoughVisual lang={lang} />}
-      {projectId === 'cd-ter' && <CDTERVisual lang={lang} mode={mode} />}
-      {projectId === 'finvibe' && <FinVibeVisual lang={lang} />}
-      {projectId === 'sigap-diy' && <SigapVisual lang={lang} mode={mode} />}
-      {projectId === 'pass' && <PassVisual lang={lang} mode={mode} />}
-      {projectId === 'codesight' && <CodeSightVisual lang={lang} />}
-      {projectId === 'synthetic-data' && <SyntheticDataVisual lang={lang} />}
-      {projectId === 'audio-classification' && <AudioClassVisual lang={lang} mode={mode} />}
-      {projectId === 'cough-pose' && <CoughPoseVisual lang={lang} />}
-      {projectId === 'oil-palm-drone-mapping' && <OilPalmVisual lang={lang} />}
-      {projectId === 'ragam' && <RagamVisual lang={lang} />}
+      {mode === 'video' && projectId === 'pass' ? (
+        <PassVideoPreview lang={lang} />
+      ) : mode === 'pipeline' ? (
+        <AcademicFigureFrame projectId={projectId} lang={lang} />
+      ) : (
+        <>
+          {projectId === 'chest-xray' && <ChestXRayResults lang={lang} />}
+          {projectId === 'tb-cough' && <TBCoughResults lang={lang} />}
+          {projectId === 'cd-ter' && <CDTERResults lang={lang} />}
+          {projectId === 'sigap-diy' && <SigapResults lang={lang} />}
+          {projectId === 'pass' && <PassResults lang={lang} />}
+          {projectId === 'audio-classification' && <AudioClassResults lang={lang} />}
+        </>
+      )}
     </div>
   )
 }

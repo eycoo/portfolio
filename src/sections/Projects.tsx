@@ -3,11 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import { FaGithub } from 'react-icons/fa6'
 import { ArrowUpRight, Trophy } from 'lucide-react'
-import SectionHeader from '../components/ui/SectionHeader'
 import CursorEditedText from '../components/ui/CursorEditedText'
 import SpotlightCard from '../components/ui/SpotlightCard'
 import ProjectVisual from '../components/ui/ProjectVisual'
-import Reveal from '../components/ui/Reveal'
 import { projects } from '../data/projects'
 
 const ALL = '__all__'
@@ -32,20 +30,11 @@ export default function Projects({ editText }: { editText: boolean }) {
   return (
     <section id="projects" className="section">
       <div className="shell">
-        <SectionHeader eyebrow={t('projects.eyebrow')} tag={t('projects.tag')} />
-
-        <div className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10">
-          <div className="min-w-0 lg:col-span-6">
-            <h2 className="t-h1 text-ink">
-              <CursorEditedText active={editText} draft={t('projects.heading_draft')} text={t('projects.heading')} />
-              <span className="t-label ml-4 align-super text-ink-3">({String(filtered.length).padStart(2, '0')})</span>
-            </h2>
-          </div>
-          <div className="min-w-0 lg:col-span-6">
-            <Reveal>
-              <p className="t-lead max-w-[470px] text-ink-2">{t('projects.body')}</p>
-            </Reveal>
-          </div>
+        <div className="py-6 lg:py-8">
+          <h2 className="t-h1 text-ink">
+            <CursorEditedText active={editText} draft={t('projects.heading_draft')} text={t('projects.heading')} />
+            <span className="t-label ml-4 align-super text-ink-3">({String(filtered.length).padStart(2, '0')})</span>
+          </h2>
         </div>
 
         <LayoutGroup>

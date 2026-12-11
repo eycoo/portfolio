@@ -1096,7 +1096,7 @@ button {
 
 .chip {
   position: relative;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--color-line);
   border-radius: 999px;
@@ -1177,7 +1177,7 @@ button {
 }
 
 .viz-tab {
-  min-height: 44px;
+  min-height: 45px;
   padding: 6px 14px;
   border: 1px solid var(--color-line);
   border-radius: 8px;
@@ -1658,6 +1658,143 @@ button {
   font-size: 0.75rem;
   line-height: 1.4;
   color: var(--color-ink-3);
+}
+
+/* ---------- Academic Pipeline Figures ---------- */
+
+.acad-figure {
+  margin: 0;
+}
+
+.acad-stage {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #0e1014;
+  overflow: hidden;
+}
+
+.acad-stage--media {
+  padding: 0;
+}
+
+.viz-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0e1014;
+}
+
+.acad-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.acad-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 45px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-elev);
+  color: var(--color-ink-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.acad-zoom-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.acad-caption {
+  margin-top: 8px;
+  font-family: "STIX Two Text", "Cambria", Georgia, "Times New Roman", serif;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-ink-3);
+  text-align: left;
+}
+
+.acad-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 32px);
+  background: rgb(10 11 14 / 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.acad-modal__box {
+  width: min(1180px, 100%);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 22px);
+  background: var(--color-elev);
+}
+
+.acad-modal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.acad-modal__caption {
+  margin: 0;
+  font-family: "STIX Two Text", "Cambria", Georgia, "Times New Roman", serif;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+
+.acad-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.acad-modal__close:hover {
+  border-color: var(--color-accent);
+}
+
+.acad-modal__canvas {
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 10px;
+  background: #0e1014;
+}
+
+.acad-modal__canvas .acad-svg {
+  min-width: 720px;
 }
 
 @media (prefers-reduced-motion: reduce) {

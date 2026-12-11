@@ -135,7 +135,11 @@ export const projects: ProjectItem[] = [
         id: 'Skor spellF1 0,772 dan macroF1 0,901 dicapai pada lima menit jendela evaluasi berlabel publik (dibanding baseline resmi 0,326); skor pertandingan penuh tidak dipublikasikan.',
       },
     ],
-    links: {},
+    links: {
+      github: 'https://github.com/eycoo/more-than-a-hack-2027',
+      demo: 'https://possession-match-review.vercel.app',
+      paper: 'https://github.com/eycoo/more-than-a-hack-2027/blob/main/carried_by_admin.pdf',
+    },
   },
   {
     id: 'codesight',
