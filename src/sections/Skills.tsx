@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { motion, useReducedMotion } from 'framer-motion'
-import SectionHeader from '../components/ui/SectionHeader'
 import CursorEditedText from '../components/ui/CursorEditedText'
 import SpotlightCard from '../components/ui/SpotlightCard'
 import Marquee from '../components/ui/Marquee'
-import Reveal from '../components/ui/Reveal'
 import { skillCategories } from '../data/skills'
 
 const ALL_SKILLS = skillCategories.flatMap((category) => category.skills.map((skill) => ({ skill, color: category.color })))
@@ -18,20 +16,11 @@ export default function Skills({ editText }: { editText: boolean }) {
   return (
     <section id="skills" className="section">
       <div className="shell">
-        <SectionHeader eyebrow={t('skills.eyebrow')} tag={t('skills.tag')} />
-
-        <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-14">
-          <div className="min-w-0 lg:col-span-6">
-            <h2 className="t-h1 text-ink">
-              <CursorEditedText active={editText} draft={t('skills.heading_draft')} text={t('skills.heading')} />
-              <span className="t-label ml-4 align-super text-ink-3">({String(skillCategories.length).padStart(2, '0')})</span>
-            </h2>
-          </div>
-          <div className="min-w-0 lg:col-span-6">
-            <Reveal>
-              <p className="t-lead max-w-[470px] text-ink-2">{t('skills.body')}</p>
-            </Reveal>
-          </div>
+        <div className="py-6 lg:py-8">
+          <h2 className="t-h1 text-ink">
+            <CursorEditedText active={editText} draft={t('skills.heading_draft')} text={t('skills.heading')} />
+            <span className="t-label ml-4 align-super text-ink-3">({String(skillCategories.length).padStart(2, '0')})</span>
+          </h2>
         </div>
       </div>
 

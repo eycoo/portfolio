@@ -2,9 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Award, Medal, Star, Trophy } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
-import SectionHeader from '../components/ui/SectionHeader'
 import SpotlightCard from '../components/ui/SpotlightCard'
-import Reveal from '../components/ui/Reveal'
 import { awards } from '../data/awards'
 import type { AwardItem } from '../types'
 
@@ -54,23 +52,11 @@ export default function Awards() {
   return (
     <section id="awards" className="section">
       <div className="shell">
-        <SectionHeader
-          eyebrow={t('awards.eyebrow')}
-          tag={t('awards.tag')}
-        />
-
-        <div className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10">
-          <div className="min-w-0 lg:col-span-6">
-            <h2 className="t-h1 text-ink">
-              {t('awards.heading')}
-              <span className="t-label ml-4 align-super text-ink-3">({String(awards.length).padStart(2, '0')})</span>
-            </h2>
-          </div>
-          <div className="min-w-0 lg:col-span-6">
-            <Reveal>
-              <p className="t-lead max-w-[470px] text-ink-2">{t('awards.body')}</p>
-            </Reveal>
-          </div>
+        <div className="py-6 lg:py-8">
+          <h2 className="t-h1 text-ink">
+            {t('awards.heading')}
+            <span className="t-label ml-4 align-super text-ink-3">({String(awards.length).padStart(2, '0')})</span>
+          </h2>
         </div>
 
         <ul className="award-grid">
