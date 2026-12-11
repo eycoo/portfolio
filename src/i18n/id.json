@@ -38,7 +38,7 @@
     "stats": {
       "projects": "Proyek",
       "awards": "Penghargaan",
-      "roles": "Peran",
+      "roles": "Pengalaman",
       "gold_value": "Emas"
     }
   },
@@ -89,7 +89,7 @@
     "eyebrow": "Pengalaman Kerja & Organisasi",
     "tag": "2025–2026",
     "word": "Pengalaman",
-    "count": "{{n}} peran",
+    "count": "{{n}} pengalaman",
     "current": "Saat ini",
     "hint": "Setiap posisi dapat dipilih untuk meninjau tanggung jawab dan capaian utama."
   },

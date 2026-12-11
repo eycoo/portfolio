@@ -38,7 +38,7 @@
     "stats": {
       "projects": "Projects",
       "awards": "Awards",
-      "roles": "Roles",
+      "roles": "Positions",
       "gold_value": "Gold"
     }
   },
@@ -89,7 +89,7 @@
     "eyebrow": "Experience & Organizations",
     "tag": "2025–2026",
     "word": "Experience",
-    "count": "{{n}} roles",
+    "count": "{{n}} positions",
     "current": "Present",
     "hint": "Entries can be selected to review responsibilities and key outcomes."
   },
