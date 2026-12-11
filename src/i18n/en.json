@@ -75,8 +75,8 @@
     "heading": "Profile",
     "role_title": "AI Engineer & Researcher",
     "overview_label": "Overview",
-    "headline": "AI systems engineering and machine learning research for scarce and imbalanced data.",
-    "body": "Third-year Artificial Intelligence undergraduate at Institut Teknologi Sepuluh Nopember (ITS) focused on deep learning implementation, RAG architectures, and evaluation across clinical and industrial datasets.",
+    "headline": "AI systems engineering and deep learning research across biomolecular modeling and clinical diagnostics.",
+    "body": "Third-year Artificial Intelligence undergraduate at Institut Teknologi Sepuluh Nopember (ITS) focused on deep learning implementation, RAG architectures, and ongoing research in protein conformer selection and clinical cough screening.",
     "education_label": "Education",
     "education": "Institut Teknologi Sepuluh Nopember (ITS)",
     "degree_label": "Degree",
@@ -94,22 +94,32 @@
     "copy_email": "Copy",
     "copied": "Copied",
     "cta_works": "View Selected Projects",
-    "research_label": "Primary Research Focus",
-    "research_metrics": [
+    "research_label": "Ongoing Research",
+    "ongoing_badge": "Ongoing",
+    "ongoing_research": [
       {
-        "value": "6 : 150",
-        "title": "ALS EEG Study",
-        "detail": "1,809 recordings · 9 tasks"
+        "id": "cd-ter",
+        "href": "#project-cd-ter-title",
+        "domain": "Drug Discovery · BioEmu v1.1",
+        "title": "CD-TER",
+        "desc": "Contrastive decoy-debiased Boltzmann conformer selection removing pocket-volume bias in cryptic-pocket docking.",
+        "stats": [
+          { "label": "Volume Bias", "value": "ρ -0.065" },
+          { "label": "OpenMM QC", "value": "98.5%" },
+          { "label": "ΔRMSD", "value": "-0.256 Å" }
+        ]
       },
       {
-        "value": "1 : 10",
-        "title": "Chest X-Ray",
-        "detail": "MedSD 38.55% Macro F1"
-      },
-      {
-        "value": "SDXL + LoRA",
-        "title": "Indonesian Ethnicity",
-        "detail": "Minority class augmentation"
+        "id": "tb-cough",
+        "href": "#project-tb-cough-title",
+        "domain": "Clinical Audio · Gemastik XVIII",
+        "title": "TB Cough Detection",
+        "desc": "16 kHz cough segmentation with 39-dim MFCC features and stacked LSTM evaluated across 2,244 clinical recordings.",
+        "stats": [
+          { "label": "Recall", "value": "84.79%" },
+          { "label": "Accuracy", "value": "83.91%" },
+          { "label": "Award", "value": "Gold Medal" }
+        ]
       }
     ],
     "pillars_title": "Current Roles",

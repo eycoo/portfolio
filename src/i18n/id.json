@@ -75,8 +75,8 @@
     "heading": "Profil",
     "role_title": "AI Engineer & Peneliti",
     "overview_label": "Ringkasan",
-    "headline": "Rekayasa sistem AI dan riset pembelajaran mesin untuk data terbatas serta tidak seimbang.",
-    "body": "Mahasiswa tahun ketiga Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS) dengan fokus pada implementasi model deep learning, arsitektur RAG, dan evaluasi sistem berbasis data klinis maupun industri.",
+    "headline": "Rekayasa sistem AI dan riset deep learning untuk pemodelan biomolekuler serta diagnostik klinis.",
+    "body": "Mahasiswa tahun ketiga Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS) dengan fokus pada implementasi model deep learning, arsitektur RAG, dan penelitian terapan yang sedang berjalan pada seleksi konformer protein dan skrining audio klinis.",
     "education_label": "Pendidikan",
     "education": "Institut Teknologi Sepuluh Nopember (ITS)",
     "degree_label": "Program Studi",
@@ -94,22 +94,32 @@
     "copy_email": "Salin",
     "copied": "Tersalin",
     "cta_works": "Lihat Proyek Pilihan",
-    "research_label": "Fokus Riset Utama",
-    "research_metrics": [
+    "research_label": "Riset Berjalan",
+    "ongoing_badge": "Sedang Berjalan",
+    "ongoing_research": [
       {
-        "value": "6 : 150",
-        "title": "Studi EEG ALS",
-        "detail": "1.809 rekaman · 9 tugas"
+        "id": "cd-ter",
+        "href": "#project-cd-ter-title",
+        "domain": "Penemuan Obat · BioEmu v1.1",
+        "title": "CD-TER",
+        "desc": "Seleksi konformer kantong kriptik berbasis pembobotan ulang Boltzmann terkontras untuk menghilangkan bias volume docking.",
+        "stats": [
+          { "label": "Bias Volume", "value": "ρ -0,065" },
+          { "label": "Lolos QC", "value": "98,5%" },
+          { "label": "ΔRMSD", "value": "-0,256 Å" }
+        ]
       },
       {
-        "value": "1 : 10",
-        "title": "Rontgen Dada",
-        "detail": "MedSD 38,55% Macro F1"
-      },
-      {
-        "value": "SDXL + LoRA",
-        "title": "Etnis Indonesia",
-        "detail": "Augmentasi kelas minoritas"
+        "id": "tb-cough",
+        "href": "#project-tb-cough-title",
+        "domain": "Audio Klinis · Gemastik XVIII",
+        "title": "Deteksi Batuk TB",
+        "desc": "Klasifikasi rekaman batuk 16 kHz berbasis fitur MFCC 39 dimensi dan LSTM bertingkat pada 2.244 sampel klinis.",
+        "stats": [
+          { "label": "Recall", "value": "84,79%" },
+          { "label": "Akurasi", "value": "83,91%" },
+          { "label": "Capaian", "value": "Medali Emas" }
+        ]
       }
     ],
     "pillars_title": "Peran Aktif",
