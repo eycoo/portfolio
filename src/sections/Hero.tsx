@@ -7,6 +7,7 @@ import Magnetic from '../components/ui/Magnetic'
 import CountUp from '../components/ui/CountUp'
 import TypeCycle from '../components/ui/TypeCycle'
 import SpotlightCard from '../components/ui/SpotlightCard'
+import { HeroSpotlightChart } from '../components/ui/ProjectVisual'
 import { projects } from '../data/projects'
 import { awards } from '../data/awards'
 import { experiences } from '../data/experience'
@@ -16,6 +17,7 @@ const NAME = 'Ahmad Naufal Farras'
 
 export default function Hero({ editText }: { editText: boolean }) {
   const { t, i18n } = useTranslation()
+  const lang = i18n.language as 'en' | 'id'
   const spotlight = useRef<HTMLDivElement>(null)
   const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
     style: 'percent',
@@ -128,6 +130,7 @@ export default function Hero({ editText }: { editText: boolean }) {
                   </div>
                 </dl>
                 <p className="t-label mt-3 text-ink-3">{t('hero.spotlight.test')}</p>
+                <HeroSpotlightChart lang={lang} />
               </div>
             </div>
           </SpotlightCard>

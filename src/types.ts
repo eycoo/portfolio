@@ -18,6 +18,7 @@ export interface ProjectItem {
   title: string
   year: number
   tags: string[]
+  summary: Bilingual
   bullets: Bilingual[]
   links: {
     github?: string

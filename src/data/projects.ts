@@ -7,6 +7,10 @@ export const projects: ProjectItem[] = [
     title: 'Chest X-Ray Classification with Stable Diffusion Features',
     year: 2026,
     tags: ['Computer Vision', 'Stable Diffusion', 'PyTorch', 'Medical AI'],
+    summary: {
+      en: 'Six-class thoracic X-ray classifier using frozen Stable Diffusion U-Net features and Dual Feature Aggregation.',
+      id: 'Klasifikasi enam kelas rontgen dada berbasis fitur U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.',
+    },
     bullets: [
       {
         en: 'Chest X-rays were classified into six categories using a frozen Stable Diffusion U-Net and Dual Feature Aggregation.',
@@ -20,32 +24,14 @@ export const projects: ProjectItem[] = [
     links: { github: 'https://github.com/eycoo/ChestX-Ray' },
   },
   {
-    id: 'tb-cough',
-    title: 'TB Cough Detection from Audio',
-    year: 2025,
-    tags: ['Deep Learning', 'LSTM', 'Audio Processing', 'Python'],
-    award: 'Gold Medal Gemastik XVIII',
-    bullets: [
-      {
-        en: 'An audio classification prototype was developed to distinguish tuberculosis cough recordings from healthy controls.',
-        id: 'Prototipe klasifikasi audio dikembangkan untuk membedakan rekaman batuk penderita tuberkulosis dari partisipan kontrol sehat.',
-      },
-      {
-        en: 'MFCC and spectral features were extracted from each recording and used to train an LSTM classifier.',
-        id: 'Fitur MFCC dan spektral diekstraksi dari setiap rekaman dan digunakan untuk melatih model klasifikasi LSTM.',
-      },
-      {
-        en: 'The prototype was awarded the Gold Medal in the Software Development Division at Gemastik XVIII.',
-        id: 'Prototipe ini dianugerahi Medali Emas pada Divisi Pengembangan Perangkat Lunak di Gemastik XVIII.',
-      },
-    ],
-    links: { github: 'https://github.com/eycoo/TB-Cough-Detection-Model' },
-  },
-  {
     id: 'cd-ter',
     title: 'CD-TER: Cryptic-Pocket Conformer Selection on BioEmu',
     year: 2026,
     tags: ['Drug Discovery', 'Deep Learning', 'PyTorch', 'Medical AI', 'BioEmu', 'OpenMM'],
+    summary: {
+      en: 'Contrastive decoy-debiased Boltzmann reweighting diagnosing five docking bottlenecks on frozen BioEmu v1.1.',
+      id: 'Pembobotan ulang Boltzmann berbasis decoy kontrastif yang memetakan lima hambatan docking pada BioEmu v1.1.',
+    },
     bullets: [
       {
         en: 'A co-authored study was conducted to diagnose five failure modes in cryptic-pocket docking on frozen BioEmu v1.1, where contrastive decoy-debiased Boltzmann reweighting (CD-TER and adaptive AG-CDTER) was applied to select binding-competent conformers.',
@@ -63,10 +49,40 @@ export const projects: ProjectItem[] = [
     links: {},
   },
   {
+    id: 'tb-cough',
+    title: 'TB Cough Detection from Audio',
+    year: 2025,
+    tags: ['Deep Learning', 'LSTM', 'Audio Processing', 'Python'],
+    award: 'Gold Medal Gemastik XVIII',
+    summary: {
+      en: 'Stacked LSTM cough-audio classifier evaluated on 2,244 recordings, awarded Gold at Gemastik XVIII.',
+      id: 'Klasifikasi audio batuk berbasis LSTM bertingkat pada 2.244 rekaman, peraih Medali Emas Gemastik XVIII.',
+    },
+    bullets: [
+      {
+        en: 'An audio classification prototype was developed to distinguish tuberculosis cough recordings from healthy controls across 2,244 samples (1,039 TB and 1,205 Non-TB).',
+        id: 'Prototipe klasifikasi audio dikembangkan untuk membedakan rekaman batuk tuberkulosis dari kontrol sehat pada 2.244 sampel (1.039 TB dan 1.205 Non-TB).',
+      },
+      {
+        en: '39-dimensional MFCC features (13 base + delta + delta-delta across 63 frames) were extracted to train a two-layer 512-unit LSTM, reaching 83.91% accuracy, 84.79% recall, 81.27% precision, and 83.00% F1 on the 10% held-out test split.',
+        id: 'Fitur MFCC 39 dimensi (13 koefisien dasar + delta + delta-delta pada 63 frame) diekstraksi untuk melatih LSTM dua lapis 512 unit, mencapai akurasi 83,91%, recall 84,79%, presisi 81,27%, dan F1 83,00% pada 10% data uji.',
+      },
+      {
+        en: 'The prototype was awarded the Gold Medal in the Software Development Division at Gemastik XVIII.',
+        id: 'Prototipe ini dianugerahi Medali Emas pada Divisi Pengembangan Perangkat Lunak di Gemastik XVIII.',
+      },
+    ],
+    links: { github: 'https://github.com/eycoo/TB-Cough-Detection-Model' },
+  },
+  {
     id: 'finvibe',
     title: 'FinVibe: WhatsApp Financial Assistant for Small Businesses',
     year: 2026,
     tags: ['NLP', 'Computer Vision', 'RAG', 'System Design', 'WhatsApp'],
+    summary: {
+      en: 'Multimodal WhatsApp system converting text, voice notes, and transfer receipts into SAK EMKM reports.',
+      id: 'Sistem WhatsApp multimodal yang mengonversi pesan teks, rekaman suara, dan struk menjadi laporan SAK EMKM.',
+    },
     bullets: [
       {
         en: 'A four-member team was led to develop a WhatsApp-based assistant in which small-business transaction logs are converted into SAK EMKM financial statements, credit scores, and source-grounded advisory responses.',
@@ -84,14 +100,18 @@ export const projects: ProjectItem[] = [
     title: 'SIGAP-DIY: Food Price Early Warning',
     year: 2026,
     tags: ['Time Series', 'Food Prices', 'Climate Data'],
+    summary: {
+      en: 'Distributed-lag climate model raising red chili spike prediction AUC from 0.746 to 0.825 (p = 0.030).',
+      id: 'Model iklim berkelambanan yang menaikkan AUC prediksi lonjakan cabai rawit merah dari 0,746 ke 0,825 (p = 0,030).',
+    },
     bullets: [
       {
         en: 'A co-authored study for the Yogyakarta Economics Symposium was conducted to evaluate whether rainfall anomalies across nine production regions can be used as early warning signals for food price spikes in Yogyakarta.',
         id: 'Studi kolaboratif untuk Yogyakarta Economics Symposium disusun guna menguji apakah anomali curah hujan di sembilan sentra produksi dapat dimanfaatkan sebagai peringatan dini lonjakan harga pangan di DIY.',
       },
       {
-        en: "For red bird's-eye chili, AUC was increased from 0.746 to 0.825 over 70 test weeks when ERA5 rainfall anomalies were added to a price-and-calendar baseline, accompanied by a tiered alert framework.",
-        id: 'Untuk komoditas cabai rawit merah, AUC ditingkatkan dari 0,746 menjadi 0,825 selama 70 minggu pengujian ketika anomali curah hujan ERA5 ditambahkan ke model dasar harga dan kalender, disertai skema tingkat peringatan.',
+        en: "For red bird's-eye chili, AUC was increased from 0.746 to 0.825 over 70 test weeks (0.851 with annual price position) when ERA5 rainfall anomalies were added, beating 32/32 seasonal placebos (p = 0.030) and cutting false alarms from 29.2% to 25.0%.",
+        id: 'Untuk komoditas cabai rawit merah, AUC ditingkatkan dari 0,746 menjadi 0,825 selama 70 minggu pengujian (0,851 dengan posisi harga tahunan) saat anomali hujan ERA5 ditambahkan, mengungguli 32/32 tahun plasebo (p = 0,030) serta menurunkan alarm palsu dari 29,2% ke 25,0%.',
       },
     ],
     links: {},
@@ -101,14 +121,18 @@ export const projects: ProjectItem[] = [
     title: 'PASS: Football Possession Segmentation',
     year: 2026,
     tags: ['Sports Analytics', 'Time Series', 'Deep Learning'],
+    summary: {
+      en: 'PP-TCN + BiGRU ensemble with rate-calibrated Viterbi decoding reaching 0.772 spellF1 on noisy tracking data.',
+      id: 'Ansambel PP-TCN + BiGRU dengan dekoder Viterbi terkalibrasi yang mencapai spellF1 0,772 pada data pelacakan berderau.',
+    },
     bullets: [
       {
-        en: 'A Phase 1 submission for More than a Hack 2027 was co-authored using an ensemble of temporal convolutional networks, a bidirectional GRU, and Viterbi decoding to segment ball possession from noisy match-tracking data.',
-        id: 'Makalah babak pertama More than a Hack 2027 disusun secara kolaboratif menggunakan ansambel jaringan konvolusi temporal, GRU dua arah, dan dekoder Viterbi untuk mensegmentasi penguasaan bola dari data pelacakan pertandingan yang berderau.',
+        en: 'A Phase 1 submission for More than a Hack 2027 was co-authored using an ensemble of temporal convolutional networks (75% PP-TCN) and a bidirectional GRU (25%), followed by rate-calibrated Viterbi decoding across 96 swept configurations.',
+        id: 'Makalah babak pertama More than a Hack 2027 disusun secara kolaboratif menggunakan ansambel jaringan konvolusi temporal (75% PP-TCN) dan GRU dua arah (25%), diikuti dekoder Viterbi terkalibrasi dari 96 konfigurasi uji.',
       },
       {
-        en: 'A spell F1 of 0.772 was achieved on the five-minute publicly labeled evaluation window; full-match ground-truth scores were not disclosed.',
-        id: 'Skor F1 segmen penguasaan bola sebesar 0,772 dicapai pada lima menit jendela evaluasi berlabel publik; skor pertandingan penuh tidak dipublikasikan.',
+        en: 'A spell F1 of 0.772 and macro F1 of 0.901 were achieved on the five-minute publicly labeled evaluation window (vs. 0.326 official baseline); full-match ground-truth scores were not disclosed.',
+        id: 'Skor spellF1 0,772 dan macroF1 0,901 dicapai pada lima menit jendela evaluasi berlabel publik (dibanding baseline resmi 0,326); skor pertandingan penuh tidak dipublikasikan.',
       },
     ],
     links: {},
@@ -118,14 +142,18 @@ export const projects: ProjectItem[] = [
     title: 'CodeSight: Tactile Coding for Visually Impaired Students',
     year: 2025,
     tags: ['Computer Vision', 'YOLOv8', 'OpenCV', 'Accessibility'],
+    summary: {
+      en: 'INT8-quantized YOLOv8 ONNX pipeline turning physical flowchart blocks into executable code with spoken feedback.',
+      id: 'Pipeline YOLOv8 INT8 ONNX yang menerjemahkan balok diagram alur fisik menjadi kode dengan umpan balik suara.',
+    },
     bullets: [
       {
-        en: 'A tactile learning tool was developed to translate physical flowchart blocks into executable code for students with visual impairments.',
-        id: 'Perangkat pembelajaran taktil dikembangkan untuk menerjemahkan balok diagram alur fisik menjadi kode yang dapat dieksekusi bagi siswa tunanetra.',
+        en: 'A tactile learning tool was developed to translate physical flowchart blocks (Start/End, Process, Decision, Input/Output) into executable code for students with visual impairments.',
+        id: 'Perangkat pembelajaran taktil dikembangkan untuk menerjemahkan balok diagram alur fisik (Start/End, Process, Decision, Input/Output) menjadi kode yang dapat dieksekusi bagi siswa tunanetra.',
       },
       {
-        en: 'A custom YOLOv8 model was trained for real-time block recognition under varying lighting conditions and orientations.',
-        id: 'Model YOLOv8 khusus dilatih untuk pengenalan balok secara real-time dalam berbagai kondisi pencahayaan dan orientasi.',
+        en: 'A custom YOLOv8 model was trained and exported with ONNX INT8 quantization (up to 3x CPU FPS speedup) for real-time recognition under varying lighting conditions and orientations.',
+        id: 'Model YOLOv8 khusus dilatih dan diekspor dengan kuantisasi ONNX INT8 (percepatan CPU hingga 3x FPS) untuk pengenalan real-time pada berbagai pencahayaan dan orientasi.',
       },
       {
         en: 'Spoken audio feedback was integrated so programs can be constructed and verified without a visual display.',
@@ -139,6 +167,10 @@ export const projects: ProjectItem[] = [
     title: 'Synthetic Data for Indonesian Ethnicities',
     year: 2025,
     tags: ['Stable Diffusion XL', 'LoRA', 'Data Augmentation', 'Computer Vision'],
+    summary: {
+      en: 'SDXL + LoRA fine-tuning workflow augmenting scarce Indonesian ethnic classes for XGBoost and ViT classifiers.',
+      id: 'Alur fine-tuning SDXL + LoRA untuk menambah data kelas etnis Indonesia berjumlah terbatas bagi XGBoost dan ViT.',
+    },
     bullets: [
       {
         en: 'Stable Diffusion XL was fine-tuned with LoRA to synthesize training images for underrepresented Indonesian ethnic groups.',
@@ -156,14 +188,18 @@ export const projects: ProjectItem[] = [
     title: 'HMM vs Naive Bayes for Audio Classification',
     year: 2025,
     tags: ['HMM', 'Naive Bayes', 'Audio Processing', 'MFCC'],
+    summary: {
+      en: 'Empirical comparison of sequential HMM against frequency-based Naive Bayes on MFCC vector-quantized urban audio.',
+      id: 'Perbandingan empiris HMM berbasis urutan melawan Naive Bayes berbasis frekuensi pada audio MFCC terkuantisasi.',
+    },
     bullets: [
       {
         en: 'A sequential Hidden Markov Model was compared against frequency-based Multinomial Naive Bayes using MFCC features and k-means vector quantization.',
         id: 'Hidden Markov Model berbasis urutan dibandingkan dengan Multinomial Naive Bayes berbasis frekuensi menggunakan fitur MFCC dan kuantisasi vektor k-means.',
       },
       {
-        en: 'Variations in codebook size, training set size, and audio duration were evaluated; on the full training set, up to 90% accuracy and 95% precision were achieved by Naive Bayes.',
-        id: 'Variasi ukuran codebook, jumlah data latih, dan durasi audio dievaluasi; pada data latih penuh, akurasi hingga 90% dan presisi 95% dicapai oleh Naive Bayes.',
+        en: 'Variations in codebook size (K = 32 to 512), training set size (20% to 100%), and audio duration were evaluated; on the full training set, up to 90% accuracy and 95% precision were achieved by Naive Bayes.',
+        id: 'Variasi ukuran codebook (K = 32 hingga 512), porsi data latih (20% hingga 100%), dan durasi audio dievaluasi; pada data latih penuh, akurasi hingga 90% dan presisi 95% dicapai oleh Naive Bayes.',
       },
       {
         en: 'Stronger performance on frequency-dominant tasks was shown by Naive Bayes, while 85% accuracy was achieved by the HMM with a 32-cluster codebook.',
@@ -177,6 +213,10 @@ export const projects: ProjectItem[] = [
     title: 'Cough Localization with Pose and Sound Direction',
     year: 2025,
     tags: ['Computer Vision', 'Audio Processing', 'Direction of Arrival'],
+    summary: {
+      en: 'Dual-stream fusion matching acoustic direction-of-arrival with visual pose detection in group settings.',
+      id: 'Fusi dua aliran yang mencocokkan arah datang suara dengan deteksi pose visual pada skenario kelompok.',
+    },
     bullets: [
       {
         en: 'Acoustic direction-of-arrival estimation and visual pose detection were combined to identify and localize the individual coughing within a group.',
@@ -190,6 +230,10 @@ export const projects: ProjectItem[] = [
     title: 'Oil Palm Mapping with RGB Drones',
     year: 2026,
     tags: ['Research Proposal', 'Computer Vision', 'Geospatial', 'Agriculture'],
+    summary: {
+      en: 'Proposed BPDP pipeline for OpenDroneMap tree inventory, Ganoderma crown screening, and priority inspection routing.',
+      id: 'Proposal riset BPDP untuk inventarisasi pokok OpenDroneMap, skrining tajuk Ganoderma, dan rute inspeksi prioritas.',
+    },
     bullets: [
       {
         en: 'A BPDP research proposal was co-authored to map oil palm trees and vacant planting sites from RGB drone imagery, screen for visible Ganoderma symptoms, and plan inspection and harvest routes.',
@@ -207,6 +251,10 @@ export const projects: ProjectItem[] = [
     title: 'RAGAM: Nitik Batik Sketch Review',
     year: 2026,
     tags: ['Research Proposal', 'Computer Vision', 'Image Retrieval'],
+    summary: {
+      en: 'Proposed BUDAYA GO! 2026 workflow pairing nitik motif retrieval with visual difference review alongside artisans.',
+      id: 'Usulan alur kerja BUDAYA GO! 2026 yang memadukan pencarian referensi motif nitik dan penandaan perbedaan bagi perajin.',
+    },
     bullets: [
       {
         en: 'Digital product design for a BUDAYA GO! 2026 proposal was led to specify a web application where sketches are compared against documented Yogyakarta nitik batik motifs, discrepancies are highlighted, and structured feedback from experienced artisans is recorded.',

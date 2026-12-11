@@ -6,6 +6,7 @@ import { ArrowUpRight, Trophy } from 'lucide-react'
 import SectionHeader from '../components/ui/SectionHeader'
 import CursorEditedText from '../components/ui/CursorEditedText'
 import SpotlightCard from '../components/ui/SpotlightCard'
+import ProjectVisual from '../components/ui/ProjectVisual'
 import Reveal from '../components/ui/Reveal'
 import { projects } from '../data/projects'
 
@@ -73,7 +74,6 @@ export default function Projects({ editText }: { editText: boolean }) {
             <AnimatePresence mode="popLayout" initial={false}>
               {filtered.map((project, i) => {
                 const isOpen = open === project.id
-                const [summary, ...more] = project.bullets
                 const panelId = `project-${project.id}`
                 return (
                   <motion.li
@@ -99,8 +99,11 @@ export default function Projects({ editText }: { editText: boolean }) {
                         )}
                       </div>
 
-                      <h3 id={`${panelId}-title`} className="t-h3 row__title mt-3 text-ink">{project.title}</h3>
-                      <p className="t-sm mt-3 text-ink-2">{summary[lang]}</p>
+                      <h3 id={`${panelId}-title`} className="t-h3 row__title mt-2.5 text-ink">{project.title}</h3>
+
+                      <ProjectVisual projectId={project.id} lang={lang} />
+
+                      <p className="t-sm mt-3 text-ink-2">{project.summary[lang]}</p>
 
                       <AnimatePresence initial={false}>
                         {isOpen && (
@@ -112,10 +115,10 @@ export default function Projects({ editText }: { editText: boolean }) {
                             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
-                            <ul className="mt-4 space-y-3">
-                              {more.map((bullet, bi) => (
+                            <ul className="mt-4 space-y-3 border-t border-line pt-4">
+                              {project.bullets.map((bullet, bi) => (
                                 <li key={bi} className="flex gap-3">
-                                  <span className="t-label shrink-0 pt-1 text-accent">{String(bi + 2).padStart(2, '0')}</span>
+                                  <span className="t-label shrink-0 pt-1 text-accent">{String(bi + 1).padStart(2, '0')}</span>
                                   <p className="t-sm min-w-0 text-ink-2">{bullet[lang]}</p>
                                 </li>
                               ))}
@@ -130,7 +133,7 @@ export default function Projects({ editText }: { editText: boolean }) {
                       </AnimatePresence>
 
                       <div className="project-card__foot">
-                        {more.length > 0 || project.tags.length > 1 ? (
+                        {project.bullets.length > 0 ? (
                           <button
                             type="button"
                             className="link-btn t-label"
