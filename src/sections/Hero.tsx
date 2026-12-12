@@ -136,22 +136,6 @@ export default function Hero({ editText }: { editText: boolean }) {
                   <CursorEditedText active={editText} draft={t('hero.spotlight.title_draft')} text={t('hero.spotlight.title')} />
                 </h2>
                 <p className="t-sm mt-3 max-w-[52ch] text-ink-2">{t('hero.spotlight.method')}</p>
-                <dl className="spotlight__facts">
-                  <div>
-                    <dt>OpenMM clash-free</dt>
-                    <dd className="tabular-nums">98.5%</dd>
-                  </div>
-                  <div>
-                    <dt>
-                      15-target ρ<sub>vol</sub>
-                    </dt>
-                    <dd className="tabular-nums">+0.380 → −0.065</dd>
-                  </div>
-                  <div>
-                    <dt>ChEMBL speedup</dt>
-                    <dd className="tabular-nums">911×–1,379×</dd>
-                  </div>
-                </dl>
                 <a
                   className="spotlight__link t-label"
                   href="#project-cd-ter-title"

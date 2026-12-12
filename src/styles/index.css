@@ -449,28 +449,6 @@ button {
   }
 }
 
-.spotlight__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 24px;
-  margin: 18px 0 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-line);
-}
-
-.spotlight__facts dt {
-  font-size: 0.72rem;
-  color: var(--color-ink-3);
-}
-
-.spotlight__facts dd {
-  margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
 /* ---------- CD-TER Minimal Manim Real-Data Plot ---------- */
 
 .cdter-plot {
@@ -482,16 +460,9 @@ button {
 
 .cdter-plot__head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-  padding-bottom: 4px;
-}
-
-.cdter-plot__context {
-  font-size: 0.75rem;
-  color: var(--color-ink-3);
+  justify-content: flex-end;
+  padding-bottom: 2px;
 }
 
 .cdter-plot__math {

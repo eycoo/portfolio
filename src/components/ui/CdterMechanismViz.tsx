@@ -203,7 +203,6 @@ export default function CdterMechanismViz() {
       aria-label="Sequential Manim-style visualization of CD-TER debiasing and Boltzmann reweighting across 40 real BioEmu conformers of Calmodulin-1 (P0DP23)"
     >
       <div className="cdter-plot__head">
-        <span className="cdter-plot__context">Calmodulin-1 (P0DP23) · 40 BioEmu conformers</span>
         <span className="cdter-plot__math" aria-live="polite">
           {phaseIdx === 0 && <>−E(x, L)</>}
           {phaseIdx === 1 && (
