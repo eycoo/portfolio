@@ -136,7 +136,6 @@ export default function Hero({ editText }: { editText: boolean }) {
                   <CursorEditedText active={editText} draft={t('hero.spotlight.title_draft')} text={t('hero.spotlight.title')} />
                 </h2>
                 <p className="t-sm mt-3 max-w-[52ch] text-ink-2">{t('hero.spotlight.method')}</p>
-                <p className="t-label mt-3 text-ink-3">{t('hero.spotlight.test')}</p>
                 <a
                   className="spotlight__link t-label"
                   href="#project-cd-ter-title"
