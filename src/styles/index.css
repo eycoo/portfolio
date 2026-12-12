@@ -449,19 +449,19 @@ button {
   }
 }
 
-/* ---------- CD-TER Interactive Mechanism Visual ---------- */
+/* ---------- CD-TER Manim Sequential Mechanism Visual ---------- */
 
 .cdter-mech {
   border: 1px solid var(--color-line);
   border-radius: 12px;
   padding: 12px 14px 14px;
-  background: #12141a;
+  background: #0e1117;
 }
 
 .cdter-mech__bar {
   display: flex;
   align-items: stretch;
-  gap: 8px;
+  gap: 6px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--color-line);
 }
@@ -495,7 +495,6 @@ button {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  overflow: hidden;
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
@@ -509,25 +508,6 @@ button {
   background: var(--color-surface);
   color: var(--color-ink);
   font-weight: 600;
-}
-
-.cdter-mech__tab-bar {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--color-accent);
-  transform-origin: left center;
-  transform: scaleX(1);
-}
-
-.cdter-mech[data-playing="true"] .cdter-mech__tab-bar {
-  animation: cdter-progress var(--step-ms, 3400ms) linear forwards;
-}
-
-@keyframes cdter-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 .cdter-mech__play {
@@ -545,7 +525,7 @@ button {
 }
 
 .cdter-mech__play:hover {
-  border-color: var(--color-accent);
+  border-color: #58c4dd;
   color: var(--color-ink);
 }
 
@@ -567,13 +547,20 @@ button {
   color: var(--color-ink);
 }
 
-.cdter-mech__formula {
-  font-family: "STIX Two Text", "Times New Roman", Georgia, serif;
+.cdter-mech__mathtex {
+  font-family: "STIX Two Text", "Latin Modern Math", "Times New Roman", Georgia, serif;
   font-style: italic;
-  font-size: 0.8125rem;
-  color: #8bbcff;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
+
+.mtex-white { color: #eceff4; }
+.mtex-muted { color: #a7b4c6; }
+.mtex-blue { color: #58c4dd; }
+.mtex-gold { color: #f0ac5f; }
+.mtex-green { color: #83c167; }
+.mtex-red { color: #ff7b72; }
 
 .cdter-mech__detail {
   margin: 3px 0 0;
@@ -588,199 +575,41 @@ button {
   width: 100%;
   height: auto;
   margin-top: 4px;
+  border: 1px solid #1d2330;
+  border-radius: 8px;
+  background: #0b0e14;
   font-family: var(--font-body);
 }
 
-.cdter-mech__col-label {
-  fill: #b8c0ce;
-  font-size: 10px;
-  font-weight: 600;
-  transition: fill 320ms ease;
+.cdter-mech__scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
 }
 
-.cdter-mech__col-label--holo {
-  fill: #4ae098;
+.cdter-mech__range {
+  flex: 1 1 auto;
+  height: 24px;
+  margin: 0;
+  accent-color: #58c4dd;
+  cursor: pointer;
+  background: transparent;
 }
 
-.cdter-mech__col-label--warn {
-  fill: #f6b846;
+.cdter-mech__clock {
+  flex: none;
+  font-size: 0.7rem;
+  color: #a7b4c6;
+  min-width: 7.2ch;
+  text-align: right;
 }
-
-.cdter-mech__axis-label {
-  fill: #b8c0ce;
-  font-size: 9.5px;
-  font-weight: 500;
-}
-
-.cdter-mech__pocket {
-  transition: opacity 420ms ease;
-}
-
-.cdter-mech__contour-c2,
-.cdter-mech__contour-c3 {
-  stroke: #4f5a6e;
-  transition: stroke 380ms ease;
-}
-
-.cdter-mech__holo-ring {
-  fill: rgb(74 224 152 / 0.06);
-  stroke: #4ae098;
-  stroke-width: 1.2;
-  stroke-dasharray: 4 3;
-  opacity: 0;
-  transition: opacity 420ms ease;
-}
-
-.cdter-mech__clash,
-.cdter-mech__hbonds,
-.cdter-mech__vol-arc,
-.cdter-mech__cut,
-.cdter-mech__tag {
-  opacity: 0;
-  transition: opacity 380ms ease;
-}
-
-.cdter-mech__lig,
-.cdter-mech__dec {
-  opacity: 0;
-  transform: translateY(-16px);
-  transition: transform 560ms var(--ease), opacity 380ms ease;
-}
-
-.cdter-mech__lig-c2-poly {
-  stroke: #68aeff;
-  transition: stroke 380ms ease;
-}
-
-.cdter-mech__bar-fill {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  fill: #5a6578;
-  transform: scaleY(0.34);
-  transition: transform 560ms var(--ease), fill 380ms ease;
-}
-
-.cdter-mech__tag {
-  font-size: 9.2px;
-  font-weight: 700;
-}
-
-.cdter-mech__tag--bias { fill: #f6b846; }
-.cdter-mech__tag--specific { fill: #4ae098; }
-.cdter-mech__tag--selected { fill: #4ae098; }
-
-/* Stage 0: OpenMM Relaxation (clashes clear cleanly, uniform 1/N prior) */
-.cdter-mech[data-step="0"] .cdter-mech__clash {
-  opacity: 1;
-  animation: cdter-clash-clear 2.7s ease forwards;
-}
-
-@keyframes cdter-clash-clear {
-  0%, 28% { opacity: 1; }
-  72%, 100% { opacity: 0.14; }
-}
-
-.cdter-mech[data-step="0"] .cdter-mech__bar-fill--c1,
-.cdter-mech[data-step="0"] .cdter-mech__bar-fill--c2,
-.cdter-mech[data-step="0"] .cdter-mech__bar-fill--c3 {
-  transform: scaleY(0.34);
-  fill: #5a6578;
-}
-
-/* Stage 1: Raw Vina Volume Bias (dilated x3 falsely wins #1) */
-.cdter-mech[data-step="1"] .cdter-mech__contour-c2 { stroke: #68aeff; }
-.cdter-mech[data-step="1"] .cdter-mech__contour-c3 { stroke: #f6b846; }
-.cdter-mech[data-step="1"] .cdter-mech__vol-arc { opacity: 1; }
-
-.cdter-mech[data-step="1"] .cdter-mech__lig--c1 {
-  opacity: 0.74;
-  transform: translateY(-6px);
-}
-.cdter-mech[data-step="1"] .cdter-mech__lig--c2 {
-  opacity: 1;
-  transform: translateY(32.5px);
-}
-.cdter-mech[data-step="1"] .cdter-mech__lig--c3 {
-  opacity: 0.96;
-  transform: translate(14px, 34px);
-}
-
-.cdter-mech[data-step="1"] .cdter-mech__bar-fill--c1 { transform: scaleY(0.16); fill: #4b5568; }
-.cdter-mech[data-step="1"] .cdter-mech__bar-fill--c2 { transform: scaleY(0.66); fill: #68aeff; }
-.cdter-mech[data-step="1"] .cdter-mech__bar-fill--c3 { transform: scaleY(0.95); fill: #f6b846; }
-.cdter-mech[data-step="1"] .cdter-mech__tag--bias { opacity: 1; }
-
-/* Stage 2: Contrastive Decoy Subtraction (decoys fit dilated x3, reject holo x2) */
-.cdter-mech[data-step="2"] .cdter-mech__contour-c2 { stroke: #4ae098; }
-.cdter-mech[data-step="2"] .cdter-mech__contour-c3 { stroke: #6b768a; }
-.cdter-mech[data-step="2"] .cdter-mech__hbonds { opacity: 0.85; }
-.cdter-mech[data-step="2"] .cdter-mech__lig-c2-poly { stroke: #4ae098; }
-
-.cdter-mech[data-step="2"] .cdter-mech__lig--c1 {
-  opacity: 0.56;
-  transform: translate(-11px, -6px);
-}
-.cdter-mech[data-step="2"] .cdter-mech__lig--c2 {
-  opacity: 1;
-  transform: translateY(32.5px);
-}
-.cdter-mech[data-step="2"] .cdter-mech__lig--c3 {
-  opacity: 0.84;
-  transform: translate(-4px, 34px);
-}
-
-.cdter-mech[data-step="2"] .cdter-mech__dec--c1 {
-  opacity: 0.65;
-  transform: translateY(-6px);
-}
-.cdter-mech[data-step="2"] .cdter-mech__dec--c2 {
-  opacity: 0.96;
-  transform: translateY(2px);
-}
-.cdter-mech[data-step="2"] .cdter-mech__dec--c3 {
-  opacity: 0.98;
-  transform: translateY(34px);
-}
-
-.cdter-mech[data-step="2"] .cdter-mech__cut { opacity: 1; }
-.cdter-mech[data-step="2"] .cdter-mech__bar-fill--c1 { transform: scaleY(0.14); fill: #4b5568; }
-.cdter-mech[data-step="2"] .cdter-mech__bar-fill--c2 { transform: scaleY(0.86); fill: #4ae098; }
-.cdter-mech[data-step="2"] .cdter-mech__bar-fill--c3 { transform: scaleY(0.28); fill: #5a6578; }
-.cdter-mech[data-step="2"] .cdter-mech__tag--specific { opacity: 1; }
-
-/* Stage 3: Boltzmann + KDE Reweighting (mass concentrates on holo x2) */
-.cdter-mech[data-step="3"] .cdter-mech__pocket--c1,
-.cdter-mech[data-step="3"] .cdter-mech__pocket--c3 {
-  opacity: 0.5;
-}
-.cdter-mech[data-step="3"] .cdter-mech__holo-ring { opacity: 1; }
-.cdter-mech[data-step="3"] .cdter-mech__contour-c2 { stroke: #4ae098; }
-.cdter-mech[data-step="3"] .cdter-mech__hbonds { opacity: 1; }
-.cdter-mech[data-step="3"] .cdter-mech__lig-c2-poly { stroke: #4ae098; }
-
-.cdter-mech[data-step="3"] .cdter-mech__lig--c1 {
-  opacity: 0.22;
-  transform: translateY(-6px);
-}
-.cdter-mech[data-step="3"] .cdter-mech__lig--c2 {
-  opacity: 1;
-  transform: translateY(32.5px);
-}
-.cdter-mech[data-step="3"] .cdter-mech__lig--c3 {
-  opacity: 0.22;
-  transform: translate(14px, 34px);
-}
-
-.cdter-mech[data-step="3"] .cdter-mech__bar-fill--c1 { transform: scaleY(0.08); fill: #3f4859; }
-.cdter-mech[data-step="3"] .cdter-mech__bar-fill--c2 { transform: scaleY(0.92); fill: #4ae098; }
-.cdter-mech[data-step="3"] .cdter-mech__bar-fill--c3 { transform: scaleY(0.14); fill: #3f4859; }
-.cdter-mech[data-step="3"] .cdter-mech__tag--selected { opacity: 1; }
 
 .cdter-mech__metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: 8px 12px;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   padding-top: 10px;
   border-top: 1px solid var(--color-line);
 }
@@ -792,7 +621,7 @@ button {
 }
 
 .cdter-mech__metric--on {
-  border-top-color: var(--color-accent);
+  border-top-color: #58c4dd;
 }
 
 .cdter-mech__metric dt {
@@ -811,28 +640,7 @@ button {
 }
 
 .cdter-mech__metric--on dd {
-  color: #8bbcff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cdter-mech__tab-bar,
-  .cdter-mech__clash {
-    animation: none !important;
-  }
-
-  .cdter-mech__lig,
-  .cdter-mech__dec,
-  .cdter-mech__bar-fill,
-  .cdter-mech__pocket,
-  .cdter-mech__contour-c2,
-  .cdter-mech__contour-c3,
-  .cdter-mech__holo-ring,
-  .cdter-mech__hbonds,
-  .cdter-mech__vol-arc,
-  .cdter-mech__cut,
-  .cdter-mech__tag {
-    transition: none !important;
-  }
+  color: #58c4dd;
 }
 
 #skills {
