@@ -443,204 +443,134 @@ button {
 
 @media (min-width: 56rem) {
   .spotlight__body {
-    grid-template-columns: minmax(0, 0.84fr) minmax(24rem, 1.16fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.1fr);
     align-items: center;
-    gap: 28px;
+    gap: 32px;
   }
 }
 
-/* ---------- CD-TER Manim Sequential Mechanism Visual ---------- */
-
-.cdter-mech {
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  padding: 12px 14px 14px;
-  background: #0e1117;
-}
-
-.cdter-mech__bar {
+.spotlight__facts {
   display: flex;
-  align-items: stretch;
-  gap: 6px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--color-line);
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 18px 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
 }
 
-.cdter-mech__steps {
-  display: grid;
-  flex: 1 1 auto;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  min-width: 0;
-}
-
-@media (min-width: 30rem) {
-  .cdter-mech__steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.cdter-mech__tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 6px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
+.spotlight__facts dt {
+  font-size: 0.72rem;
   color: var(--color-ink-3);
-  font-size: 0.75rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
-.cdter-mech__tab:hover {
-  color: var(--color-ink);
-  background: var(--color-surface);
-}
-
-.cdter-mech__tab--on {
-  border-color: var(--color-line-2);
-  background: var(--color-surface);
-  color: var(--color-ink);
+.spotlight__facts dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 600;
-}
-
-.cdter-mech__play {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--color-line);
-  border-radius: 8px;
-  background: var(--color-surface);
-  color: var(--color-ink-2);
-  cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease;
-}
-
-.cdter-mech__play:hover {
-  border-color: #58c4dd;
   color: var(--color-ink);
 }
 
-.cdter-mech__head {
-  padding: 10px 2px 6px;
+/* ---------- CD-TER Minimal Manim Real-Data Plot ---------- */
+
+.cdter-plot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.cdter-mech__title-row {
+.cdter-plot__head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 12px;
+  padding-bottom: 4px;
 }
 
-.cdter-mech__stage-title {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.cdter-mech__mathtex {
-  font-family: "STIX Two Text", "Latin Modern Math", "Times New Roman", Georgia, serif;
-  font-style: italic;
-  font-size: 0.875rem;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.mtex-white { color: #eceff4; }
-.mtex-muted { color: #a7b4c6; }
-.mtex-blue { color: #58c4dd; }
-.mtex-gold { color: #f0ac5f; }
-.mtex-green { color: #83c167; }
-.mtex-red { color: #ff7b72; }
-
-.cdter-mech__detail {
-  margin: 3px 0 0;
+.cdter-plot__context {
   font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--color-ink-2);
-  text-align: left;
-}
-
-.cdter-mech__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 4px;
-  border: 1px solid #1d2330;
-  border-radius: 8px;
-  background: #0b0e14;
-  font-family: var(--font-body);
-}
-
-.cdter-mech__scrub {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.cdter-mech__range {
-  flex: 1 1 auto;
-  height: 24px;
-  margin: 0;
-  accent-color: #58c4dd;
-  cursor: pointer;
-  background: transparent;
-}
-
-.cdter-mech__clock {
-  flex: none;
-  font-size: 0.7rem;
-  color: #a7b4c6;
-  min-width: 7.2ch;
-  text-align: right;
-}
-
-.cdter-mech__metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: 8px 12px;
-  margin: 8px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-line);
-}
-
-.cdter-mech__metric {
-  padding-top: 4px;
-  border-top: 2px solid transparent;
-  transition: border-color 260ms ease;
-}
-
-.cdter-mech__metric--on {
-  border-top-color: #58c4dd;
-}
-
-.cdter-mech__metric dt {
-  font-size: 0.6875rem;
   color: var(--color-ink-3);
 }
 
-.cdter-mech__metric dd {
-  margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.cdter-plot__math {
+  font-family: "STIX Two Text", "Latin Modern Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 0.9rem;
   color: var(--color-ink);
   white-space: nowrap;
 }
 
-.cdter-mech__metric--on dd {
-  color: #58c4dd;
+.cdter-plot__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+}
+
+.cdter-plot__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--color-line);
+}
+
+.cdter-plot__phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  min-width: 0;
+}
+
+.cdter-plot__phase {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-3);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.cdter-plot__phase:hover {
+  color: var(--color-ink);
+}
+
+.cdter-plot__phase--on {
+  color: var(--color-ink);
+}
+
+.cdter-plot__phase--on::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.cdter-plot__toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-3);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.cdter-plot__toggle:hover {
+  color: var(--color-ink);
 }
 
 #skills {
