@@ -8,7 +8,7 @@ import Magnetic from '../components/ui/Magnetic'
 import CountUp from '../components/ui/CountUp'
 import TypeCycle from '../components/ui/TypeCycle'
 import SpotlightCard from '../components/ui/SpotlightCard'
-import { HeroSpotlightChart } from '../components/ui/ProjectVisual'
+import CdterMechanismViz from '../components/ui/CdterMechanismViz'
 import { projects } from '../data/projects'
 import { awards } from '../data/awards'
 import { experiences } from '../data/experience'
@@ -135,7 +135,8 @@ export default function Hero({ editText }: { editText: boolean }) {
                 <h2 id="spotlight-title" className="t-h2 text-ink">
                   <CursorEditedText active={editText} draft={t('hero.spotlight.title_draft')} text={t('hero.spotlight.title')} />
                 </h2>
-                <p className="t-sm mt-3 max-w-[55ch] text-ink-2">{t('hero.spotlight.method')}</p>
+                <p className="t-sm mt-3 max-w-[52ch] text-ink-2">{t('hero.spotlight.method')}</p>
+                <p className="t-label mt-3 text-ink-3">{t('hero.spotlight.test')}</p>
                 <a
                   className="spotlight__link t-label"
                   href="#project-cd-ter-title"
@@ -144,18 +145,7 @@ export default function Hero({ editText }: { editText: boolean }) {
                 </a>
               </div>
               <div className="spotlight__results">
-                <dl className="spotlight__metrics">
-                  <div>
-                    <dt className="t-label text-ink-3">OpenMM Clash-Free</dt>
-                    <dd><CountUp value={98.5} format={(n) => `${n.toFixed(1)}%`} /></dd>
-                  </div>
-                  <div>
-                    <dt className="t-label text-ink-3">ChEMBL CPU Speedup</dt>
-                    <dd>911×–1,379×</dd>
-                  </div>
-                </dl>
-                <p className="t-label mt-3 text-ink-3">{t('hero.spotlight.test')}</p>
-                <HeroSpotlightChart lang="en" />
+                <CdterMechanismViz />
               </div>
             </div>
           </SpotlightCard>
