@@ -1276,7 +1276,7 @@ button {
 }
 
 .about-kicker {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1285,17 +1285,17 @@ button {
 }
 
 .about-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--color-line);
 }
 
 .about-list__row {
   display: grid;
   grid-template-columns: 1fr;
   gap: 6px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--color-line);
 }
 
 @media (min-width: 42rem) {
