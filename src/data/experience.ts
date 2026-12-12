@@ -69,9 +69,8 @@ export const experiences: ExperienceItem[] = [
     id: 'schematics',
     company: 'Schematics ITS',
     role: { en: 'Expert Staff, Data Science Subdivision', id: 'Staf Ahli, Subdivisi Data Science' },
-    period: { en: 'Feb 2026 – Present', id: 'Feb 2026 – Sekarang' },
+    period: { en: 'Feb – Nov 2026', id: 'Feb – Nov 2026' },
     location: 'Surabaya, Indonesia',
-    current: true,
     bullets: [
       {
         en: 'Technical standards for the newly formed data science competition division were established in collaboration with the organizing committee.',

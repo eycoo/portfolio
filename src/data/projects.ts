@@ -3,27 +3,6 @@ import type { ProjectItem } from '../types'
 // Ordered by strength of evidence: shipped results and awards first, proposals last.
 export const projects: ProjectItem[] = [
   {
-    id: 'chest-xray',
-    title: 'Chest X-Ray Classification with Stable Diffusion Features',
-    year: 2026,
-    tags: ['Computer Vision', 'Stable Diffusion', 'PyTorch', 'Medical AI'],
-    summary: {
-      en: 'Six-class thoracic X-ray classifier using frozen Stable Diffusion U-Net features and Dual Feature Aggregation.',
-      id: 'Klasifikasi enam kelas rontgen dada berbasis fitur U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.',
-    },
-    bullets: [
-      {
-        en: 'Chest X-rays were classified into six categories using a frozen Stable Diffusion U-Net and Dual Feature Aggregation.',
-        id: 'Citra rontgen dada diklasifikasikan ke dalam enam kategori menggunakan U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.',
-      },
-      {
-        en: 'DINOv2, MaxViT, and ConvNeXt V2 baselines were outperformed across all four evaluation protocols. A macro F1 of 45.17% and one-vs-rest AUC of 77.47% were achieved on balanced data with feature augmentation, and 38.55% macro F1 on imbalanced data without augmentation.',
-        id: 'Model pembanding DINOv2, MaxViT, dan ConvNeXt V2 diungguli pada keempat skenario evaluasi. Pada data seimbang dengan augmentasi fitur, dicapai macro F1 45,17% dan AUC one-vs-rest 77,47%, sedangkan pada data tidak seimbang tanpa augmentasi dicapai macro F1 38,55%.',
-      },
-    ],
-    links: { github: 'https://github.com/eycoo/ChestX-Ray' },
-  },
-  {
     id: 'cd-ter',
     title: 'CD-TER: Cryptic-Pocket Conformer Selection on BioEmu',
     year: 2026,
@@ -47,6 +26,27 @@ export const projects: ProjectItem[] = [
       },
     ],
     links: {},
+  },
+  {
+    id: 'chest-xray',
+    title: 'Chest X-Ray Classification with Stable Diffusion Features',
+    year: 2026,
+    tags: ['Computer Vision', 'Stable Diffusion', 'PyTorch', 'Medical AI'],
+    summary: {
+      en: 'Six-class thoracic X-ray classifier using frozen Stable Diffusion U-Net features and Dual Feature Aggregation.',
+      id: 'Klasifikasi enam kelas rontgen dada berbasis fitur U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.',
+    },
+    bullets: [
+      {
+        en: 'Chest X-rays were classified into six categories using a frozen Stable Diffusion U-Net and Dual Feature Aggregation.',
+        id: 'Citra rontgen dada diklasifikasikan ke dalam enam kategori menggunakan U-Net Stable Diffusion berbobot tetap dan Dual Feature Aggregation.',
+      },
+      {
+        en: 'DINOv2, MaxViT, and ConvNeXt V2 baselines were outperformed across all four evaluation protocols. A macro F1 of 45.17% and one-vs-rest AUC of 77.47% were achieved on balanced data with feature augmentation, and 38.55% macro F1 on imbalanced data without augmentation.',
+        id: 'Model pembanding DINOv2, MaxViT, dan ConvNeXt V2 diungguli pada keempat skenario evaluasi. Pada data seimbang dengan augmentasi fitur, dicapai macro F1 45,17% dan AUC one-vs-rest 77,47%, sedangkan pada data tidak seimbang tanpa augmentasi dicapai macro F1 38,55%.',
+      },
+    ],
+    links: { github: 'https://github.com/eycoo/ChestX-Ray' },
   },
   {
     id: 'tb-cough',

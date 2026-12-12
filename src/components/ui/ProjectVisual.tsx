@@ -176,33 +176,57 @@ function HorizontalBarChart({
 }
 
 export function HeroSpotlightChart({ lang }: { lang: Lang }) {
-  const s2 = CXR_SCENARIOS[1]
+  const rows = [
+    { label: 'AutoDock Vina (15 targets)', raw: 0.380, debiased: -0.065 },
+    { label: 'Vinardo (15 targets)', raw: 0.286, debiased: -0.095 },
+    { label: 'Prospective (4 targets)', raw: 0.322, debiased: -0.010 },
+  ]
+  const scaleMin = -0.18
+  const scaleMax = 0.44
+  const toX = (v: number) => ((v - scaleMin) / (scaleMax - scaleMin)) * 100
+  const zeroX = toX(0)
+
   return (
     <div
       className="spotlight-chart"
       role="figure"
-      aria-label={lang === 'id' ? 'Perbandingan Macro F1 pada Skenario 2' : 'Macro F1 comparison on Scenario 2'}
+      aria-label={lang === 'id' ? 'Penghapusan bias volume kantong oleh CD-TER' : 'Pocket-volume bias elimination by CD-TER across docking baselines'}
     >
-      <p className="viz-title">
-        {lang === 'id' ? 'Macro F1 lintas model (S2: seimbang + FSA)' : 'Macro F1 across 4 models (S2: balanced + FSA)'}
-      </p>
-      <div className="viz-bars viz-bars--compact">
-        {s2.rows.map((row) => (
-          <div key={row.label} className="viz-bar">
-            <div className="viz-bar__head">
-              <span className={row.highlight ? 'viz-bar__name viz-bar__name--strong' : 'viz-bar__name'}>
-                {row.label}
-              </span>
-              <span className="viz-bar__val tabular-nums">{row.display}</span>
+      <div className="viz-head-row">
+        <p className="viz-title">Pocket-volume bias ρ_vol (closer to 0 is better)</p>
+        <div className="viz-legend" aria-hidden="true">
+          <span><i className="viz-swatch viz-swatch--muted" />Raw</span>
+          <span><i className="viz-swatch viz-swatch--green" />CD-TER</span>
+        </div>
+      </div>
+      <div className="viz-diverge">
+        <div className="viz-diverge__zero" style={{ left: `${zeroX}%` }} aria-hidden="true">
+          <span>0</span>
+        </div>
+        {rows.map((r) => {
+          const rawLeft = Math.min(zeroX, toX(r.raw))
+          const rawW = Math.abs(toX(r.raw) - zeroX)
+          const debLeft = Math.min(zeroX, toX(r.debiased))
+          const debW = Math.max(2, Math.abs(toX(r.debiased) - zeroX))
+          return (
+            <div key={r.label} className="viz-diverge__row">
+              <div className="viz-bar__head">
+                <span className="viz-bar__name">{r.label}</span>
+                <span className="viz-bar__val tabular-nums">
+                  +{r.raw.toFixed(3)} → <strong className="viz-val--green">{r.debiased.toFixed(3)}</strong>
+                </span>
+              </div>
+              <div className="viz-diverge__tracks">
+                <div className="viz-diverge__track">
+                  <div className="viz-diverge__bar viz-diverge__bar--muted" style={{ left: `${rawLeft}%`, width: `${rawW}%` }} />
+                </div>
+                <div className="viz-diverge__track">
+                  <div className="viz-diverge__bar viz-diverge__bar--green" style={{ left: `${debLeft}%`, width: `${debW}%` }} />
+                </div>
+              </div>
             </div>
-            <div className="viz-bar__track">
-              <div
-                className={`viz-bar__fill ${row.highlight ? 'viz-bar__fill--accent' : ''}`}
-                style={{ width: `${(row.value / 50) * 100}%` }}
-              />
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )

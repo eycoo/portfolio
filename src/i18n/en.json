@@ -20,11 +20,11 @@
     "cta_cv": "Download CV (PDF)",
     "spotlight": {
       "label": "Featured Research",
-      "title": "Chest X-Ray Classification with Diffusion Features",
-      "title_draft": "Chest X-Ray Research",
-      "method": "Visual representations were extracted from a frozen Stable Diffusion U-Net and combined via Dual Feature Aggregation for six-class chest X-ray classification. DINOv2, MaxViT, and ConvNeXt V2 baselines were outperformed across all four evaluation protocols.",
-      "code": "View Source on GitHub",
-      "test": "Best configuration: balanced dataset with feature augmentation."
+      "title": "CD-TER: Cryptic-Pocket Conformer Selection on BioEmu",
+      "title_draft": "CD-TER on BioEmu",
+      "method": "Contrastive decoy-debiased Boltzmann reweighting (CD-TER and adaptive AG-CDTER) diagnoses five cryptic-pocket docking bottlenecks on frozen BioEmu v1.1 across 15 metal-free targets, 2 post-2023 OOD targets, and 4 prospective targets.",
+      "code": "Inspect Full Pipeline & Analysis",
+      "test": "CD-TER(α=0.50)+KDE: ΔRMSD -0.256 Å (p = 4.27e-4) · AUROC 0.695 across 15 targets."
     },
     "available": "Available for AI engineering, software, and research internships",
     "builds": "Focused on",

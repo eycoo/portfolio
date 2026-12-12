@@ -17,14 +17,8 @@ import { CV_URL } from '../data/links'
 const NAME = 'Ahmad Naufal Farras'
 
 export default function Hero({ editText }: { editText: boolean }) {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language as 'en' | 'id'
+  const { t } = useTranslation()
   const spotlight = useRef<HTMLDivElement>(null)
-  const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
-    style: 'percent',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
   const focus = t('hero.focus', { returnObjects: true }) as string[]
 
   useEffect(() => {
@@ -134,7 +128,7 @@ export default function Hero({ editText }: { editText: boolean }) {
                 <span className="live-dot" aria-hidden="true" />
                 {t('hero.spotlight.label')}
               </span>
-              <span>2026 / Computer Vision</span>
+              <span>2026 / Drug Discovery · BioEmu v1.1</span>
             </div>
             <div className="spotlight__body">
               <div>
@@ -144,26 +138,24 @@ export default function Hero({ editText }: { editText: boolean }) {
                 <p className="t-sm mt-3 max-w-[55ch] text-ink-2">{t('hero.spotlight.method')}</p>
                 <a
                   className="spotlight__link t-label"
-                  href="https://github.com/eycoo/ChestX-Ray"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="#project-cd-ter-title"
                 >
-                  {t('hero.spotlight.code')} <span aria-hidden="true">↗</span>
+                  {t('hero.spotlight.code')} <span aria-hidden="true">↓</span>
                 </a>
               </div>
               <div className="spotlight__results">
                 <dl className="spotlight__metrics">
                   <div>
-                    <dt className="t-label text-ink-3">Macro F1</dt>
-                    <dd><CountUp value={0.4517} format={(n) => percent.format(n)} /></dd>
+                    <dt className="t-label text-ink-3">OpenMM Clash-Free</dt>
+                    <dd><CountUp value={98.5} format={(n) => `${n.toFixed(1)}%`} /></dd>
                   </div>
                   <div>
-                    <dt className="t-label text-ink-3">AUC (OvR)</dt>
-                    <dd><CountUp value={0.7747} format={(n) => percent.format(n)} /></dd>
+                    <dt className="t-label text-ink-3">ChEMBL CPU Speedup</dt>
+                    <dd>911×–1,379×</dd>
                   </div>
                 </dl>
                 <p className="t-label mt-3 text-ink-3">{t('hero.spotlight.test')}</p>
-                <HeroSpotlightChart lang={lang} />
+                <HeroSpotlightChart lang="en" />
               </div>
             </div>
           </SpotlightCard>

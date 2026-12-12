@@ -8,7 +8,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ active, links }: NavbarProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
 
   const menuButton = useRef<HTMLButtonElement>(null)
@@ -34,14 +34,10 @@ export default function Navbar({ active, links }: NavbarProps) {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [open])
 
-  function toggleLang() {
-    i18n.changeLanguage(i18n.language === 'en' ? 'id' : 'en')
-  }
-
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <a href="#main-content" className="skip-link">
-        {i18n.language === 'id' ? 'Lewati ke konten' : 'Skip to content'}
+        Skip to content
       </a>
       <nav className="nav-bar hair-b">
         <div className="shell flex h-16 items-center justify-between gap-6">
@@ -70,28 +66,17 @@ export default function Navbar({ active, links }: NavbarProps) {
             ))}
           </ul>
 
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={toggleLang}
-              aria-label={i18n.language === 'id' ? 'Switch to English' : 'Ganti ke bahasa Indonesia'}
-              className="t-label min-w-12 cursor-pointer text-ink-2 transition-colors hover:text-ink"
-            >
-              {i18n.language === 'en' ? 'ID' : 'EN'}
-            </button>
-
-            <button
-              type="button"
-              ref={menuButton}
-              onClick={() => setOpen((o) => !o)}
-              aria-label={open ? t('nav.close') : t('nav.menu')}
-              aria-controls="mobile-navigation"
-              aria-expanded={open}
-              className="t-label min-w-12 cursor-pointer text-ink lg:hidden"
-            >
-              {open ? t('nav.close') : t('nav.menu')}
-            </button>
-          </div>
+          <button
+            type="button"
+            ref={menuButton}
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? t('nav.close') : t('nav.menu')}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            className="t-label min-w-12 cursor-pointer text-ink lg:hidden"
+          >
+            {open ? t('nav.close') : t('nav.menu')}
+          </button>
         </div>
       </nav>
 
