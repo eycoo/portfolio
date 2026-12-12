@@ -9,6 +9,7 @@ import { CV_URL, EMAIL } from '../data/links'
 
 interface ExperienceSummaryItem {
   org: string
+  role: string
   summary: string
 }
 
@@ -103,7 +104,10 @@ export default function About() {
                   <dl className="about-list">
                     {pillars.map((item) => (
                       <div key={item.org} className="about-list__row">
-                        <dt className="about-list__org">{item.org}</dt>
+                        <dt className="about-list__head">
+                          <span className="about-list__org">{item.org}</span>
+                          <span className="about-list__role">{item.role}</span>
+                        </dt>
                         <dd className="about-list__desc">{item.summary}</dd>
                       </div>
                     ))}

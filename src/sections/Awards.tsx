@@ -59,7 +59,7 @@ export default function Awards() {
           </h2>
         </div>
 
-        <ul className="award-grid">
+        <ul className="award-list">
           {awards.map((award, index) => {
             const { event, result, category, year, image } = award
             const tier = tierOf(award)
@@ -67,23 +67,22 @@ export default function Awards() {
             return (
               <motion.li
                 key={`${event}-${year}-${result.en}`}
-                className={index < 3 ? 'award-grid__lead' : undefined}
-                initial={reduce ? false : { opacity: 0, y: 24 }}
+                className={index < 3 ? 'award-list__item award-list__item--lead' : 'award-list__item'}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-                transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+                transition={{ duration: 0.42, delay: Math.min(index * 0.045, 0.28), ease: [0.22, 1, 0.36, 1] }}
               >
-                <SpotlightCard className={`award-card award-card--${tier}`}>
+                <SpotlightCard className={`award-row award-card--${tier}`}>
                   <span className="award-card__icon" aria-hidden="true">
-                    <Icon size={20} />
+                    <Icon size={18} />
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="award-card__result t-label">{result[lang]}</p>
-                    <h3 className="font-display mt-1 text-[1.3rem] leading-snug font-medium tracking-tight text-ink [overflow-wrap:anywhere]">{event}</h3>
-                    {category && <p className="t-label mt-1 text-ink-3">{category[lang]}</p>}
+                  <p className="award-row__result t-label">{result[lang]}</p>
+                  <div className="award-row__body">
+                    <h3 className="award-row__title">{event}</h3>
+                    {category && <p className="award-row__cat">{category[lang]}</p>}
                   </div>
-                  <div className="flex flex-col items-end justify-between gap-2 self-stretch">
-                    <time dateTime={String(year)} className="t-label text-ink-3 tabular-nums">{year}</time>
+                  <div className="award-row__meta">
                     {image && (
                       <button
                         type="button"
@@ -98,6 +97,7 @@ export default function Awards() {
                         {t('awards.cert_short')}
                       </button>
                     )}
+                    <time dateTime={String(year)} className="award-row__year t-label tabular-nums">{year}</time>
                   </div>
                 </SpotlightCard>
               </motion.li>

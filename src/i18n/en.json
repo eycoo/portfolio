@@ -74,8 +74,8 @@
     "tag": "Education & Focus",
     "heading": "Profile",
     "body": "Third-year Artificial Intelligence undergraduate at ITS focused on AI systems engineering and deep learning research. Ongoing research covers cryptic-pocket conformer selection (CD-TER) and tuberculosis cough audio detection awarded Gold at Gemastik XVIII.",
-    "education": "B.CS. Artificial Intelligence · ITS Surabaya",
-    "gpa_line": "GPA 3.40 / 4.00 · 2024–2028",
+    "education": "AI Engineering Undergrad, Semester\u00A05",
+    "gpa_line": "GPA 3.40 / 4.00",
     "copy_email": "Copy",
     "copied": "Copied",
     "cta_works": "View Selected Projects",
@@ -83,15 +83,18 @@
     "pillars": [
       {
         "org": "Avalon AI",
-        "summary": "AI Research Assistant · Izhikevich Spiking Neural Network pipeline in plain PyTorch"
+        "role": "AI Research Assistant",
+        "summary": "Izhikevich spiking neural network pipelines built in PyTorch."
       },
       {
         "org": "MengAsihi",
-        "summary": "AI Engineer · RAG architecture, vector indexing, and REST API backend"
+        "role": "AI Engineer",
+        "summary": "RAG architecture, vector search, and REST API backend services."
       },
       {
-        "org": "ITS · KCV Lab",
-        "summary": "Assistant Lecturer in Data Mining & Computational Intelligence and Lab Administrator"
+        "org": "ITS KCV Lab",
+        "role": "Assistant Lecturer and Lab Admin",
+        "summary": "Teaching assistance for Data Mining and Computational Intelligence."
       }
     ]
   },
