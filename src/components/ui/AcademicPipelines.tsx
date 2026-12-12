@@ -576,28 +576,28 @@ function TbCoughPipelineSvg({ lang }: { lang: Lang }) {
       <Arrow d="M 428 166 L 444 166 L 444 137 L 459 137" markerId={id} />
       <Arrow d="M 550 180 L 550 191" markerId={id} dashed />
 
-      {/* Stage 4: Softmax Bar Visual + Gemastik Gold Outcome */}
-      <NodeBox x={678} y={48} w={176} h={42} title="FC + Softmax Head" sub="Binary logits: P(TB | x)" tone="violet" />
+      {/* Stage 4: Classification Output + Held-Out Evaluation */}
+      <NodeBox x={678} y={48} w={176} h={40} title="FC + Softmax Head" sub="Binary logits: P(TB | x)" tone="violet" />
+      <NodeBox x={678} y={102} w={176} h={40} title="TB / Non-TB Decision" sub="Thresholded screening label" tone="green" />
       <g>
-        <rect x={678} y={106} width={176} height={68} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
-        <text x={766} y={121} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.2" fontWeight="700">Held-Out Test (10%)</text>
+        <rect x={678} y={156} width={176} height={72} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
+        <text x={766} y={170} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.2" fontWeight="700">Held-Out Test (10%)</text>
         {[
           { lbl: 'Rec', v: 84.8, c: '#FFF4B8' },
           { lbl: 'Acc', v: 83.9, c: '#CBEBFF' },
           { lbl: 'F1', v: 83.0, c: '#C7F9CC' },
         ].map((m, mi) => (
           <g key={m.lbl}>
-            <text x={688} y={137 + mi * 14} fill="#333333" fontFamily={SERIF} fontSize="8.8">{m.lbl}</text>
-            <rect x={712} y={129 + mi * 14} width={96} height={8} rx="2" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="0.6" />
-            <rect x={712} y={129 + mi * 14} width={m.v * 0.96} height={8} rx="2" fill={m.c} stroke="#444444" strokeWidth="0.7" />
-            <text x={846} y={137 + mi * 14} textAnchor="end" fill="#111111" fontFamily={SERIF} fontSize="8.5" fontWeight="700">{m.v.toFixed(1)}%</text>
+            <text x={688} y={186 + mi * 14} fill="#333333" fontFamily={SERIF} fontSize="8.8">{m.lbl}</text>
+            <rect x={712} y={178 + mi * 14} width={96} height={8} rx="2" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="0.6" />
+            <rect x={712} y={178 + mi * 14} width={m.v * 0.96} height={8} rx="2" fill={m.c} stroke="#444444" strokeWidth="0.7" />
+            <text x={846} y={186 + mi * 14} textAnchor="end" fill="#111111" fontFamily={SERIF} fontSize="8.5" fontWeight="700">{m.v.toFixed(1)}%</text>
           </g>
         ))}
       </g>
-      <NodeBox x={678} y={188} w={176} h={40} title="Gold Medal Gemastik XVIII" sub="1,039 TB · 1,205 Non-TB" tone="gold" />
-      <Arrow d="M 640 87 L 656 87 L 656 69 L 677 69" markerId={id} />
-      <Arrow d="M 766 90 L 766 105" markerId={id} />
-      <Arrow d="M 766 174 L 766 187" markerId={id} dashed />
+      <Arrow d="M 640 87 L 656 87 L 656 68 L 677 68" markerId={id} />
+      <Arrow d="M 766 88 L 766 101" markerId={id} />
+      <Arrow d="M 766 142 L 766 155" markerId={id} dashed />
 
       <EdgeLabel x={440} y={260} text="80% train / 10% val / 10% test · ReduceLROnPlateau · Early stopping (10 epochs)" />
     </SvgCanvas>
@@ -1051,7 +1051,7 @@ function SyntheticDataPipelineSvg({ lang }: { lang: Lang }) {
       {/* Stage 4 */}
       <NodeBox x={668} y={72} w={184} h={46} title="XGBoost Classifier" sub="Tabular / extracted features" tone="violet" />
       <NodeBox x={668} y={134} w={184} h={46} title="Vision Transformer (ViT)" sub="End-to-end visual features" tone="violet" />
-      <NodeBox x={668} y={196} w={184} h={36} title="Higher Accuracy (↑)" tone="green" />
+      <NodeBox x={668} y={196} w={184} h={40} title="Ethnicity Classification" sub="Macro-F1 & minority recall" tone="green" />
       <Arrow d="M 626 144 L 644 144 L 644 95 L 667 95" markerId={id} />
       <Arrow d="M 644 144 L 644 157 L 667 157" markerId={id} />
       <Arrow d="M 760 180 L 760 195" markerId={id} />
