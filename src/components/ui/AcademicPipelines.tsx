@@ -965,23 +965,23 @@ function SyntheticDataPipelineSvg({ lang }: { lang: Lang }) {
   return (
     <SvgCanvas
       id={id}
-      height={264}
+      height={282}
       ariaLabel={lang === 'id' ? 'Diagram pipeline data sintetis SDXL LoRA' : 'Scientific pipeline diagram for SDXL LoRA synthetic data'}
     >
-      <Zone x={12} y={12} w={188} h={220} title="1. Long-Tail Source Data" tone="neutral" />
-      <Zone x={212} y={12} w={218} h={220} title="2. SDXL + LoRA Diffusion" tone="blue" />
-      <Zone x={442} y={12} w={196} h={220} title="3. Rebalanced Split" tone="green" />
-      <Zone x={650} y={12} w={218} h={220} title="4. Downstream Eval" tone="violet" />
+      <Zone x={12} y={28} w={188} h={220} title="1. Long-Tail Source Data" tone="neutral" />
+      <Zone x={212} y={28} w={218} h={220} title="2. SDXL + LoRA Diffusion" tone="blue" />
+      <Zone x={442} y={28} w={196} h={220} title="3. Rebalanced Split" tone="green" />
+      <Zone x={650} y={28} w={218} h={220} title="4. Downstream Eval" tone="violet" />
 
       {/* Stage 1: Visual Long-Tail Class Histogram */}
       <g>
-        <rect x={26} y={50} width={160} height={92} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
-        <text x={106} y={65} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.2" fontWeight="700">Class Skew (Real)</text>
+        <rect x={26} y={66} width={160} height={92} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
+        <text x={106} y={81} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.2" fontWeight="700">Class Skew (Real)</text>
         {[46, 40, 32, 16, 10, 7].map((bh, bi) => (
           <rect
             key={bi}
             x={42 + bi * 21}
-            y={124 - bh}
+            y={140 - bh}
             width={14}
             height={bh}
             rx="1.5"
@@ -990,73 +990,73 @@ function SyntheticDataPipelineSvg({ lang }: { lang: Lang }) {
             strokeWidth="0.8"
           />
         ))}
-        <line x1={36} y1={124} x2={176} y2={124} stroke="#333333" strokeWidth="0.9" />
-        <text x={106} y={136} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontStyle="italic" fontSize="8.3">Scarce minority classes (amber)</text>
+        <line x1={36} y1={140} x2={176} y2={140} stroke="#333333" strokeWidth="0.9" />
+        <text x={106} y={152} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontStyle="italic" fontSize="8.3">Scarce minority classes (amber)</text>
       </g>
-      <NodeBox x={26} y={158} w={160} h={48} title="Minority Subset" sub="Selected for LoRA tuning" tone="gold" />
-      <Arrow d="M 106 142 L 106 157" markerId={id} />
+      <NodeBox x={26} y={174} w={160} h={48} title="Minority Subset" sub="Selected for LoRA tuning" tone="gold" />
+      <Arrow d="M 106 158 L 106 173" markerId={id} />
 
       {/* Stage 2: Diffusion Reverse-Denoising Trajectory Glyph (x_T -> x_t -> x_0) */}
-      <NodeBox x={228} y={50} w={186} h={46} title="Stable Diffusion XL + LoRA" sub="Frozen base + low-rank adapters" tone="blue" />
+      <NodeBox x={228} y={66} w={186} h={46} title="Stable Diffusion XL + LoRA" sub="Frozen base + low-rank adapters" tone="blue" />
       <g>
-        <rect x={228} y={112} width={186} height={96} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
-        <text x={321} y={127} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10" fontWeight="700">Reverse Denoising Process</text>
+        <rect x={228} y={128} width={186} height={96} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
+        <text x={321} y={143} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10" fontWeight="700">Reverse Denoising Process</text>
         {/* x_T pure noise box */}
-        <rect x={240} y={138} width={34} height={34} rx="3" fill="#E2E8F0" stroke="#444444" strokeWidth="0.9" />
+        <rect x={240} y={154} width={34} height={34} rx="3" fill="#E2E8F0" stroke="#444444" strokeWidth="0.9" />
         {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((d) => (
-          <rect key={d} x={244 + (d % 3) * 9} y={142 + Math.floor(d / 3) * 9} width={5} height={5} fill={d % 2 === 0 ? '#64748B' : '#94A3B8'} />
+          <rect key={d} x={244 + (d % 3) * 9} y={158 + Math.floor(d / 3) * 9} width={5} height={5} fill={d % 2 === 0 ? '#64748B' : '#94A3B8'} />
         ))}
         {/* x_t intermediate box */}
-        <rect x={304} y={138} width={34} height={34} rx="3" fill="#CBEBFF" stroke="#444444" strokeWidth="0.9" />
-        <circle cx={321} cy={151} r="6" fill="#64748B" opacity="0.6" />
-        <path d="M 311 168 Q 321 157, 331 168" fill="#64748B" opacity="0.55" />
+        <rect x={304} y={154} width={34} height={34} rx="3" fill="#CBEBFF" stroke="#444444" strokeWidth="0.9" />
+        <circle cx={321} cy={167} r="6" fill="#64748B" opacity="0.6" />
+        <path d="M 311 184 Q 321 173, 331 184" fill="#64748B" opacity="0.55" />
         {/* x_0 clean synthetic portrait box */}
-        <rect x={368} y={138} width={34} height={34} rx="3" fill="#C7F9CC" stroke="#444444" strokeWidth="0.9" />
-        <circle cx={385} cy={150} r="6" fill="#334155" />
-        <path d="M 374 170 Q 385 157, 396 170 Z" fill="#334155" />
-        <Arrow d="M 274 155 L 303 155" markerId={id} />
-        <Arrow d="M 338 155 L 367 155" markerId={id} />
-        <text x={257} y={185} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontStyle="italic" fontSize="9">x_T</text>
-        <text x={321} y={185} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontStyle="italic" fontSize="9">x_t</text>
-        <text x={385} y={185} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontStyle="italic" fontSize="9">x_0 (syn)</text>
-        <text x={321} y={200} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontSize="8.3">Class-conditioned minority synthesis</text>
+        <rect x={368} y={154} width={34} height={34} rx="3" fill="#C7F9CC" stroke="#444444" strokeWidth="0.9" />
+        <circle cx={385} cy={166} r="6" fill="#334155" />
+        <path d="M 374 186 Q 385 173, 396 186 Z" fill="#334155" />
+        <Arrow d="M 274 171 L 303 171" markerId={id} />
+        <Arrow d="M 338 171 L 367 171" markerId={id} />
+        <text x={257} y={201} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontStyle="italic" fontSize="9">x_T</text>
+        <text x={321} y={201} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontStyle="italic" fontSize="9">x_t</text>
+        <text x={385} y={201} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontStyle="italic" fontSize="9">x_0 (syn)</text>
+        <text x={321} y={216} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontSize="8.3">Class-conditioned minority synthesis</text>
       </g>
-      <Arrow d="M 186 182 L 202 182 L 202 73 L 227 73" markerId={id} />
-      <Arrow d="M 321 96 L 321 111" markerId={id} />
+      <Arrow d="M 186 198 L 204 198 L 204 89 L 227 89" markerId={id} />
+      <Arrow d="M 321 112 L 321 127" markerId={id} />
 
       {/* Stage 3: Rebalanced Histogram (Real + Synthetic Top-Up) */}
-      <SumCircle cx={468} cy={128} symbol="+" />
+      <SumCircle cx={468} cy={144} symbol="+" />
       <g>
-        <rect x={494} y={76} width={132} height={106} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
-        <text x={560} y={92} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.2" fontWeight="700">Balanced Split</text>
+        <rect x={494} y={92} width={132} height={106} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
+        <text x={560} y={108} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.2" fontWeight="700">Balanced Split</text>
         {[46, 40, 36, 16, 10, 8].map((realH, bi) => {
           const synH = Math.max(0, 42 - realH)
           return (
             <g key={bi}>
-              <rect x={506 + bi * 18} y={156 - realH} width={12} height={realH} fill="#CBEBFF" stroke="#444444" strokeWidth="0.7" />
+              <rect x={506 + bi * 18} y={172 - realH} width={12} height={realH} fill="#CBEBFF" stroke="#444444" strokeWidth="0.7" />
               {synH > 0 && (
-                <rect x={506 + bi * 18} y={156 - realH - synH} width={12} height={synH} fill="#C7F9CC" stroke="#444444" strokeWidth="0.7" strokeDasharray="2 1" />
+                <rect x={506 + bi * 18} y={172 - realH - synH} width={12} height={synH} fill="#C7F9CC" stroke="#444444" strokeWidth="0.7" strokeDasharray="2 1" />
               )}
             </g>
           )
         })}
-        <line x1={502} y1={156} x2={618} y2={156} stroke="#333333" strokeWidth="0.9" />
-        <text x={560} y={172} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontSize="8.3">Real (blue) + Synth (green)</text>
+        <line x1={502} y1={172} x2={618} y2={172} stroke="#333333" strokeWidth="0.9" />
+        <text x={560} y={188} textAnchor="middle" fill="#333333" fontFamily={SERIF} fontSize="8.3">Real (blue) + Synth (green)</text>
       </g>
-      <Arrow d="M 186 80 L 468 80 L 468 114" markerId={id} dashed />
-      <EdgeLabel x={332} y={40} text="real training split" />
-      <Arrow d="M 414 160 L 468 160 L 468 142" markerId={id} />
-      <Arrow d="M 481 128 L 493 128" markerId={id} />
+      <Arrow d="M 186 80 L 193 80 L 193 17 L 468 17 L 468 130" markerId={id} dashed />
+      <EdgeLabel x={332} y={12} text="real training split" />
+      <Arrow d="M 414 176 L 468 176 L 468 158" markerId={id} />
+      <Arrow d="M 481 144 L 493 144" markerId={id} />
 
       {/* Stage 4 */}
-      <NodeBox x={668} y={56} w={184} h={46} title="XGBoost Classifier" sub="Tabular / extracted features" tone="violet" />
-      <NodeBox x={668} y={118} w={184} h={46} title="Vision Transformer (ViT)" sub="End-to-end visual features" tone="violet" />
-      <NodeBox x={668} y={180} w={184} h={36} title="Higher Accuracy (↑)" tone="green" />
-      <Arrow d="M 626 128 L 644 128 L 644 79 L 667 79" markerId={id} />
-      <Arrow d="M 644 128 L 644 141 L 667 141" markerId={id} />
-      <Arrow d="M 760 164 L 760 179" markerId={id} />
+      <NodeBox x={668} y={72} w={184} h={46} title="XGBoost Classifier" sub="Tabular / extracted features" tone="violet" />
+      <NodeBox x={668} y={134} w={184} h={46} title="Vision Transformer (ViT)" sub="End-to-end visual features" tone="violet" />
+      <NodeBox x={668} y={196} w={184} h={36} title="Higher Accuracy (↑)" tone="green" />
+      <Arrow d="M 626 144 L 644 144 L 644 95 L 667 95" markerId={id} />
+      <Arrow d="M 644 144 L 644 157 L 667 157" markerId={id} />
+      <Arrow d="M 760 180 L 760 195" markerId={id} />
 
-      <EdgeLabel x={440} y={252} text="Real split + SDXL/LoRA synthetic augmentation evaluated across classical & transformer classifiers" />
+      <EdgeLabel x={440} y={268} text="Real split + SDXL/LoRA synthetic augmentation evaluated across classical & transformer classifiers" />
     </SvgCanvas>
   )
 }
