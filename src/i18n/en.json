@@ -73,77 +73,26 @@
     "eyebrow": "Profile",
     "tag": "Education & Focus",
     "heading": "Profile",
-    "role_title": "AI Engineer & Researcher",
-    "overview_label": "Overview",
-    "headline": "AI systems engineering and deep learning research across biomolecular modeling and clinical diagnostics.",
-    "body": "Third-year Artificial Intelligence undergraduate at Institut Teknologi Sepuluh Nopember (ITS) focused on deep learning implementation, RAG architectures, and ongoing research in protein conformer selection and clinical cough screening.",
-    "education_label": "Education",
-    "education": "Institut Teknologi Sepuluh Nopember (ITS)",
-    "degree_label": "Degree",
-    "degree": "B.CS. Artificial Intelligence",
-    "gpa_label": "GPA",
-    "gpa_num": "3.40",
-    "gpa_scale": "/ 4.00",
-    "gpa_value": "3.40 / 4.00",
-    "period_label": "Period",
-    "period": "2024–2028",
-    "location_label": "Location",
-    "location": "Surabaya, Indonesia",
-    "email_label": "Email",
-    "phone_label": "Phone",
+    "body": "Third-year Artificial Intelligence undergraduate at ITS focused on AI systems engineering and deep learning research. Ongoing research covers cryptic-pocket conformer selection (CD-TER) and tuberculosis cough audio detection awarded Gold at Gemastik XVIII.",
+    "education": "B.CS. Artificial Intelligence · ITS Surabaya",
+    "gpa_line": "GPA 3.40 / 4.00 · 2024–2028",
     "copy_email": "Copy",
     "copied": "Copied",
     "cta_works": "View Selected Projects",
-    "research_label": "Ongoing Research",
-    "ongoing_badge": "Ongoing",
-    "ongoing_research": [
-      {
-        "id": "cd-ter",
-        "href": "#project-cd-ter-title",
-        "domain": "Drug Discovery · BioEmu v1.1",
-        "title": "CD-TER",
-        "desc": "Contrastive decoy-debiased Boltzmann conformer selection removing pocket-volume bias in cryptic-pocket docking.",
-        "stats": [
-          { "label": "Volume Bias", "value": "ρ -0.065" },
-          { "label": "OpenMM QC", "value": "98.5%" },
-          { "label": "ΔRMSD", "value": "-0.256 Å" }
-        ]
-      },
-      {
-        "id": "tb-cough",
-        "href": "#project-tb-cough-title",
-        "domain": "Clinical Audio · Gemastik XVIII",
-        "title": "TB Cough Detection",
-        "desc": "16 kHz cough segmentation with 39-dim MFCC features and stacked LSTM evaluated across 2,244 clinical recordings.",
-        "stats": [
-          { "label": "Recall", "value": "84.79%" },
-          { "label": "Accuracy", "value": "83.91%" },
-          { "label": "Award", "value": "Gold Medal" }
-        ]
-      }
-    ],
-    "pillars_title": "Current Roles",
+    "pillars_title": "Experience Summary",
     "pillars": [
       {
         "org": "Avalon AI",
-        "title": "Spiking Neural Networks",
-        "desc": "Izhikevich-neuron SNN training pipeline implemented in plain PyTorch with custom layers, surrogate gradients, and temporal encoders."
+        "summary": "AI Research Assistant · Izhikevich Spiking Neural Network pipeline in plain PyTorch"
       },
       {
         "org": "MengAsihi",
-        "title": "RAG Architecture & API",
-        "desc": "Retrieval-augmented generation pipeline, vector indexing, REST API microservice backend, and grounding guardrails designed for a breastfeeding guidance chatbot."
+        "summary": "AI Engineer · RAG architecture, vector indexing, and REST API backend"
       },
       {
         "org": "ITS · KCV Lab",
-        "title": "Teaching & Laboratory",
-        "desc": "Assistant Lecturer in Data Mining and Computational Intelligence, and Laboratory Administrator at the Intelligent Computing and Vision Lab."
+        "summary": "Assistant Lecturer in Data Mining & Computational Intelligence and Lab Administrator"
       }
-    ],
-    "photo_tags": [
-      "AI Engineer",
-      "ITS Surabaya",
-      "Assistant Lecturer"
     ]
   },
   "experience": {

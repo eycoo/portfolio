@@ -7,23 +7,23 @@ const MarkerContext = createContext('')
 type Tone = 'neutral' | 'blue' | 'green' | 'gold' | 'violet'
 
 const ZONE_PALETTE: Record<Tone, { fill: string; stroke: string; title: string }> = {
-  neutral: { fill: '#13161c', stroke: '#5a6375', title: '#e6e9f0' },
-  blue: { fill: '#111926', stroke: '#5c85c4', title: '#c8dcfb' },
-  green: { fill: '#101d19', stroke: '#3d9973', title: '#bcebd6' },
-  gold: { fill: '#1d1911', stroke: '#b58d3e', title: '#f4dfa9' },
-  violet: { fill: '#181424', stroke: '#8c6ec7', title: '#dac8ff' },
+  neutral: { fill: '#F7F7F7', stroke: '#A8A8A8', title: '#111111' },
+  blue: { fill: '#F1F1FF', stroke: '#7B80FF', title: '#111111' },
+  green: { fill: '#F1FFF2', stroke: '#68D96C', title: '#111111' },
+  gold: { fill: '#FFFDF0', stroke: '#D4A942', title: '#111111' },
+  violet: { fill: '#FBF2FB', stroke: '#C78AC7', title: '#111111' },
 }
 
 const NODE_PALETTE: Record<Tone, { fill: string; stroke: string; title: string; sub: string }> = {
-  neutral: { fill: '#191d24', stroke: '#6d7687', title: '#f4f5f7', sub: '#b8c0ce' },
-  blue: { fill: '#182436', stroke: '#8bb9ff', title: '#f4f5f7', sub: '#c8dcfb' },
-  green: { fill: '#142922', stroke: '#4fd29b', title: '#f4f5f7', sub: '#bcebd6' },
-  gold: { fill: '#292214', stroke: '#ffbf52', title: '#f4f5f7', sub: '#f4dfa9' },
-  violet: { fill: '#211a30', stroke: '#b48cff', title: '#f4f5f7', sub: '#dac8ff' },
+  neutral: { fill: '#FFFFFF', stroke: '#444444', title: '#111111', sub: '#333333' },
+  blue: { fill: '#CBEBFF', stroke: '#444444', title: '#111111', sub: '#333333' },
+  green: { fill: '#C7F9CC', stroke: '#444444', title: '#111111', sub: '#333333' },
+  gold: { fill: '#FFF4B8', stroke: '#444444', title: '#111111', sub: '#333333' },
+  violet: { fill: '#E9D8FA', stroke: '#444444', title: '#111111', sub: '#333333' },
 }
 
-const SERIF = '"STIX Two Text", "Cambria", Georgia, "Times New Roman", serif'
-const SANS = '"Inter", system-ui, sans-serif'
+const SERIF = "'Times New Roman', 'STIX Two Text', Times, Georgia, serif"
+const SANS = "'Times New Roman', 'STIX Two Text', Times, Georgia, serif"
 
 function SvgCanvas({
   ariaLabel,
@@ -48,28 +48,28 @@ function SvgCanvas({
         <defs>
           <marker
             id={`arr-${uid}`}
-            viewBox="0 0 10 10"
-            refX="8.5"
-            refY="5"
-            markerWidth="6.5"
-            markerHeight="6.5"
-            orient="auto-start-reverse"
+            viewBox="0 0 12 12"
+            refX="10"
+            refY="6"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
           >
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b4bdcc" />
+            <path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#333333" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
           <marker
             id={`arr-dash-${uid}`}
-            viewBox="0 0 10 10"
-            refX="8.5"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
+            viewBox="0 0 12 12"
+            refX="10"
+            refY="6"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
           >
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b95a7" />
+            <path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#666666" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
         </defs>
-        <rect x="0" y="0" width="880" height={height} rx="8" fill="#0e1014" />
+        <rect x="0" y="0" width="880" height={height} rx="6" fill="#FFFFFF" />
         {children}
       </svg>
     </MarkerContext.Provider>
@@ -147,8 +147,8 @@ function NodeBox({
     <g>
       {stacked && (
         <>
-          <rect x={x + 6} y={y + 6} width={w} height={h} rx="7" fill={p.fill} stroke={p.stroke} strokeWidth="0.9" opacity="0.55" />
-          <rect x={x + 3} y={y + 3} width={w} height={h} rx="7" fill={p.fill} stroke={p.stroke} strokeWidth="1" opacity="0.8" />
+          <rect x={x + 6} y={y + 6} width={w} height={h} rx="7" fill={p.fill} stroke="#666666" strokeWidth="0.95" opacity="0.88" />
+          <rect x={x + 3} y={y + 3} width={w} height={h} rx="7" fill={p.fill} stroke="#666666" strokeWidth="1" opacity="0.94" />
         </>
       )}
       <rect x={x} y={y} width={w} height={h} rx="7" fill={p.fill} stroke={p.stroke} strokeWidth="1.2" />
@@ -238,9 +238,11 @@ function Arrow({
     <path
       d={d}
       fill="none"
-      stroke={dashed ? '#8b95a7' : '#b4bdcc'}
+      stroke={dashed ? '#666666' : '#333333'}
       strokeWidth={dashed ? '1.15' : '1.3'}
-      strokeDasharray={dashed ? '4 3' : undefined}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      strokeDasharray={dashed ? '5 3.5' : undefined}
       markerEnd={`url(#${dashed ? `arr-dash-${uid}` : `arr-${uid}`})`}
     />
   )
@@ -252,13 +254,13 @@ function EdgeLabel({ x, y, text, anchor = 'middle' }: { x: number; y: number; te
       x={x}
       y={y}
       textAnchor={anchor}
-      fill="#b8c0ce"
+      fill="#444444"
       fontFamily={SERIF}
       fontStyle="italic"
-      fontSize="9.5"
+      fontSize="9.8"
       paintOrder="stroke"
-      stroke="#0e1014"
-      strokeWidth="4"
+      stroke="#FFFFFF"
+      strokeWidth="4.5"
       strokeLinejoin="round"
     >
       {text}
@@ -269,8 +271,8 @@ function EdgeLabel({ x, y, text, anchor = 'middle' }: { x: number; y: number; te
 function SumCircle({ cx, cy, symbol = '+' }: { cx: number; cy: number; symbol?: string }) {
   return (
     <g>
-      <circle cx={cx} cy={cy} r="13" fill="#191d24" stroke="#8bb9ff" strokeWidth="1.35" />
-      <text x={cx} y={cy + 4.5} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="16" fontWeight="700">
+      <circle cx={cx} cy={cy} r="13" fill="#FFFFFF" stroke="#333333" strokeWidth="1.35" />
+      <text x={cx} y={cy + 4.5} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="16" fontWeight="700">
         {symbol}
       </text>
     </g>
@@ -279,10 +281,10 @@ function SumCircle({ cx, cy, symbol = '+' }: { cx: number; cy: number; symbol?: 
 
 function MiniMatrix({ x, y, label, sub }: { x: number; y: number; label: string; sub?: string }) {
   const colors = [
-    '#5c85c4', '#4fd29b', '#ffbf52', '#b48cff',
-    '#4fd29b', '#8bb9ff', '#b48cff', '#ffbf52',
-    '#ffbf52', '#b48cff', '#5c85c4', '#4fd29b',
-    '#b48cff', '#4fd29b', '#8bb9ff', '#ffbf52',
+    '#F4C2C2', '#B5D8FA', '#FFF3B0', '#B8F2C6',
+    '#B8F2C6', '#FFF3B0', '#D9C2F0', '#B5D8FA',
+    '#B5D8FA', '#D9C2F0', '#B8F2C6', '#FFF3B0',
+    '#FFF3B0', '#B8F2C6', '#B5D8FA', '#D9C2F0',
   ]
   const size = 12
   return (
@@ -295,19 +297,19 @@ function MiniMatrix({ x, y, label, sub }: { x: number; y: number; label: string;
             key={idx}
             x={x + col * size}
             y={y + row * size}
-            width={size - 1.5}
-            height={size - 1.5}
-            rx="1.5"
+            width={size}
+            height={size}
             fill={c}
-            opacity="0.72"
+            stroke="#999999"
+            strokeWidth="0.65"
           />
         )
       })}
-      <text x={x + 24} y={y + 62} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="10.5" fontWeight="700">
+      <text x={x + 24} y={y + 62} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10.5" fontWeight="700">
         {label}
       </text>
       {sub && (
-        <text x={x + 24} y={y + 74} textAnchor="middle" fill="#b8c0ce" fontFamily={SANS} fontSize="8.8">
+        <text x={x + 24} y={y + 74} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontSize="9">
           {sub}
         </text>
       )}
@@ -316,150 +318,15 @@ function MiniMatrix({ x, y, label, sub }: { x: number; y: number; label: string;
 }
 
 /* ============================================================================
-   1. CD-TER: Cryptic-Pocket Conformer Selection on Frozen BioEmu v1.1
-   Modeled directly on IEEE paper Fig. 1 (4-stage architecture)
+   1. CD-TER: Original Publication Vector Figure (fig1_pipeline.svg / _en.svg)
    ============================================================================ */
 function CdterPipelineSvg({ lang }: { lang: Lang }) {
-  const id = 'cdter'
-  return (
-    <SvgCanvas
-      id={id}
-      height={328}
-      ariaLabel={lang === 'id' ? 'Diagram arsitektur akademik 4 tahap CD-TER pada BioEmu' : 'Four-stage academic architecture diagram of CD-TER on BioEmu'}
-    >
-      <Zone x={10} y={28} w={176} h={270} title={lang === 'id' ? 'Dataset & sampling' : 'Dataset & Sampling'} tone="neutral" />
-      <Zone x={196} y={28} w={236} h={270} title={lang === 'id' ? 'Rekonstruksi & kantong' : 'Packing & Pockets'} tone="blue" />
-      <Zone x={442} y={28} w={172} h={270} title={lang === 'id' ? 'Docking & pembanding' : 'Docking & Baselines'} tone="green" />
-      <Zone x={624} y={28} w={246} h={270} title={lang === 'id' ? 'Seleksi CD-TER & evaluasi' : 'CD-TER & Evaluation'} tone="violet" />
-
-      {/* Stage 1: Dataset & Sampling */}
-      <text x={98} y={62} textAnchor="middle" fill="#e6e9f0" fontFamily={SERIF} fontSize="10" fontWeight="700">
-        {lang === 'id' ? '15 Utama + 2 OOD + 4 Prosp.' : '15 Main + 2 OOD + 4 Prosp.'}
-      </text>
-      <text x={98} y={74} textAnchor="middle" fill="#a7afbe" fontFamily={SANS} fontSize="8.5">
-        {lang === 'id' ? 'bebas logam (600+160 frame)' : 'metal-free (600+160 frames)'}
-      </text>
-      <g>
-        <rect x={24} y={88} width={76} height={82} rx="6" fill="#191d24" stroke="#6d7687" strokeWidth="1" opacity="0.6" transform="translate(4 4)" />
-        <rect x={24} y={88} width={76} height={82} rx="6" fill="#191d24" stroke="#8bb9ff" strokeWidth="1.2" />
-        <text x={62} y={103} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="9.8" fontWeight="700">
-          {lang === 'id' ? 'Sekuens' : 'Sequence'}
-        </text>
-        <path d="M 34 124 Q 48 111, 62 124 T 90 124" fill="none" stroke="#8bb9ff" strokeWidth="1.6" />
-        <path d="M 34 146 Q 48 158, 62 146 T 90 146" fill="none" stroke="#4fd29b" strokeWidth="1.6" />
-      </g>
-      <VerticalBox
-        x={124}
-        y={82}
-        w={48}
-        h={126}
-        title="BioEmu v1.1"
-        sub="200 bkbn · 3×seed"
-        tone="neutral"
-      />
-      <NodeBox
-        x={20}
-        y={220}
-        w={86}
-        h={64}
-        title={lang === 'id' ? 'Ligan & dekoi' : 'Ligand & Decoys'}
-        sub="6 RDKit · Tan<0.4"
-        tone="neutral"
-      />
-      <NodeBox
-        x={114}
-        y={226}
-        w={64}
-        h={58}
-        title="Steer v2/v3"
-        sub="P62593 Rg"
-        tone="neutral"
-      />
-      <Arrow d="M 100 130 L 123 130" markerId={id} />
-      <Arrow d="M 62 170 L 62 219" markerId={id} />
-      <Arrow d="M 146 226 L 146 209" markerId={id} dashed />
-
-      {/* Stage 2: Packing & Pockets */}
-      <VerticalBox
-        x={208}
-        y={74}
-        w={40}
-        h={198}
-        title="Packer + OpenMM"
-        sub="6×4 · 40 frames"
-        tone="neutral"
-      />
-      <NodeBox x={262} y={74} w={104} h={34} title="KDE ln p̂" sub="density prior" tone="blue" />
-      <NodeBox x={262} y={115} w={104} h={34} title="Non-SG QC" sub="C_clash (98.5%)" tone="gold" />
-      <NodeBox x={262} y={156} w={104} h={34} title="Volume V_p" sub="cavity geom." tone="green" />
-      <MiniMatrix x={376} y={96} label="f_i" sub={lang === 'id' ? 'fitur' : 'features'} />
-
-      <NodeBox x={262} y={204} w={96} h={38} title="fpocket / P2Rank" sub="OBC2 · GBn2 · MD" tone="blue" />
-      <NodeBox x={370} y={208} w={54} h={30} title="site/bl." tone="blue" italic />
-      <NodeBox x={262} y={250} w={96} h={38} title={lang === 'id' ? 'Relaksasi' : 'Relaxed Ens.'} sub="250 it. OpenMM" tone="gold" />
-      <NodeBox x={370} y={254} w={54} h={30} title="R_i, P_i" tone="blue" italic />
-
-      <Arrow d="M 172 144 L 207 144" markerId={id} />
-      <Arrow d="M 248 132 L 255 132 L 255 91 L 261 91" markerId={id} />
-      <Arrow d="M 248 132 L 261 132" markerId={id} />
-      <Arrow d="M 248 132 L 255 132 L 255 173 L 261 173" markerId={id} />
-      <Arrow d="M 366 91 L 375 112" markerId={id} />
-      <Arrow d="M 366 132 L 375 132" markerId={id} />
-      <Arrow d="M 366 173 L 375 142" markerId={id} />
-      <Arrow d="M 248 223 L 261 223" markerId={id} />
-      <Arrow d="M 358 223 L 369 223" markerId={id} />
-      <Arrow d="M 248 269 L 261 269" markerId={id} />
-      <Arrow d="M 358 269 L 369 269" markerId={id} />
-
-      {/* Stage 3: Docking & Baselines */}
-      <NodeBox x={452} y={80} w={104} h={42} title="D1 Vina 1.2.7" sub="3 seeds · decoys" tone="green" stacked />
-      <NodeBox x={452} y={142} w={104} h={42} title="D2 GNINA 1.3" sub="Flex + 3D CNN" tone="blue" stacked />
-      <NodeBox x={452} y={204} w={104} h={42} title="D3 SOTA + VS" sub="FD · BE2 · Vinardo" tone="gold" stacked />
-      <VerticalBox x={572} y={82} w={32} h={172} title={lang === 'id' ? 'Skor & Pose 3D' : 'Scores & Poses'} tone="neutral" />
-
-      <text x={528} y={278} textAnchor="middle" fill="#a7afbe" fontFamily={SANS} fontSize="8.5">
-        {lang === 'id' ? '1.320 ligan ChEMBL · 911×–1.379×' : '1,320 ChEMBL · 911×–1,379×'}
-      </text>
-
-      <Arrow d="M 424 223 L 434 223 L 434 101 L 451 101" markerId={id} />
-      <Arrow d="M 424 269 L 438 269 L 438 163 L 451 163" markerId={id} />
-      <Arrow d="M 438 163 L 438 225 L 451 225" markerId={id} />
-      <Arrow d="M 562 101 L 571 101" markerId={id} />
-      <Arrow d="M 562 163 L 571 163" markerId={id} />
-      <Arrow d="M 562 225 L 571 225" markerId={id} />
-
-      {/* Stage 4: CD-TER & Evaluation */}
-      <VerticalBox x={634} y={74} w={32} h={174} title="CD-TER / AG" sub="zero-leak α, κ" tone="neutral" />
-      <NodeBox x={678} y={80} w={74} h={34} title="−E(x, L)" sub="cognate" tone="green" italic />
-      <NodeBox x={678} y={136} w={74} h={34} title="+α Ē_D(x)" sub="decoy bias" tone="blue" italic />
-      <NodeBox x={678} y={192} w={74} h={34} title="κ ln p̂(x)" sub="KDE prior" tone="gold" italic />
-      <SumCircle cx={772} cy={153} symbol="+" />
-      <VerticalBox x={794} y={82} w={26} h={144} title="ESS β* (γ=0.5)" tone="neutral" />
-      <NodeBox x={828} y={114} w={36} h={80} title="RQ1–4" sub="90/90" tone="violet" />
-      <NodeBox x={666} y={254} w={194} h={32} title="2-Level Bootstrap" sub="ΔE_w −0.256 Å · AUROC 0.695" tone="neutral" />
-
-      <Arrow d="M 604 163 L 633 163" markerId={id} />
-      <Arrow d="M 666 153 L 672 153 L 672 97 L 677 97" markerId={id} />
-      <Arrow d="M 666 153 L 677 153" markerId={id} />
-      <Arrow d="M 666 153 L 672 153 L 672 209 L 677 209" markerId={id} />
-      <Arrow d="M 752 97 L 772 97 L 772 139" markerId={id} />
-      <Arrow d="M 752 153 L 758 153" markerId={id} />
-      <Arrow d="M 752 209 L 772 209 L 772 167" markerId={id} dashed />
-      <Arrow d="M 785 153 L 793 153" markerId={id} />
-      <Arrow d="M 820 153 L 827 153" markerId={id} />
-      <Arrow d="M 846 254 L 846 195" markerId={id} dashed />
-
-      {/* Top & bottom skip-connection rails positioned cleanly outside the dashed zones */}
-      <Arrow d="M 400 96 L 400 15 L 650 15 L 650 73" markerId={id} />
-      <EdgeLabel x={528} y={12} text={lang === 'id' ? 'fitur struktur f_i (PRCS & KDE)' : 'structural features f_i (PRCS & KDE)'} />
-
-      <Arrow d="M 62 284 L 62 314 L 446 314 L 446 246 L 451 246" markerId={id} />
-      <EdgeLabel x={254} y={311} text={lang === 'id' ? 'kognat & dekoi multi-properti (6 RDKit)' : 'cognate & multi-property decoys (6 RDKit)'} />
-
-      <Arrow d="M 446 314 L 650 314 L 650 249" markerId={id} dashed />
-      <EdgeLabel x={556} y={311} text={lang === 'id' ? 'kontrol dekoi CD-TER' : 'CD-TER decoy control'} />
-    </SvgCanvas>
-  )
+  const src = lang === 'id' ? '/portfolio/diagrams/cdter_id.svg' : '/portfolio/diagrams/cdter_en.svg'
+  const alt =
+    lang === 'id'
+      ? 'Diagram arsitektur ilmiah 4 tahap CD-TER pada BioEmu v1.1'
+      : 'Four-stage scientific architecture diagram of CD-TER on BioEmu v1.1'
+  return <img src={src} alt={alt} width={2160} height={680} loading="lazy" className="acad-svg" />
 }
 
 /* ============================================================================
@@ -541,14 +408,14 @@ function TbCoughPipelineSvg({ lang }: { lang: Lang }) {
 
       {/* Stage 1 */}
       <g>
-        <rect x={28} y={50} width={168} height={64} rx="7" fill="#191d24" stroke="#6d7687" strokeWidth="1.2" />
-        <text x={112} y={67} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="11" fontWeight="700">
+        <rect x={28} y={50} width={168} height={64} rx="7" fill="#FFFFFF" stroke="#444444" strokeWidth="1.2" />
+        <text x={112} y={67} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="11" fontWeight="700">
           Raw Audio (16 kHz WAV)
         </text>
-        <path d="M 40 92 L 50 92 L 56 78 L 62 104 L 70 84 L 76 98 L 84 92 L 100 92 L 106 74 L 114 106 L 122 80 L 128 100 L 136 92 L 184 92" fill="none" stroke="#ffbf52" strokeWidth="1.5" />
+        <path d="M 40 92 L 50 92 L 56 78 L 62 104 L 70 84 L 76 98 L 84 92 L 100 92 L 106 74 L 114 106 L 122 80 L 128 100 L 136 92 L 184 92" fill="none" stroke="#1E3A8A" strokeWidth="1.5" />
       </g>
       <NodeBox x={28} y={136} w={168} h={46} title={lang === 'id' ? 'Segmentasi Batuk' : 'Cough Segmentation'} sub="Spectral power threshold · 1.0 s" tone="neutral" />
-      <text x={112} y={214} textAnchor="middle" fill="#a7afbe" fontFamily={SANS} fontSize="8.8">
+      <text x={112} y={214} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontSize="9.2">
         CIDRZ + Forced Coughs (n = 2,244)
       </text>
       <Arrow d="M 112 114 L 112 135" markerId={id} />
@@ -602,7 +469,7 @@ function FinVibePipelineSvg({ lang }: { lang: Lang }) {
       <NodeBox x={24} y={54} w={152} h={42} title={lang === 'id' ? 'Pesan Teks (ID)' : 'Informal Text (ID)'} sub='e.g. "habis 20rb / 1.5jt"' tone="neutral" />
       <NodeBox x={24} y={114} w={152} h={42} title="Voice Note (Audio)" sub="WhatsApp OGG / base64" tone="neutral" />
       <NodeBox x={24} y={174} w={152} h={42} title={lang === 'id' ? 'Foto Bukti Transfer' : 'Receipt / Slip Photo'} sub="BCA · Mandiri · BRI · QRIS" tone="neutral" />
-      <text x={100} y={238} textAnchor="middle" fill="#a7afbe" fontFamily={SANS} fontSize="8.6">
+      <text x={100} y={238} textAnchor="middle" fill="#555555" fontFamily={SERIF} fontSize="9.2">
         Meta Webhook → FastAPI
       </text>
 
@@ -771,17 +638,17 @@ function CodeSightPipelineSvg({ lang }: { lang: Lang }) {
       <Zone x={666} y={12} w={202} h={218} title={lang === 'id' ? '4. Eksekusi & Suara' : '4. Accessible Output'} tone="violet" />
 
       {/* Actual flowchart geometric primitives inside Zone 1 */}
-      <rect x={30} y={54} width={78} height={26} rx="13" fill="#191d24" stroke="#8bb9ff" strokeWidth="1.2" />
-      <text x={69} y={71} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="10" fontWeight="700">Start / End</text>
+      <rect x={30} y={54} width={78} height={26} rx="13" fill="#CBEBFF" stroke="#444444" strokeWidth="1.2" />
+      <text x={69} y={71} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10" fontWeight="700">Start / End</text>
 
-      <rect x={124} y={54} width={80} height={26} rx="3" fill="#191d24" stroke="#4fd29b" strokeWidth="1.2" />
-      <text x={164} y={71} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="10" fontWeight="700">Process</text>
+      <rect x={124} y={54} width={80} height={26} rx="3" fill="#C7F9CC" stroke="#444444" strokeWidth="1.2" />
+      <text x={164} y={71} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10" fontWeight="700">Process</text>
 
-      <polygon points="69,96 108,113 69,130 30,113" fill="#182436" stroke="#ffbf52" strokeWidth="1.2" />
-      <text x={69} y={116.5} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="9.5" fontWeight="700">Decision</text>
+      <polygon points="69,96 108,113 69,130 30,113" fill="#FFF4B8" stroke="#444444" strokeWidth="1.2" />
+      <text x={69} y={116.5} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="9.5" fontWeight="700">Decision</text>
 
-      <polygon points="134,100 206,100 196,126 124,126" fill="#191d24" stroke="#b48cff" strokeWidth="1.2" />
-      <text x={165} y={116.5} textAnchor="middle" fill="#f4f5f7" fontFamily={SERIF} fontSize="10" fontWeight="700">I / O</text>
+      <polygon points="134,100 206,100 196,126 124,126" fill="#E9D8FA" stroke="#444444" strokeWidth="1.2" />
+      <text x={165} y={116.5} textAnchor="middle" fill="#111111" fontFamily={SERIF} fontSize="10" fontWeight="700">I / O</text>
 
       <NodeBox x={30} y={154} w={174} h={52} title="Webcam Stream" sub="Varying lighting & orientations" tone="neutral" />
       <Arrow d="M 117 132 L 117 153" markerId={id} />

@@ -73,77 +73,26 @@
     "eyebrow": "Profil",
     "tag": "Pendidikan & Fokus Riset",
     "heading": "Profil",
-    "role_title": "AI Engineer & Peneliti",
-    "overview_label": "Ringkasan",
-    "headline": "Rekayasa sistem AI dan riset deep learning untuk pemodelan biomolekuler serta diagnostik klinis.",
-    "body": "Mahasiswa tahun ketiga Kecerdasan Artifisial di Institut Teknologi Sepuluh Nopember (ITS) dengan fokus pada implementasi model deep learning, arsitektur RAG, dan penelitian terapan yang sedang berjalan pada seleksi konformer protein dan skrining audio klinis.",
-    "education_label": "Pendidikan",
-    "education": "Institut Teknologi Sepuluh Nopember (ITS)",
-    "degree_label": "Program Studi",
-    "degree": "S1 Kecerdasan Artifisial",
-    "gpa_label": "IPK",
-    "gpa_num": "3,40",
-    "gpa_scale": "/ 4,00",
-    "gpa_value": "3,40 / 4,00",
-    "period_label": "Periode",
-    "period": "2024–2028",
-    "location_label": "Lokasi",
-    "location": "Surabaya, Indonesia",
-    "email_label": "Email",
-    "phone_label": "Telepon",
+    "body": "Mahasiswa tahun ketiga Kecerdasan Artifisial di ITS yang berfokus pada rekayasa sistem AI dan riset deep learning. Penelitian yang sedang berjalan mencakup seleksi konformer kantong kriptik (CD-TER) serta deteksi audio batuk tuberkulosis peraih Medali Emas Gemastik XVIII.",
+    "education": "S1 Kecerdasan Artifisial · ITS Surabaya",
+    "gpa_line": "IPK 3,40 / 4,00 · 2024–2028",
     "copy_email": "Salin",
     "copied": "Tersalin",
     "cta_works": "Lihat Proyek Pilihan",
-    "research_label": "Riset Berjalan",
-    "ongoing_badge": "Sedang Berjalan",
-    "ongoing_research": [
-      {
-        "id": "cd-ter",
-        "href": "#project-cd-ter-title",
-        "domain": "Penemuan Obat · BioEmu v1.1",
-        "title": "CD-TER",
-        "desc": "Seleksi konformer kantong kriptik berbasis pembobotan ulang Boltzmann terkontras untuk menghilangkan bias volume docking.",
-        "stats": [
-          { "label": "Bias Volume", "value": "ρ -0,065" },
-          { "label": "Lolos QC", "value": "98,5%" },
-          { "label": "ΔRMSD", "value": "-0,256 Å" }
-        ]
-      },
-      {
-        "id": "tb-cough",
-        "href": "#project-tb-cough-title",
-        "domain": "Audio Klinis · Gemastik XVIII",
-        "title": "Deteksi Batuk TB",
-        "desc": "Klasifikasi rekaman batuk 16 kHz berbasis fitur MFCC 39 dimensi dan LSTM bertingkat pada 2.244 sampel klinis.",
-        "stats": [
-          { "label": "Recall", "value": "84,79%" },
-          { "label": "Akurasi", "value": "83,91%" },
-          { "label": "Capaian", "value": "Medali Emas" }
-        ]
-      }
-    ],
-    "pillars_title": "Peran Aktif",
+    "pillars_title": "Ringkasan Pengalaman",
     "pillars": [
       {
         "org": "Avalon AI",
-        "title": "Spiking Neural Network",
-        "desc": "Pipeline pelatihan SNN berbasis dinamika neuron Izhikevich diimplementasikan langsung di PyTorch dengan layer khusus, surrogate gradient, dan encoder temporal."
+        "summary": "Asisten Peneliti AI · Pipeline Spiking Neural Network berbasis neuron Izhikevich di PyTorch"
       },
       {
         "org": "MengAsihi",
-        "title": "Arsitektur RAG & API",
-        "desc": "Sistem retrieval-augmented generation, pencarian vektor, backend microservice REST API, dan pengaman rujukan dirancang untuk chatbot panduan menyusui."
+        "summary": "AI Engineer · Arsitektur RAG, basis data vektor, dan layanan REST API"
       },
       {
         "org": "ITS · Lab KCV",
-        "title": "Pengajaran & Laboratorium",
-        "desc": "Asisten Dosen Data Mining dan Kecerdasan Komputasional serta Administrator Laboratorium Komputasi Cerdas dan Visi."
+        "summary": "Asisten Dosen Data Mining & Kecerdasan Komputasional serta Administrator Laboratorium"
       }
-    ],
-    "photo_tags": [
-      "AI Engineer",
-      "ITS Surabaya",
-      "Asisten Dosen"
     ]
   },
   "experience": {

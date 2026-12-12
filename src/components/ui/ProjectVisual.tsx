@@ -506,6 +506,9 @@ function AcademicFigureFrame({
     <figure className="acad-figure">
       <div className="acad-stage">
         <AcademicPipeline projectId={projectId} lang={lang} />
+      </div>
+      <div className="acad-meta-row">
+        {caption && <figcaption className="acad-caption">{caption}</figcaption>}
         <button
           ref={triggerRef}
           type="button"
@@ -518,7 +521,6 @@ function AcademicFigureFrame({
           <span>{lang === 'id' ? 'Perbesar' : 'Expand'}</span>
         </button>
       </div>
-      {caption && <figcaption className="acad-caption">{caption}</figcaption>}
 
       {zoomed &&
         createPortal(
