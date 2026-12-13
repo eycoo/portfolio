@@ -24,8 +24,12 @@ export const experiences: ExperienceItem[] = [
     current: true,
     bullets: [
       {
-        en: 'A two-day practical AI workshop for high school students was developed and delivered using Teachable Machine and Netlify.',
-        id: 'Lokakarya AI praktik langsung selama dua hari bagi siswa SMA dirancang dan diselenggarakan menggunakan Teachable Machine dan Netlify.',
+        en: 'Laboratory programs and community service (Abmas) initiatives are executed, including a two-day practical AI workshop for high school students built with Teachable Machine and Netlify.',
+        id: 'Program kerja laboratorium dan kegiatan pengabdian masyarakat (Abmas) dilaksanakan, termasuk lokakarya AI praktik selama dua hari bagi siswa SMA menggunakan Teachable Machine dan Netlify.',
+      },
+      {
+        en: 'Research in artificial intelligence and computer vision is conducted in collaboration with laboratory faculty members.',
+        id: 'Penelitian di bidang kecerdasan artifisial dan visi komputer dilaksanakan bersama dosen laboratorium.',
       },
     ],
   },

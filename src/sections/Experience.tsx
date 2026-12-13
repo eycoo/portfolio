@@ -24,8 +24,6 @@ export default function Experience() {
             <div className="lg:sticky lg:top-28">
               <Reveal>
                 <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.6rem)] leading-tight font-semibold text-ink">{t('experience.word')}</h2>
-                <p className="t-label mt-3 text-ink-3">{t('experience.count', { n: experiences.length })}</p>
-                <p className="t-label mt-6 hidden text-ink-3 lg:block">{t('experience.hint')}</p>
               </Reveal>
             </div>
           </div>
