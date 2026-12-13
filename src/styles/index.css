@@ -545,6 +545,8 @@ button {
 }
 
 #skills {
+  min-block-size: 0;
+  padding-block: clamp(32px, 4.5vw, 56px);
   background: var(--color-elev);
 }
 
@@ -2310,7 +2312,7 @@ button {
 .skills-marquee {
   display: grid;
   gap: 10px;
-  padding-block: 4px 36px;
+  padding-block: 4px 8px;
 }
 
 .marquee {
