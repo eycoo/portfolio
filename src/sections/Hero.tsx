@@ -2,13 +2,11 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowUpRight } from 'lucide-react'
 import ActionLink from '../components/ui/ActionLink'
-import CursorEditedText from '../components/ui/CursorEditedText'
 import NeuralField from '../components/fx/NeuralField'
 import Magnetic from '../components/ui/Magnetic'
 import CountUp from '../components/ui/CountUp'
 import TypeCycle from '../components/ui/TypeCycle'
-import SpotlightCard from '../components/ui/SpotlightCard'
-import CdterMechanismViz from '../components/ui/CdterMechanismViz'
+import ResearchOverviewSpotlight from '../components/ui/ResearchOverviewSpotlight'
 import { projects } from '../data/projects'
 import { awards } from '../data/awards'
 import { experiences } from '../data/experience'
@@ -16,7 +14,7 @@ import { CV_URL } from '../data/links'
 
 const NAME = 'Ahmad Naufal Farras'
 
-export default function Hero({ editText }: { editText: boolean }) {
+export default function Hero() {
   const { t } = useTranslation()
   const spotlight = useRef<HTMLDivElement>(null)
   const focus = t('hero.focus', { returnObjects: true }) as string[]
@@ -122,32 +120,10 @@ export default function Hero({ editText }: { editText: boolean }) {
         </div>
 
         <div ref={spotlight} className="spotlight-wrap">
-          <SpotlightCard as="article" className="spotlight" aria-labelledby="spotlight-title">
-            <div className="spotlight__header t-label text-ink-3">
-              <span className="flex items-center gap-2">
-                <span className="live-dot" aria-hidden="true" />
-                {t('hero.spotlight.label')}
-              </span>
-              <span>2026 / Drug Discovery · BioEmu v1.1</span>
-            </div>
-            <div className="spotlight__body">
-              <div>
-                <h2 id="spotlight-title" className="t-h2 text-ink">
-                  <CursorEditedText active={editText} draft={t('hero.spotlight.title_draft')} text={t('hero.spotlight.title')} />
-                </h2>
-                <p className="t-sm mt-3 max-w-[52ch] text-ink-2">{t('hero.spotlight.method')}</p>
-                <a
-                  className="spotlight__link t-label"
-                  href="#project-cd-ter-title"
-                >
-                  {t('hero.spotlight.code')} <span aria-hidden="true">↓</span>
-                </a>
-              </div>
-              <div className="spotlight__results">
-                <CdterMechanismViz />
-              </div>
-            </div>
-          </SpotlightCard>
+          <ResearchOverviewSpotlight
+            label={t('hero.spotlight.label')}
+            inspectLabel={t('hero.spotlight.code')}
+          />
         </div>
       </div>
     </section>
