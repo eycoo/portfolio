@@ -1,5 +1,4 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
 import SpotlightCard from './SpotlightCard'
 
 interface ConformerPoint {
@@ -235,7 +234,6 @@ export default function ResearchOverviewSpotlight({ label, inspectLabel }: Resea
   const rootRef = useRef<HTMLDivElement>(null)
   const [reducedMotion, setReducedMotion] = useState(false)
   const [time, setTime] = useState(0)
-  const [playing, setPlaying] = useState(true)
   const [inView, setInView] = useState(true)
 
   useEffect(() => {
@@ -243,7 +241,6 @@ export default function ResearchOverviewSpotlight({ label, inspectLabel }: Resea
     const sync = () => {
       setReducedMotion(mq.matches)
       if (mq.matches) {
-        setPlaying(false)
         setTime(SHOWCASE_LT)
       }
     }
@@ -264,7 +261,7 @@ export default function ResearchOverviewSpotlight({ label, inspectLabel }: Resea
   }, [])
 
   useEffect(() => {
-    if (!playing || !inView || reducedMotion) return
+    if (!inView || reducedMotion) return
     let raf = 0
     let last = performance.now()
     const tick = (now: number) => {
@@ -278,24 +275,14 @@ export default function ResearchOverviewSpotlight({ label, inspectLabel }: Resea
     }
     raf = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(raf)
-  }, [playing, inView, reducedMotion])
+  }, [inView, reducedMotion])
 
   const safeTime = ((time % DURATION) + DURATION) % DURATION
   const si = Math.max(0, Math.min(SLIDES.length - 1, Math.floor(safeTime / SCENE_DUR)))
   const lt = safeTime - si * SCENE_DUR
   const slide = SLIDES[si]
 
-  // Keep full opacity when paused or reduced-motion so manual jumps look crisp immediately
-  const env = playing && !reducedMotion ? seg(lt, 0.0, 0.34) * (1 - seg(lt, SCENE_DUR - 0.34, SCENE_DUR)) : 1
-
-  const jumpSlide = (idx: number) => {
-    const target = ((idx % SLIDES.length) + SLIDES.length) % SLIDES.length
-    if (reducedMotion || !playing) {
-      setTime(target * SCENE_DUR + SHOWCASE_LT)
-    } else {
-      setTime(target * SCENE_DUR + 0.04)
-    }
-  }
+  const env = !reducedMotion ? seg(lt, 0.0, 0.34) * (1 - seg(lt, SCENE_DUR - 0.34, SCENE_DUR)) : 1
 
   return (
     <div ref={rootRef} className="spotlight-reel" data-slide={slide.id}>
@@ -327,68 +314,6 @@ export default function ResearchOverviewSpotlight({ label, inspectLabel }: Resea
               <a className="spotlight__link t-label" href={slide.href}>
                 {inspectLabel} <span aria-hidden="true">↓</span>
               </a>
-
-              <div className="spotlight-reel__controls">
-                <div className="spotlight-reel__progress" role="tablist" aria-label="Featured research slides">
-                  {SLIDES.map((item, idx) => {
-                    const active = idx === si
-                    const fill = idx < si ? 1 : active ? clamp01(lt / SCENE_DUR) : 0
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        aria-label={`Show ${item.ariaName}`}
-                        className={`spotlight-reel__seg ${active ? 'spotlight-reel__seg--on' : ''}`}
-                        onClick={() => jumpSlide(idx)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'ArrowRight') {
-                            e.preventDefault()
-                            jumpSlide(idx + 1)
-                          } else if (e.key === 'ArrowLeft') {
-                            e.preventDefault()
-                            jumpSlide(idx - 1)
-                          }
-                        }}
-                      >
-                        <span className="spotlight-reel__track" aria-hidden="true">
-                          <span
-                            className={`spotlight-reel__fill ${idx < si ? 'spotlight-reel__fill--done' : ''}`}
-                            style={{ width: `${(fill * 100).toFixed(1)}%` }}
-                          />
-                          {active && (
-                            <span
-                              className="spotlight-reel__tip"
-                              style={{ left: `${(fill * 100).toFixed(1)}%` }}
-                            />
-                          )}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  className="spotlight-reel__toggle"
-                  aria-pressed={!playing}
-                  aria-label={playing ? 'Pause featured research reel' : 'Play featured research reel'}
-                  onClick={() => {
-                    if (reducedMotion) {
-                      jumpSlide(si + 1)
-                      return
-                    }
-                    setPlaying((p) => {
-                      const next = !p
-                      if (!next) setTime(si * SCENE_DUR + SHOWCASE_LT)
-                      return next
-                    })
-                  }}
-                >
-                  {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-                </button>
-              </div>
             </div>
           </div>
 
